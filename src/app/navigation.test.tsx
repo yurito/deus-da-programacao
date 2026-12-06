@@ -1,48 +1,10 @@
-import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { LazyMotion, domAnimation } from 'motion/react';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
-import { Portfolio } from '@/app/Portfolio';
-import { I18nProvider } from '@/i18n/I18nProvider';
-import { LayoutProvider } from '@/layout/LayoutProvider';
-import { TIMING } from '@/navigation/constants';
-import { NavigationProvider } from '@/navigation/NavigationProvider';
-import { CALM_ON, STORAGE_KEYS } from '@/preferences/constants';
-import { PreferencesProvider } from '@/preferences/PreferencesProvider';
+import { renderPortfolio, settle, setupCalmPortfolio } from '@/test/renderPortfolio';
 
-const renderPortfolio = () =>
-  render(
-    <LazyMotion features={domAnimation} strict>
-      <I18nProvider locale="pt-BR">
-        <PreferencesProvider>
-          <LayoutProvider>
-            <NavigationProvider>
-              <Portfolio />
-            </NavigationProvider>
-          </LayoutProvider>
-        </PreferencesProvider>
-      </I18nProvider>
-    </LazyMotion>,
-  );
-
-const settle = () =>
-  act(
-    () =>
-      new Promise((resolve) => {
-        window.setTimeout(resolve, TIMING.calmEndMs);
-      }),
-  );
-
-beforeEach(() => {
-  localStorage.setItem(STORAGE_KEYS.calm, CALM_ON);
-});
-
-afterEach(() => {
-  cleanup();
-  localStorage.clear();
-  window.history.replaceState(null, '', '/');
-});
+setupCalmPortfolio();
 
 describe('navigation', () => {
   it('steps with the arrow keys and moves focus to the new section', async () => {
