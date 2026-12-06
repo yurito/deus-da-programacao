@@ -1,33 +1,21 @@
 import { useI18n } from '@/i18n/I18nProvider';
-import { MAP, SECTIONS, neighbor, type SectionId } from '@/navigation/map';
+import { MAP, neighbor, type SectionId } from '@/navigation/map';
 import { useNavigation } from '@/navigation/NavigationProvider';
-import { PHONE_MAP } from '@/ui/chrome/constants';
 import styles from '@/ui/chrome/MobileTopBar.module.scss';
+import { PhoneMap } from '@/ui/chrome/PhoneMap';
 import { Icon } from '@/ui/icon/Icon';
 
-const nodeStyle = (id: SectionId) => {
-  const [x, y] = MAP[id].pos;
-  return { left: PHONE_MAP.originX + x * PHONE_MAP.step, top: y * PHONE_MAP.step };
-};
+interface MobileTopBarProps {
+  readonly id: SectionId;
+  readonly className?: string;
+}
 
-const PhoneMap = ({ current }: { readonly current: SectionId }) => (
-  <div className={styles.map} aria-hidden="true">
-    {SECTIONS.map((id) => (
-      <i
-        key={id}
-        className={[styles.node, id === current ? styles.on : ''].join(' ')}
-        style={nodeStyle(id)}
-      />
-    ))}
-  </div>
-);
-
-export const MobileTopBar = ({ id }: { readonly id: SectionId }) => {
+export const MobileTopBar = ({ id, className }: MobileTopBarProps) => {
   const { t } = useI18n();
   const { go } = useNavigation();
   const up = neighbor(id, 'cima');
   return (
-    <header className={styles.bar}>
+    <header className={[styles.bar, className].filter(Boolean).join(' ')}>
       <span className="zt-categoria zt-categoria--contorno">
         <Icon name={MAP[id].icon} />
         {t(`sections.${id}`)}

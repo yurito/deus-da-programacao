@@ -7,13 +7,18 @@ import { Icon } from '@/ui/icon/Icon';
 
 const SIDES = ['esquerda', 'direita'] as const;
 
-export const MobileEdgeTabs = ({ id }: { readonly id: SectionId }) => {
+interface MobileEdgeTabsProps {
+  readonly id: SectionId;
+  readonly className?: string;
+}
+
+export const MobileEdgeTabs = ({ id, className }: MobileEdgeTabsProps) => {
   const { t } = useI18n();
   return useNeighborLinks(id, SIDES).map((link) => (
     <button
       key={link.direction}
       type="button"
-      className={[styles.tab, styles[link.direction]].join(' ')}
+      className={[styles.tab, styles[link.direction], className].filter(Boolean).join(' ')}
       aria-label={t('navigation.goSide', {
         name: link.name,
         direction: t(`directions.${link.direction}`),
