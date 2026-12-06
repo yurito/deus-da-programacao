@@ -1,0 +1,172 @@
+@media (prefers-reduced-motion: reduce) {
+  .zt-halo__raios,
+  .zt-halo__disco,
+  .zt-halo__luz,
+  .zt-orbita,
+  .zt-orbita__simbolo,
+  .zt-orbita-img,
+  .zt-barramento::after,
+  .zt-divisor--circuito::after,
+  .zt-timeline::after,
+  .zt-coluna-circuito::after,
+  .zt-costura::before,
+  .zt-marquee__trilho,
+  .zt-marquee--zumbitech::before,
+  .zt-no--atual::after,
+  .zt-no--gira,
+  .zt-no--acende,
+  .zt-loader,
+  .zt-loader::before,
+  .zt-loader-trilha > .zt-no,
+  .zt-vazio__no,
+  .zt-btn[aria-busy='true'] .zt-btn__no,
+  .zt-btn[aria-busy='true']::after,
+  .zt-no.zt-estoura,
+  .zt-no.zt-estoura-b,
+  .zt-btn[data-estado='imprimindo']::after {
+    animation: none !important;
+  }
+  .zt-cortina::before,
+  .zt-particula,
+  .zt-estouro__anel,
+  .zt-glitch::before,
+  .zt-glitch::after,
+  .zt-glitch-faixas {
+    display: none !important;
+  }
+  .zt-entra--sobe,
+  .zt-entra--tece,
+  .zt-entra--tece-d,
+  .zt-entra--desdobra,
+  .zt-entra--acende,
+  .zt-entra--orbita,
+  .zt-entra--cortina,
+  .zt-faixa--desdobra::before,
+  .zt-acordeao__cabeca[aria-expanded='true'] + .zt-acordeao__painel,
+  .zt-recibo[data-estado='imprimindo'] .zt-rec-folha,
+  .zt-recibo[data-estado='imprimindo'] .zt-rec-linha,
+  .zt-recibo[data-estado='imprimindo'] .zt-rec-no,
+  .zt-recibo[data-estado='pronto'] .zt-rec-no,
+  .zt-is-feito .zt-icone .zt-ic-no,
+  .zt-icone.zt-is-feito .zt-ic-no {
+    animation: zt-cruza 150ms linear both !important;
+    transform: none;
+    clip-path: none;
+  }
+  .zt-btn,
+  .zt-btn::before,
+  .zt-btn::after,
+  .zt-btn__no,
+  .zt-chip::after,
+  .zt-card,
+  .zt-card::after,
+  .zt-card__kente,
+  .zt-tab,
+  .zt-tab__no,
+  .zt-tab::after,
+  .zt-acordeao__no,
+  .zt-pilar__simbolo,
+  .zt-pilar__simbolo::before,
+  .zt-no::before,
+  button.zt-no,
+  .zt-icone,
+  .zt-icone .zt-ic-a,
+  .zt-icone .zt-ic-no,
+  .zt-menu__indicador,
+  .zt-guia__no,
+  .zt-menu__item,
+  .zt-icone-btn::before {
+    transition-duration: 150ms !important;
+    transition-property: opacity, background-color, color !important;
+  }
+  .zt-cortina--a::after,
+  .zt-cortina--b::after {
+    animation: zt-cortina-calma 300ms linear both !important;
+    transform: none !important;
+  }
+}
+[data-movimento='calmo'] .zt-halo__raios,
+[data-movimento='calmo'] .zt-halo__disco,
+[data-movimento='calmo'] .zt-halo__luz,
+[data-movimento='calmo'] .zt-orbita,
+[data-movimento='calmo'] .zt-orbita__simbolo,
+[data-movimento='calmo'] .zt-orbita-img,
+[data-movimento='calmo'] .zt-barramento::after,
+[data-movimento='calmo'] .zt-divisor--circuito::after,
+[data-movimento='calmo'] .zt-timeline::after,
+[data-movimento='calmo'] .zt-coluna-circuito::after,
+[data-movimento='calmo'] .zt-costura::before,
+[data-movimento='calmo'] .zt-marquee__trilho,
+[data-movimento='calmo'] .zt-marquee--zumbitech::before,
+[data-movimento='calmo'] .zt-no--atual::after,
+[data-movimento='calmo'] .zt-no--gira,
+[data-movimento='calmo'] .zt-no--acende,
+[data-movimento='calmo'] .zt-loader,
+[data-movimento='calmo'] .zt-loader::before,
+[data-movimento='calmo'] .zt-loader-trilha > .zt-no,
+[data-movimento='calmo'] .zt-vazio__no,
+[data-movimento='calmo'] .zt-btn[aria-busy='true'] .zt-btn__no,
+[data-movimento='calmo'] .zt-btn[aria-busy='true']::after,
+[data-movimento='calmo'] .zt-no.zt-estoura,
+[data-movimento='calmo'] .zt-no.zt-estoura-b,
+[data-movimento='calmo'] .zt-btn[data-estado='imprimindo']::after {
+  animation: none !important;
+}
+[data-movimento='calmo'] .zt-cortina::before,
+[data-movimento='calmo'] .zt-particula,
+[data-movimento='calmo'] .zt-estouro__anel,
+[data-movimento='calmo'] .zt-glitch::before,
+[data-movimento='calmo'] .zt-glitch::after,
+[data-movimento='calmo'] .zt-glitch-faixas {
+  display: none !important;
+}
+[data-movimento='calmo'] .zt-entra--sobe,
+[data-movimento='calmo'] .zt-entra--tece,
+[data-movimento='calmo'] .zt-entra--tece-d,
+[data-movimento='calmo'] .zt-entra--desdobra,
+[data-movimento='calmo'] .zt-entra--acende,
+[data-movimento='calmo'] .zt-entra--orbita,
+[data-movimento='calmo'] .zt-entra--cortina,
+[data-movimento='calmo'] .zt-faixa--desdobra::before,
+[data-movimento='calmo'] .zt-acordeao__cabeca[aria-expanded='true'] + .zt-acordeao__painel,
+[data-movimento='calmo'] .zt-recibo[data-estado='imprimindo'] .zt-rec-folha,
+[data-movimento='calmo'] .zt-recibo[data-estado='imprimindo'] .zt-rec-linha,
+[data-movimento='calmo'] .zt-recibo[data-estado='imprimindo'] .zt-rec-no,
+[data-movimento='calmo'] .zt-recibo[data-estado='pronto'] .zt-rec-no,
+[data-movimento='calmo'] .zt-is-feito .zt-icone .zt-ic-no,
+[data-movimento='calmo'] .zt-icone.zt-is-feito .zt-ic-no {
+  animation: zt-cruza 150ms linear both !important;
+  transform: none;
+  clip-path: none;
+}
+[data-movimento='calmo'] .zt-btn,
+[data-movimento='calmo'] .zt-btn::before,
+[data-movimento='calmo'] .zt-btn::after,
+[data-movimento='calmo'] .zt-btn__no,
+[data-movimento='calmo'] .zt-chip::after,
+[data-movimento='calmo'] .zt-card,
+[data-movimento='calmo'] .zt-card::after,
+[data-movimento='calmo'] .zt-card__kente,
+[data-movimento='calmo'] .zt-tab,
+[data-movimento='calmo'] .zt-tab__no,
+[data-movimento='calmo'] .zt-tab::after,
+[data-movimento='calmo'] .zt-acordeao__no,
+[data-movimento='calmo'] .zt-pilar__simbolo,
+[data-movimento='calmo'] .zt-pilar__simbolo::before,
+[data-movimento='calmo'] .zt-no::before,
+[data-movimento='calmo'] button.zt-no,
+[data-movimento='calmo'] .zt-icone,
+[data-movimento='calmo'] .zt-icone .zt-ic-a,
+[data-movimento='calmo'] .zt-icone .zt-ic-no,
+[data-movimento='calmo'] .zt-menu__indicador,
+[data-movimento='calmo'] .zt-guia__no,
+[data-movimento='calmo'] .zt-menu__item,
+[data-movimento='calmo'] .zt-icone-btn::before {
+  transition-duration: 150ms !important;
+  transition-property: opacity, background-color, color !important;
+}
+[data-movimento='calmo'] .zt-cortina--a::after,
+[data-movimento='calmo'] .zt-cortina--b::after {
+  animation: zt-cortina-calma 300ms linear both !important;
+  transform: none !important;
+}

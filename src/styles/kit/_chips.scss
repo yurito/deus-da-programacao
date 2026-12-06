@@ -1,0 +1,113 @@
+.zt-chip {
+  --_cor: var(--zt-dourado);
+  --_fundo: var(--zt-dourado-100);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 14px 0 32px;
+  color: var(--zt-grafite-profundo);
+  font: 500 14px/1.2 var(--zt-fonte-corpo);
+  white-space: nowrap;
+}
+.zt-chip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--_fundo);
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  transition: background-color var(--zt-dur-base) var(--zt-curva-padrao);
+}
+.zt-chip::after {
+  content: '';
+  position: absolute;
+  left: 13px;
+  top: calc(50% - 5px);
+  width: 10px;
+  height: 10px;
+  background: var(--_cor);
+  transform: rotate(45deg);
+  transition: transform var(--zt-dur-lento) var(--zt-curva-mola);
+}
+.zt-chip:hover::after,
+.zt-chip.zt-is-hover::after {
+  transform: rotate(0deg) scale(1.1);
+}
+.zt-chip--cheio {
+  color: var(--zt-offwhite);
+}
+.zt-chip--cheio::before {
+  background: var(--_cor);
+}
+.zt-chip--cheio::after {
+  background: var(--zt-offwhite);
+}
+.zt-chip--frontend {
+  --_cor: #c18714;
+  --_fundo: #fbedd9;
+}
+.zt-chip--backend {
+  --_cor: #007452;
+  --_fundo: #e0f2e9;
+}
+.zt-chip--ia {
+  --_cor: #169099;
+  --_fundo: #d9f0f2;
+}
+.zt-chip--cloud {
+  --_cor: #0b5963;
+  --_fundo: #e3f0f2;
+}
+.zt-chip--testes {
+  --_cor: #aa0000;
+  --_fundo: #ffe6e2;
+}
+.zt-pilar {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 26px 0 10px;
+  color: var(--zt-superficie-texto);
+  font: 700 17px/1.2 var(--zt-fonte-display);
+}
+.zt-pilar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--zt-superficie);
+  clip-path: var(--zt-forma-hex);
+}
+.zt-pilar__simbolo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  color: var(--zt-grafite-profundo);
+  transition: transform var(--zt-dur-lento) var(--zt-curva-mola);
+}
+.zt-pilar__simbolo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--zt-dourado);
+  clip-path: var(--zt-forma-losango);
+  transition: transform var(--zt-dur-lento) var(--zt-curva-mola);
+}
+.zt-pilar__simbolo > svg {
+  position: relative;
+  width: 20px;
+  height: 20px;
+}
+.zt-pilar:hover .zt-pilar__simbolo::before,
+.zt-pilar.zt-is-hover .zt-pilar__simbolo::before {
+  transform: rotate(45deg) scale(0.8);
+  background: var(--zt-ambar);
+}

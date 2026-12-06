@@ -1,0 +1,83 @@
+.zt-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: var(--zt-esp-4);
+  padding: 36px 40px 40px;
+  color: var(--zt-superficie-texto);
+  text-decoration: none;
+  outline: none;
+  transition: transform var(--zt-dur-lento) var(--zt-curva-mola);
+}
+.zt-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--zt-superficie);
+  clip-path: var(--zt-forma-chanfro-g);
+}
+.zt-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 112px;
+  height: 112px;
+  z-index: -1;
+  background: var(--zt-canto) 100% 0 / contain no-repeat;
+  transition: transform var(--zt-dur-lento) var(--zt-curva-mola);
+  pointer-events: none;
+}
+.zt-card__kente {
+  position: absolute;
+  left: var(--zt-chanfro-g);
+  right: 0;
+  top: 0;
+  height: 10px;
+  background: url('@/assets/kit/costura-chevron.svg') 0 0 / auto 100% repeat-x;
+  z-index: -1;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform var(--zt-dur-lento) var(--zt-curva-saida);
+}
+a.zt-card:hover,
+button.zt-card:hover,
+.zt-card[tabindex]:hover,
+.zt-card.zt-is-hover {
+  transform: translateY(-6px);
+}
+a.zt-card:hover::after,
+.zt-card[tabindex]:hover::after,
+.zt-card.zt-is-hover::after {
+  transform: translate(6px, -6px);
+}
+a.zt-card:hover .zt-card__kente,
+.zt-card[tabindex]:hover .zt-card__kente,
+.zt-card.zt-is-hover .zt-card__kente {
+  transform: scaleX(1);
+}
+.zt-card:focus-visible,
+.zt-card.zt-is-foco {
+  outline: none;
+  box-shadow: none;
+  filter: drop-shadow(var(--zt-anel) 0 0 var(--zt-foco-interno))
+    drop-shadow(calc(var(--zt-anel) * -1) 0 0 var(--zt-foco-interno))
+    drop-shadow(0 var(--zt-anel) 0 var(--zt-foco-interno))
+    drop-shadow(0 calc(var(--zt-anel) * -1) 0 var(--zt-foco-interno))
+    drop-shadow(var(--zt-anel) 0 0 var(--zt-foco-externo))
+    drop-shadow(calc(var(--zt-anel) * -1) 0 0 var(--zt-foco-externo))
+    drop-shadow(0 var(--zt-anel) 0 var(--zt-foco-externo))
+    drop-shadow(0 calc(var(--zt-anel) * -1) 0 var(--zt-foco-externo));
+}
+.zt-card--compacto {
+  padding: 24px 28px 28px;
+  gap: var(--zt-esp-3);
+}
+.zt-card--sem-canto::after {
+  display: none;
+}
+.zt-card__rotulo {
+  color: var(--zt-superficie-suave);
+}

@@ -1,0 +1,84 @@
+.zt-forma-chevron {
+  clip-path: var(--zt-forma-chevron);
+}
+.zt-forma-fita {
+  clip-path: var(--zt-forma-fita);
+}
+.zt-forma-chanfro {
+  clip-path: var(--zt-forma-chanfro);
+}
+.zt-forma-chanfro-g {
+  clip-path: var(--zt-forma-chanfro-g);
+}
+.zt-forma-losango {
+  clip-path: var(--zt-forma-losango);
+}
+.zt-forma-hex {
+  clip-path: var(--zt-forma-hex);
+}
+.zt-losango {
+  display: inline-block;
+  width: var(--tam, 24px);
+  height: var(--tam, 24px);
+  background: var(--cor, var(--zt-ambar));
+  clip-path: var(--zt-forma-losango);
+  flex: none;
+}
+.zt-borda-circuito {
+  position: relative;
+}
+.zt-borda-circuito::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 3px solid var(--zt-linha);
+  clip-path: var(--zt-forma-chanfro-g);
+}
+.zt-borda-circuito::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 18px;
+  height: 18px;
+  background: var(--zt-no);
+  box-shadow:
+    inset 0 0 0 4px var(--zt-no),
+    inset 0 0 0 9px var(--zt-no-miolo);
+}
+.zt-moldura-circuito {
+  position: relative;
+  padding: 18px;
+}
+.zt-moldura-circuito::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--zt-linha);
+  clip-path: polygon(
+    0 0,
+    30% 0,
+    30% 3px,
+    3px 3px,
+    3px 30%,
+    0 30%,
+    0 0,
+    100% 0,
+    100% 100%,
+    70% 100%,
+    70% calc(100% - 3px),
+    calc(100% - 3px) calc(100% - 3px),
+    calc(100% - 3px) 70%,
+    100% 70%,
+    100% 100%,
+    0 100%
+  );
+  pointer-events: none;
+}
+.zt-ladrilho-kente {
+  background: url('@/assets/kit/costura-kente.svg') 0 0 / auto 100% repeat-x;
+}
+.zt-textura-zumbitech {
+  background: url('@/assets/kit/textura-zumbitech.svg') 0 0 / 533px auto repeat;
+}

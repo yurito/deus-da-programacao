@@ -1,0 +1,643 @@
+:root,
+[data-tema='claro'] {
+  --zt-fundo: #fefadf;
+  --zt-texto: #251f21;
+  --zt-texto-suave: #5b5947;
+  --zt-destaque: #aa0000;
+  --zt-destaque-display: #aa0000;
+  --zt-destaque-2: #007452;
+  --zt-linha: #aa0000;
+  --zt-no: #ad911e;
+  --zt-no-miolo: #ffffff;
+  --zt-acao-fundo: #aa0000;
+  --zt-acao-texto: #fefadf;
+  --zt-acao-fundo-hover: #820202;
+  --zt-acao-trilha: #ff9e00;
+  --zt-acao2-fundo: #007452;
+  --zt-acao2-texto: #fefadf;
+  --zt-superficie: #f3f0d5;
+  --zt-superficie-texto: #251f21;
+  --zt-superficie-suave: #5b5947;
+  --zt-foco-interno: #251f21;
+  --zt-foco-externo: #c18714;
+  --zt-desligado-fundo: #e1ddc4;
+  --zt-desligado-texto: #5b5947;
+  --zt-glitch-1: #aa0000;
+  --zt-glitch-2: #169099;
+  --zt-marca-fundo: #ff9e00;
+  --zt-marca-texto: #251f21;
+  --zt-dente: url('@/assets/kit/dente-clara.svg');
+  --zt-dente-divisor: url('@/assets/kit/dente-divisor-claro.svg');
+  --zt-canto: url('@/assets/kit/canto-claro.svg');
+  --zt-halo-raios: url('@/assets/kit/halo-raios-claro.svg');
+  --zt-orbita-img: url('@/assets/kit/orbita-clara.svg');
+}
+.zt-cor--clara,
+.zt-faixa--clara {
+  --zt-fundo: #fefadf;
+  --zt-texto: #251f21;
+  --zt-texto-suave: #5b5947;
+  --zt-destaque: #aa0000;
+  --zt-destaque-display: #aa0000;
+  --zt-destaque-2: #007452;
+  --zt-linha: #aa0000;
+  --zt-no: #ad911e;
+  --zt-no-miolo: #ffffff;
+  --zt-acao-fundo: #aa0000;
+  --zt-acao-texto: #fefadf;
+  --zt-acao-fundo-hover: #820202;
+  --zt-acao-trilha: #ff9e00;
+  --zt-acao2-fundo: #007452;
+  --zt-acao2-texto: #fefadf;
+  --zt-superficie: #f3f0d5;
+  --zt-superficie-texto: #251f21;
+  --zt-superficie-suave: #5b5947;
+  --zt-foco-interno: #251f21;
+  --zt-foco-externo: #c18714;
+  --zt-desligado-fundo: #e1ddc4;
+  --zt-desligado-texto: #5b5947;
+  --zt-glitch-1: #aa0000;
+  --zt-glitch-2: #169099;
+  --zt-marca-fundo: #ff9e00;
+  --zt-marca-texto: #251f21;
+  --zt-dente: url('@/assets/kit/dente-clara.svg');
+  --zt-dente-divisor: url('@/assets/kit/dente-divisor-claro.svg');
+  --zt-canto: url('@/assets/kit/canto-claro.svg');
+  --zt-halo-raios: url('@/assets/kit/halo-raios-claro.svg');
+  --zt-orbita-img: url('@/assets/kit/orbita-clara.svg');
+  color: var(--zt-texto);
+}
+.zt-cor--marsala,
+.zt-faixa--marsala {
+  --zt-fundo: #aa0000;
+  --zt-texto: #fefadf;
+  --zt-texto-suave: #f2dcbd;
+  --zt-destaque: #ffc78c;
+  --zt-destaque-display: #ff9e00;
+  --zt-destaque-2: #f2dcbd;
+  --zt-linha: #ff9e00;
+  --zt-no: #ad911e;
+  --zt-no-miolo: #ffffff;
+  --zt-acao-fundo: #ff9e00;
+  --zt-acao-texto: #251f21;
+  --zt-acao-fundo-hover: #ffc78c;
+  --zt-acao-trilha: #aa0000;
+  --zt-acao2-fundo: #fefadf;
+  --zt-acao2-texto: #aa0000;
+  --zt-superficie: #890000;
+  --zt-superficie-texto: #fefadf;
+  --zt-superficie-suave: #f2dcbd;
+  --zt-foco-interno: #251f21;
+  --zt-foco-externo: #ff9e00;
+  --zt-desligado-fundo: #bc3d31;
+  --zt-desligado-texto: #ffe6e2;
+  --zt-glitch-1: #ff9e00;
+  --zt-glitch-2: #169099;
+  --zt-marca-fundo: #ff9e00;
+  --zt-marca-texto: #251f21;
+  --zt-dente: url('@/assets/kit/dente-marsala.svg');
+  --zt-dente-divisor: url('@/assets/kit/dente-divisor-escuro.svg');
+  --zt-canto: url('@/assets/kit/canto-escuro.svg');
+  --zt-halo-raios: url('@/assets/kit/halo-raios-escuro.svg');
+  --zt-orbita-img: url('@/assets/kit/orbita-escura.svg');
+  color: var(--zt-texto);
+}
+.zt-cor--esmeralda,
+.zt-faixa--esmeralda {
+  --zt-fundo: #007452;
+  --zt-texto: #fefadf;
+  --zt-texto-suave: #e0f2e9;
+  --zt-destaque: #ffe1c3;
+  --zt-destaque-display: #ffc78c;
+  --zt-destaque-2: #e0f2e9;
+  --zt-linha: #ff9e00;
+  --zt-no: #ad911e;
+  --zt-no-miolo: #ffffff;
+  --zt-acao-fundo: #ff9e00;
+  --zt-acao-texto: #251f21;
+  --zt-acao-fundo-hover: #ffc78c;
+  --zt-acao-trilha: #aa0000;
+  --zt-acao2-fundo: #fefadf;
+  --zt-acao2-texto: #007452;
+  --zt-superficie: #005a3c;
+  --zt-superficie-texto: #fefadf;
+  --zt-superficie-suave: #e0f2e9;
+  --zt-foco-interno: #251f21;
+  --zt-foco-externo: #ffc78c;
+  --zt-desligado-fundo: #3a8869;
+  --zt-desligado-texto: #e0f2e9;
+  --zt-glitch-1: #ff9e00;
+  --zt-glitch-2: #aa0000;
+  --zt-marca-fundo: #ff9e00;
+  --zt-marca-texto: #251f21;
+  --zt-dente: url('@/assets/kit/dente-esmeralda.svg');
+  --zt-dente-divisor: url('@/assets/kit/dente-divisor-escuro.svg');
+  --zt-canto: url('@/assets/kit/canto-escuro.svg');
+  --zt-halo-raios: url('@/assets/kit/halo-raios-escuro.svg');
+  --zt-orbita-img: url('@/assets/kit/orbita-escura.svg');
+  color: var(--zt-texto);
+}
+.zt-cor--ambar,
+.zt-faixa--ambar {
+  --zt-fundo: #ff9e00;
+  --zt-texto: #251f21;
+  --zt-texto-suave: #4b2500;
+  --zt-destaque: #820202;
+  --zt-destaque-display: #aa0000;
+  --zt-destaque-2: #0b5963;
+  --zt-linha: #aa0000;
+  --zt-no: #ad911e;
+  --zt-no-miolo: #ffffff;
+  --zt-acao-fundo: #820202;
+  --zt-acao-texto: #fefadf;
+  --zt-acao-fundo-hover: #aa0000;
+  --zt-acao-trilha: #ff9e00;
+  --zt-acao2-fundo: #fefadf;
+  --zt-acao2-texto: #820202;
+  --zt-superficie: #ffc78c;
+  --zt-superficie-texto: #251f21;
+  --zt-superficie-suave: #4b2500;
+  --zt-foco-interno: #251f21;
+  --zt-foco-externo: #820202;
+  --zt-desligado-fundo: #df8500;
+  --zt-desligado-texto: #4b2500;
+  --zt-glitch-1: #aa0000;
+  --zt-glitch-2: #0b5963;
+  --zt-marca-fundo: #820202;
+  --zt-marca-texto: #fefadf;
+  --zt-dente: url('@/assets/kit/dente-ambar.svg');
+  --zt-dente-divisor: url('@/assets/kit/dente-divisor-claro.svg');
+  --zt-canto: url('@/assets/kit/canto-claro.svg');
+  --zt-halo-raios: url('@/assets/kit/halo-raios-claro.svg');
+  --zt-orbita-img: url('@/assets/kit/orbita-clara.svg');
+  color: var(--zt-texto);
+}
+.zt-cor--egeu,
+.zt-faixa--egeu {
+  --zt-fundo: #0b5963;
+  --zt-texto: #fefadf;
+  --zt-texto-suave: #ccdfe2;
+  --zt-destaque: #ffc78c;
+  --zt-destaque-display: #ff9e00;
+  --zt-destaque-2: #d9f0f2;
+  --zt-linha: #ff9e00;
+  --zt-no: #ad911e;
+  --zt-no-miolo: #ffffff;
+  --zt-acao-fundo: #ff9e00;
+  --zt-acao-texto: #251f21;
+  --zt-acao-fundo-hover: #ffc78c;
+  --zt-acao-trilha: #aa0000;
+  --zt-acao2-fundo: #fefadf;
+  --zt-acao2-texto: #0b5963;
+  --zt-superficie: #00444d;
+  --zt-superficie-texto: #fefadf;
+  --zt-superficie-suave: #ccdfe2;
+  --zt-foco-interno: #251f21;
+  --zt-foco-externo: #ff9e00;
+  --zt-desligado-fundo: #387179;
+  --zt-desligado-texto: #ccdfe2;
+  --zt-glitch-1: #ff9e00;
+  --zt-glitch-2: #169099;
+  --zt-marca-fundo: #ff9e00;
+  --zt-marca-texto: #251f21;
+  --zt-dente: url('@/assets/kit/dente-egeu.svg');
+  --zt-dente-divisor: url('@/assets/kit/dente-divisor-escuro.svg');
+  --zt-canto: url('@/assets/kit/canto-escuro.svg');
+  --zt-halo-raios: url('@/assets/kit/halo-raios-escuro.svg');
+  --zt-orbita-img: url('@/assets/kit/orbita-escura.svg');
+  color: var(--zt-texto);
+}
+.zt-cor--royal,
+.zt-faixa--royal {
+  --zt-fundo: #169099;
+  --zt-texto: #001d24;
+  --zt-texto-suave: #001d24;
+  --zt-destaque: #001d24;
+  --zt-destaque-display: #fefadf;
+  --zt-destaque-2: #001d24;
+  --zt-linha: #fefadf;
+  --zt-no: #ad911e;
+  --zt-no-miolo: #ffffff;
+  --zt-acao-fundo: #aa0000;
+  --zt-acao-texto: #fefadf;
+  --zt-acao-fundo-hover: #820202;
+  --zt-acao-trilha: #ff9e00;
+  --zt-acao2-fundo: #fefadf;
+  --zt-acao2-texto: #0b5963;
+  --zt-superficie: #006067;
+  --zt-superficie-texto: #fefadf;
+  --zt-superficie-suave: #d9f0f2;
+  --zt-foco-interno: #001d24;
+  --zt-foco-externo: #c18714;
+  --zt-desligado-fundo: #5eabb1;
+  --zt-desligado-texto: #00363d;
+  --zt-glitch-1: #fefadf;
+  --zt-glitch-2: #aa0000;
+  --zt-marca-fundo: #ff9e00;
+  --zt-marca-texto: #251f21;
+  --zt-dente: url('@/assets/kit/dente-royal.svg');
+  --zt-dente-divisor: url('@/assets/kit/dente-divisor-royal.svg');
+  --zt-canto: url('@/assets/kit/canto-escuro.svg');
+  --zt-halo-raios: url('@/assets/kit/halo-raios-escuro.svg');
+  --zt-orbita-img: url('@/assets/kit/orbita-escura.svg');
+  color: var(--zt-texto);
+}
+.zt-cor--dourado,
+.zt-faixa--dourado {
+  --zt-fundo: #c18714;
+  --zt-texto: #251f21;
+  --zt-texto-suave: #251f21;
+  --zt-destaque: #4a0000;
+  --zt-destaque-display: #820202;
+  --zt-destaque-2: #001d24;
+  --zt-linha: #820202;
+  --zt-no: #ad911e;
+  --zt-no-miolo: #ffffff;
+  --zt-acao-fundo: #820202;
+  --zt-acao-texto: #fefadf;
+  --zt-acao-fundo-hover: #aa0000;
+  --zt-acao-trilha: #ff9e00;
+  --zt-acao2-fundo: #fefadf;
+  --zt-acao2-texto: #820202;
+  --zt-superficie: #e3c291;
+  --zt-superficie-texto: #251f21;
+  --zt-superficie-suave: #4b2500;
+  --zt-foco-interno: #251f21;
+  --zt-foco-externo: #fefadf;
+  --zt-desligado-fundo: #d2a55d;
+  --zt-desligado-texto: #4b2500;
+  --zt-glitch-1: #820202;
+  --zt-glitch-2: #fefadf;
+  --zt-marca-fundo: #251f21;
+  --zt-marca-texto: #ff9e00;
+  --zt-dente: url('@/assets/kit/dente-dourado.svg');
+  --zt-dente-divisor: url('@/assets/kit/dente-divisor-dourado.svg');
+  --zt-canto: url('@/assets/kit/canto-claro.svg');
+  --zt-halo-raios: url('@/assets/kit/halo-raios-claro.svg');
+  --zt-orbita-img: url('@/assets/kit/orbita-clara.svg');
+  color: var(--zt-texto);
+}
+.zt-cor--petroleo,
+.zt-faixa--petroleo {
+  --zt-fundo: #062227;
+  --zt-texto: #fefadf;
+  --zt-texto-suave: #aac4c9;
+  --zt-destaque: #ff9e00;
+  --zt-destaque-display: #ff9e00;
+  --zt-destaque-2: #90c6ca;
+  --zt-linha: #c18714;
+  --zt-no: #ad911e;
+  --zt-no-miolo: #ffffff;
+  --zt-acao-fundo: #ff9e00;
+  --zt-acao-texto: #251f21;
+  --zt-acao-fundo-hover: #ffc78c;
+  --zt-acao-trilha: #aa0000;
+  --zt-acao2-fundo: #fefadf;
+  --zt-acao2-texto: #062227;
+  --zt-superficie: #0b5963;
+  --zt-superficie-texto: #fefadf;
+  --zt-superficie-suave: #ccdfe2;
+  --zt-foco-interno: #251f21;
+  --zt-foco-externo: #c18714;
+  --zt-desligado-fundo: #00363d;
+  --zt-desligado-texto: #84a8ae;
+  --zt-glitch-1: #ff9e00;
+  --zt-glitch-2: #169099;
+  --zt-marca-fundo: #ff9e00;
+  --zt-marca-texto: #251f21;
+  --zt-dente: url('@/assets/kit/dente-noite.svg');
+  --zt-dente-divisor: url('@/assets/kit/dente-divisor-escuro.svg');
+  --zt-canto: url('@/assets/kit/canto-escuro.svg');
+  --zt-halo-raios: url('@/assets/kit/halo-raios-escuro.svg');
+  --zt-orbita-img: url('@/assets/kit/orbita-escura.svg');
+  color: var(--zt-texto);
+}
+[data-tema='noite'] {
+  --zt-fundo: #062227;
+  --zt-texto: #fefadf;
+  --zt-texto-suave: #aac4c9;
+  --zt-destaque: #ff9e00;
+  --zt-destaque-display: #ff9e00;
+  --zt-destaque-2: #90c6ca;
+  --zt-linha: #c18714;
+  --zt-no: #ad911e;
+  --zt-no-miolo: #ffffff;
+  --zt-acao-fundo: #ff9e00;
+  --zt-acao-texto: #251f21;
+  --zt-acao-fundo-hover: #ffc78c;
+  --zt-acao-trilha: #aa0000;
+  --zt-acao2-fundo: #fefadf;
+  --zt-acao2-texto: #062227;
+  --zt-superficie: #0b5963;
+  --zt-superficie-texto: #fefadf;
+  --zt-superficie-suave: #ccdfe2;
+  --zt-foco-interno: #251f21;
+  --zt-foco-externo: #c18714;
+  --zt-desligado-fundo: #00363d;
+  --zt-desligado-texto: #84a8ae;
+  --zt-glitch-1: #ff9e00;
+  --zt-glitch-2: #169099;
+  --zt-marca-fundo: #ff9e00;
+  --zt-marca-texto: #251f21;
+  --zt-dente: url('@/assets/kit/dente-noite.svg');
+  --zt-dente-divisor: url('@/assets/kit/dente-divisor-escuro.svg');
+  --zt-canto: url('@/assets/kit/canto-escuro.svg');
+  --zt-halo-raios: url('@/assets/kit/halo-raios-escuro.svg');
+  --zt-orbita-img: url('@/assets/kit/orbita-escura.svg');
+}
+[data-tema='noite'] .zt-cor--clara,
+[data-tema='noite'] .zt-faixa--clara,
+[data-tema='noite'].zt-cor--clara,
+[data-tema='noite'].zt-faixa--clara {
+  --zt-fundo: #062227;
+  --zt-texto: #fefadf;
+  --zt-texto-suave: #aac4c9;
+  --zt-destaque: #ff9e00;
+  --zt-destaque-display: #ff9e00;
+  --zt-destaque-2: #90c6ca;
+  --zt-linha: #c18714;
+  --zt-no: #ad911e;
+  --zt-no-miolo: #ffffff;
+  --zt-acao-fundo: #ff9e00;
+  --zt-acao-texto: #251f21;
+  --zt-acao-fundo-hover: #ffc78c;
+  --zt-acao-trilha: #aa0000;
+  --zt-acao2-fundo: #fefadf;
+  --zt-acao2-texto: #062227;
+  --zt-superficie: #0b5963;
+  --zt-superficie-texto: #fefadf;
+  --zt-superficie-suave: #ccdfe2;
+  --zt-foco-interno: #251f21;
+  --zt-foco-externo: #c18714;
+  --zt-desligado-fundo: #00363d;
+  --zt-desligado-texto: #84a8ae;
+  --zt-glitch-1: #ff9e00;
+  --zt-glitch-2: #169099;
+  --zt-marca-fundo: #ff9e00;
+  --zt-marca-texto: #251f21;
+  --zt-dente: url('@/assets/kit/dente-noite.svg');
+  --zt-dente-divisor: url('@/assets/kit/dente-divisor-escuro.svg');
+  --zt-canto: url('@/assets/kit/canto-escuro.svg');
+  --zt-halo-raios: url('@/assets/kit/halo-raios-escuro.svg');
+  --zt-orbita-img: url('@/assets/kit/orbita-escura.svg');
+  color: var(--zt-texto);
+}
+[data-tema='noite'] .zt-cor--marsala,
+[data-tema='noite'] .zt-faixa--marsala,
+[data-tema='noite'].zt-cor--marsala,
+[data-tema='noite'].zt-faixa--marsala {
+  --zt-fundo: #820202;
+  --zt-texto: #fefadf;
+  --zt-texto-suave: #f2dcbd;
+  --zt-destaque: #ff9e00;
+  --zt-destaque-display: #ff9e00;
+  --zt-destaque-2: #90c6ca;
+  --zt-linha: #c18714;
+  --zt-no: #ad911e;
+  --zt-no-miolo: #ffffff;
+  --zt-acao-fundo: #ff9e00;
+  --zt-acao-texto: #251f21;
+  --zt-acao-fundo-hover: #ffc78c;
+  --zt-acao-trilha: #aa0000;
+  --zt-acao2-fundo: #fefadf;
+  --zt-acao2-texto: #062227;
+  --zt-superficie: #690000;
+  --zt-superficie-texto: #fefadf;
+  --zt-superficie-suave: #f2dcbd;
+  --zt-foco-interno: #251f21;
+  --zt-foco-externo: #ff9e00;
+  --zt-desligado-fundo: #00363d;
+  --zt-desligado-texto: #84a8ae;
+  --zt-glitch-1: #ff9e00;
+  --zt-glitch-2: #169099;
+  --zt-marca-fundo: #ff9e00;
+  --zt-marca-texto: #251f21;
+  --zt-dente: url('@/assets/kit/dente-marsala-noite.svg');
+  --zt-dente-divisor: url('@/assets/kit/dente-divisor-escuro.svg');
+  --zt-canto: url('@/assets/kit/canto-escuro.svg');
+  --zt-halo-raios: url('@/assets/kit/halo-raios-escuro.svg');
+  --zt-orbita-img: url('@/assets/kit/orbita-escura.svg');
+  color: var(--zt-texto);
+}
+[data-tema='noite'] .zt-cor--esmeralda,
+[data-tema='noite'] .zt-faixa--esmeralda,
+[data-tema='noite'].zt-cor--esmeralda,
+[data-tema='noite'].zt-faixa--esmeralda {
+  --zt-fundo: #004027;
+  --zt-texto: #fefadf;
+  --zt-texto-suave: #c8e2d5;
+  --zt-destaque: #ff9e00;
+  --zt-destaque-display: #ff9e00;
+  --zt-destaque-2: #90c6ca;
+  --zt-linha: #c18714;
+  --zt-no: #ad911e;
+  --zt-no-miolo: #ffffff;
+  --zt-acao-fundo: #ff9e00;
+  --zt-acao-texto: #251f21;
+  --zt-acao-fundo-hover: #ffc78c;
+  --zt-acao-trilha: #aa0000;
+  --zt-acao2-fundo: #fefadf;
+  --zt-acao2-texto: #062227;
+  --zt-superficie: #002813;
+  --zt-superficie-texto: #fefadf;
+  --zt-superficie-suave: #c8e2d5;
+  --zt-foco-interno: #251f21;
+  --zt-foco-externo: #ff9e00;
+  --zt-desligado-fundo: #00363d;
+  --zt-desligado-texto: #84a8ae;
+  --zt-glitch-1: #ff9e00;
+  --zt-glitch-2: #169099;
+  --zt-marca-fundo: #ff9e00;
+  --zt-marca-texto: #251f21;
+  --zt-dente: url('@/assets/kit/dente-esmeralda-noite.svg');
+  --zt-dente-divisor: url('@/assets/kit/dente-divisor-escuro.svg');
+  --zt-canto: url('@/assets/kit/canto-escuro.svg');
+  --zt-halo-raios: url('@/assets/kit/halo-raios-escuro.svg');
+  --zt-orbita-img: url('@/assets/kit/orbita-escura.svg');
+  color: var(--zt-texto);
+}
+[data-tema='noite'] .zt-cor--egeu,
+[data-tema='noite'] .zt-faixa--egeu,
+[data-tema='noite'].zt-cor--egeu,
+[data-tema='noite'].zt-faixa--egeu {
+  --zt-fundo: #003038;
+  --zt-texto: #fefadf;
+  --zt-texto-suave: #ccdfe2;
+  --zt-destaque: #ff9e00;
+  --zt-destaque-display: #ff9e00;
+  --zt-destaque-2: #90c6ca;
+  --zt-linha: #c18714;
+  --zt-no: #ad911e;
+  --zt-no-miolo: #ffffff;
+  --zt-acao-fundo: #ff9e00;
+  --zt-acao-texto: #251f21;
+  --zt-acao-fundo-hover: #ffc78c;
+  --zt-acao-trilha: #aa0000;
+  --zt-acao2-fundo: #fefadf;
+  --zt-acao2-texto: #062227;
+  --zt-superficie: #001d24;
+  --zt-superficie-texto: #fefadf;
+  --zt-superficie-suave: #ccdfe2;
+  --zt-foco-interno: #251f21;
+  --zt-foco-externo: #ff9e00;
+  --zt-desligado-fundo: #00363d;
+  --zt-desligado-texto: #84a8ae;
+  --zt-glitch-1: #ff9e00;
+  --zt-glitch-2: #169099;
+  --zt-marca-fundo: #ff9e00;
+  --zt-marca-texto: #251f21;
+  --zt-dente: url('@/assets/kit/dente-egeu-noite.svg');
+  --zt-dente-divisor: url('@/assets/kit/dente-divisor-escuro.svg');
+  --zt-canto: url('@/assets/kit/canto-escuro.svg');
+  --zt-halo-raios: url('@/assets/kit/halo-raios-escuro.svg');
+  --zt-orbita-img: url('@/assets/kit/orbita-escura.svg');
+  color: var(--zt-texto);
+}
+[data-tema='noite'] .zt-cor--royal,
+[data-tema='noite'] .zt-faixa--royal,
+[data-tema='noite'].zt-cor--royal,
+[data-tema='noite'].zt-faixa--royal {
+  --zt-fundo: #004a52;
+  --zt-texto: #fefadf;
+  --zt-texto-suave: #d9f0f2;
+  --zt-destaque: #ff9e00;
+  --zt-destaque-display: #ff9e00;
+  --zt-destaque-2: #90c6ca;
+  --zt-linha: #c18714;
+  --zt-no: #ad911e;
+  --zt-no-miolo: #ffffff;
+  --zt-acao-fundo: #ff9e00;
+  --zt-acao-texto: #251f21;
+  --zt-acao-fundo-hover: #ffc78c;
+  --zt-acao-trilha: #aa0000;
+  --zt-acao2-fundo: #fefadf;
+  --zt-acao2-texto: #062227;
+  --zt-superficie: #00363d;
+  --zt-superficie-texto: #fefadf;
+  --zt-superficie-suave: #d9f0f2;
+  --zt-foco-interno: #251f21;
+  --zt-foco-externo: #ff9e00;
+  --zt-desligado-fundo: #00363d;
+  --zt-desligado-texto: #84a8ae;
+  --zt-glitch-1: #ff9e00;
+  --zt-glitch-2: #169099;
+  --zt-marca-fundo: #ff9e00;
+  --zt-marca-texto: #251f21;
+  --zt-dente: url('@/assets/kit/dente-royal-noite.svg');
+  --zt-dente-divisor: url('@/assets/kit/dente-divisor-escuro.svg');
+  --zt-canto: url('@/assets/kit/canto-escuro.svg');
+  --zt-halo-raios: url('@/assets/kit/halo-raios-escuro.svg');
+  --zt-orbita-img: url('@/assets/kit/orbita-escura.svg');
+  color: var(--zt-texto);
+}
+[data-tema='noite'] .zt-cor--ambar,
+[data-tema='noite'] .zt-faixa--ambar,
+[data-tema='noite'].zt-cor--ambar,
+[data-tema='noite'].zt-faixa--ambar {
+  --zt-fundo: #4b2500;
+  --zt-texto: #fefadf;
+  --zt-texto-suave: #f2dcbd;
+  --zt-destaque: #ff9e00;
+  --zt-destaque-display: #ff9e00;
+  --zt-destaque-2: #90c6ca;
+  --zt-linha: #c18714;
+  --zt-no: #ad911e;
+  --zt-no-miolo: #ffffff;
+  --zt-acao-fundo: #ff9e00;
+  --zt-acao-texto: #251f21;
+  --zt-acao-fundo-hover: #ffc78c;
+  --zt-acao-trilha: #aa0000;
+  --zt-acao2-fundo: #fefadf;
+  --zt-acao2-texto: #062227;
+  --zt-superficie: #311000;
+  --zt-superficie-texto: #fefadf;
+  --zt-superficie-suave: #f2dcbd;
+  --zt-foco-interno: #251f21;
+  --zt-foco-externo: #ff9e00;
+  --zt-desligado-fundo: #00363d;
+  --zt-desligado-texto: #84a8ae;
+  --zt-glitch-1: #ff9e00;
+  --zt-glitch-2: #169099;
+  --zt-marca-fundo: #ff9e00;
+  --zt-marca-texto: #251f21;
+  --zt-dente: url('@/assets/kit/dente-ambar-noite.svg');
+  --zt-dente-divisor: url('@/assets/kit/dente-divisor-escuro.svg');
+  --zt-canto: url('@/assets/kit/canto-escuro.svg');
+  --zt-halo-raios: url('@/assets/kit/halo-raios-escuro.svg');
+  --zt-orbita-img: url('@/assets/kit/orbita-escura.svg');
+  color: var(--zt-texto);
+}
+[data-tema='noite'] .zt-cor--dourado,
+[data-tema='noite'] .zt-faixa--dourado,
+[data-tema='noite'].zt-cor--dourado,
+[data-tema='noite'].zt-faixa--dourado {
+  --zt-fundo: #663b00;
+  --zt-texto: #fefadf;
+  --zt-texto-suave: #f2dcbd;
+  --zt-destaque: #ff9e00;
+  --zt-destaque-display: #ff9e00;
+  --zt-destaque-2: #90c6ca;
+  --zt-linha: #c18714;
+  --zt-no: #ad911e;
+  --zt-no-miolo: #ffffff;
+  --zt-acao-fundo: #ff9e00;
+  --zt-acao-texto: #251f21;
+  --zt-acao-fundo-hover: #ffc78c;
+  --zt-acao-trilha: #aa0000;
+  --zt-acao2-fundo: #fefadf;
+  --zt-acao2-texto: #062227;
+  --zt-superficie: #4b2500;
+  --zt-superficie-texto: #fefadf;
+  --zt-superficie-suave: #f2dcbd;
+  --zt-foco-interno: #251f21;
+  --zt-foco-externo: #ff9e00;
+  --zt-desligado-fundo: #00363d;
+  --zt-desligado-texto: #84a8ae;
+  --zt-glitch-1: #ff9e00;
+  --zt-glitch-2: #169099;
+  --zt-marca-fundo: #ff9e00;
+  --zt-marca-texto: #251f21;
+  --zt-dente: url('@/assets/kit/dente-dourado-noite.svg');
+  --zt-dente-divisor: url('@/assets/kit/dente-divisor-escuro.svg');
+  --zt-canto: url('@/assets/kit/canto-escuro.svg');
+  --zt-halo-raios: url('@/assets/kit/halo-raios-escuro.svg');
+  --zt-orbita-img: url('@/assets/kit/orbita-escura.svg');
+  color: var(--zt-texto);
+}
+[data-tema='noite'] .zt-cor--petroleo,
+[data-tema='noite'] .zt-faixa--petroleo,
+[data-tema='noite'].zt-cor--petroleo,
+[data-tema='noite'].zt-faixa--petroleo {
+  --zt-fundo: #062227;
+  --zt-texto: #fefadf;
+  --zt-texto-suave: #aac4c9;
+  --zt-destaque: #ff9e00;
+  --zt-destaque-display: #ff9e00;
+  --zt-destaque-2: #90c6ca;
+  --zt-linha: #c18714;
+  --zt-no: #ad911e;
+  --zt-no-miolo: #ffffff;
+  --zt-acao-fundo: #ff9e00;
+  --zt-acao-texto: #251f21;
+  --zt-acao-fundo-hover: #ffc78c;
+  --zt-acao-trilha: #aa0000;
+  --zt-acao2-fundo: #fefadf;
+  --zt-acao2-texto: #062227;
+  --zt-superficie: #0b5963;
+  --zt-superficie-texto: #fefadf;
+  --zt-superficie-suave: #ccdfe2;
+  --zt-foco-interno: #251f21;
+  --zt-foco-externo: #c18714;
+  --zt-desligado-fundo: #00363d;
+  --zt-desligado-texto: #84a8ae;
+  --zt-glitch-1: #ff9e00;
+  --zt-glitch-2: #169099;
+  --zt-marca-fundo: #ff9e00;
+  --zt-marca-texto: #251f21;
+  --zt-dente: url('@/assets/kit/dente-noite.svg');
+  --zt-dente-divisor: url('@/assets/kit/dente-divisor-escuro.svg');
+  --zt-canto: url('@/assets/kit/canto-escuro.svg');
+  --zt-halo-raios: url('@/assets/kit/halo-raios-escuro.svg');
+  --zt-orbita-img: url('@/assets/kit/orbita-escura.svg');
+  color: var(--zt-texto);
+}

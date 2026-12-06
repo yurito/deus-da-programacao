@@ -1,0 +1,22 @@
+.zt-raiz {
+  background: var(--zt-fundo);
+  color: var(--zt-texto);
+  font-family: var(--zt-fonte-corpo);
+  font-size: var(--zt-fs-corpo);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.zt-raiz *,
+.zt-raiz *::before,
+.zt-raiz *::after {
+  box-sizing: border-box;
+}
+:where(.zt-raiz) a {
+  color: inherit;
+}
+:where(.zt-raiz) :where(:focus-visible) {
+  outline: var(--zt-anel) solid var(--zt-foco-externo);
+  outline-offset: var(--zt-anel);
+  box-shadow: 0 0 0 var(--zt-anel) var(--zt-foco-interno);
+}
