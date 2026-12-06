@@ -1,0 +1,87 @@
+@media (prefers-reduced-motion: reduce) {
+  .zt-halo__raios,
+  .zt-halo__disco,
+  .zt-halo__luz,
+  .zt-orbita,
+  .zt-orbita__simbolo,
+  .zt-orbita-img,
+  .zt-barramento::after,
+  .zt-divisor--circuito::after,
+  .zt-timeline::after,
+  .zt-coluna-circuito::after,
+  .zt-costura::before,
+  .zt-marquee__trilho,
+  .zt-marquee--zumbitech::before,
+  .zt-no--atual::after,
+  .zt-no--gira,
+  .zt-no--acende,
+  .zt-loader,
+  .zt-loader::before,
+  .zt-loader-trilha > .zt-no,
+  .zt-vazio__no,
+  .zt-btn[aria-busy='true'] .zt-btn__no,
+  .zt-btn[aria-busy='true']::after,
+  .zt-no.zt-estoura,
+  .zt-no.zt-estoura-b,
+  .zt-btn[data-estado='imprimindo']::after {
+    animation: none !important;
+  }
+  .zt-cortina::before,
+  .zt-particula,
+  .zt-estouro__anel,
+  .zt-glitch::before,
+  .zt-glitch::after,
+  .zt-glitch-faixas {
+    display: none !important;
+  }
+  .zt-entra--sobe,
+  .zt-entra--tece,
+  .zt-entra--tece-d,
+  .zt-entra--desdobra,
+  .zt-entra--acende,
+  .zt-entra--orbita,
+  .zt-entra--cortina,
+  .zt-faixa--desdobra::before,
+  .zt-acordeao__cabeca[aria-expanded='true'] + .zt-acordeao__painel,
+  .zt-recibo[data-estado='imprimindo'] .zt-rec-folha,
+  .zt-recibo[data-estado='imprimindo'] .zt-rec-linha,
+  .zt-recibo[data-estado='imprimindo'] .zt-rec-no,
+  .zt-recibo[data-estado='pronto'] .zt-rec-no,
+  .zt-is-feito .zt-icone .zt-ic-no,
+  .zt-icone.zt-is-feito .zt-ic-no {
+    animation: zt-cruza 150ms linear both !important;
+    transform: none;
+    clip-path: none;
+  }
+  .zt-btn,
+  .zt-btn::before,
+  .zt-btn::after,
+  .zt-btn__no,
+  .zt-chip::after,
+  .zt-card,
+  .zt-card::after,
+  .zt-card__kente,
+  .zt-tab,
+  .zt-tab__no,
+  .zt-tab::after,
+  .zt-acordeao__no,
+  .zt-pilar__simbolo,
+  .zt-pilar__simbolo::before,
+  .zt-no::before,
+  button.zt-no,
+  .zt-icone,
+  .zt-icone .zt-ic-a,
+  .zt-icone .zt-ic-no,
+  .zt-menu__indicador,
+  .zt-guia__no,
+  .zt-menu__item,
+  .zt-icone-btn::before {
+    transition-duration: 150ms !important;
+    transition-property: opacity, background-color, color !important;
+  }
+  .zt-cortina--a::after,
+  .zt-cortina--b::after {
+    animation: zt-cortina-calma 300ms linear both !important;
+    transform: none !important;
+  }
+}

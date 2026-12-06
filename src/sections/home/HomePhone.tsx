@@ -37,12 +37,12 @@ const Top = () => {
 const PhoneHalo = () => {
   const { t } = useI18n();
   const { compact } = useLayout();
-  const { calm } = useNavigation();
+  const { still } = useNavigation();
   const offset = useStageMotion();
   const x = useTransform(offset.x, (value) => value * PHONE_DRAG_PARALLAX.x);
   const y = useTransform(offset.y, (value) => value * PHONE_DRAG_PARALLAX.y);
   return (
-    <m.div className={styles.halo} style={calm ? undefined : { x, y }}>
+    <m.div className={styles.halo} style={still ? undefined : { x, y }}>
       <Halo size={compact ? HALO_SIZES.compact : HALO_SIZES.phone} alt={t('home.bust')} />
     </m.div>
   );

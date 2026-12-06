@@ -14,8 +14,8 @@ import { Curtain } from '@/ui/chrome/Curtain';
 export const Portfolio = () => {
   const { t } = useI18n();
   const { band } = useLayout();
-  const { state, calm } = useNavigation();
-  const offset = useStageOffset(state.bounce, calm);
+  const { state, still } = useNavigation();
+  const offset = useStageOffset(state.bounce, still);
   const gestures = useStageGestures(offset);
   useSectionFocus();
   const classes = ['zt-raiz', band.topology, `zt-cor--${MAP[state.shown].color}`, styles.root];

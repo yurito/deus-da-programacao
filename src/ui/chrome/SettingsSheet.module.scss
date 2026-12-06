@@ -72,10 +72,6 @@
   cursor: default;
 }
 
-:global([data-movimento='calmo']) .sheet {
-  transition-duration: 150ms;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .sheet {
     transition-duration: 150ms;

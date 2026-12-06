@@ -1,3 +1,5 @@
+@use 'sass:map';
+
 @mixin current-node {
   background: var(--zt-no);
 
@@ -17,10 +19,6 @@
   @media (prefers-reduced-motion: reduce) {
     @content;
   }
-
-  :global([data-movimento='calmo']) & {
-    @content;
-  }
 }
 
 @mixin parallax($x, $y, $duration) {
@@ -31,4 +29,64 @@
     transform: none;
     transition: none;
   }
+}
+
+@mixin chamfer-focus {
+  outline: none;
+  filter: drop-shadow(2px 0 0 #251f21) drop-shadow(-2px 0 0 #251f21) drop-shadow(0 2px 0 #251f21)
+    drop-shadow(0 -2px 0 #251f21) drop-shadow(2px 0 0 #ff9e00) drop-shadow(-2px 0 0 #ff9e00)
+    drop-shadow(0 2px 0 #ff9e00) drop-shadow(0 -2px 0 #ff9e00);
+}
+
+@mixin small-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+
+  :global(.zt-chip) {
+    min-height: 28px;
+    padding: 0 10px 0 26px;
+    font-size: 12.5px;
+  }
+}
+
+@mixin heading {
+  .category {
+    --zt-i: 0;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    :global(.zt-categoria) {
+      flex: none;
+    }
+  }
+
+  .title {
+    --zt-i: 1;
+
+    margin: 0;
+  }
+}
+
+@mixin side-stage($bands) {
+  .stage {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+  }
+
+  @each $band, $values in $bands {
+    .#{$band} {
+      left: map.get($values, stage-left);
+      right: map.get($values, stage-right);
+    }
+  }
+}
+
+@mixin inverted-surface {
+  --zt-superficie: var(--zt-fundo);
+  --zt-superficie-texto: var(--zt-texto);
 }

@@ -6,7 +6,6 @@ import { DPad } from '@/ui/chrome/DPad';
 import { Logo } from '@/ui/chrome/Logo';
 import { SectionMenu } from '@/ui/chrome/SectionMenu';
 import styles from '@/ui/chrome/SideChrome.module.scss';
-import { CalmToggle } from '@/ui/preferences/CalmToggle';
 import { LanguageSwitch } from '@/ui/preferences/LanguageSwitch';
 import { ThemeToggle } from '@/ui/preferences/ThemeToggle';
 
@@ -23,7 +22,6 @@ export const SideChrome = () => {
         {t('navigation.hintShort')}
       </p>
       <div className={styles.preferences}>
-        <CalmToggle compact />
         <ThemeToggle />
         <LanguageSwitch />
       </div>

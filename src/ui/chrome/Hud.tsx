@@ -3,7 +3,6 @@ import { MAP } from '@/navigation/map';
 import { useNavigation } from '@/navigation/NavigationProvider';
 import styles from '@/ui/chrome/Hud.module.scss';
 import { MiniMap } from '@/ui/chrome/MiniMap';
-import { CalmToggle } from '@/ui/preferences/CalmToggle';
 import { LanguageSwitch } from '@/ui/preferences/LanguageSwitch';
 import { ThemeToggle } from '@/ui/preferences/ThemeToggle';
 
@@ -14,7 +13,6 @@ export const Hud = () => {
     <div className={[styles.hud, `zt-cor--${MAP[shown].color}`].join(' ')}>
       <MiniMap />
       <div className={styles.row}>
-        <CalmToggle compact />
         <ThemeToggle />
         <LanguageSwitch />
       </div>

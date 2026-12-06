@@ -1,16 +1,10 @@
 import { useI18n } from '@/i18n/I18nProvider';
+import { SIDE_TYPE, type SideBand } from '@/layout/sideType';
 import styles from '@/sections/about/AboutSide.module.scss';
 import { AiPanel, CertificationsPanel, SkillsPanel } from '@/sections/about/SidePanels';
 import { CvButton } from '@/ui/contact/CvButton';
 import { Icon } from '@/ui/icon/Icon';
 import { useTabs } from '@/ui/tabs/useTabs';
-
-type SideBand = 'laptop' | 'tablet';
-
-const TYPE: Readonly<Record<SideBand, { title: string; body: string }>> = {
-  laptop: { title: 'zt-titulo-2', body: 'zt-corpo' },
-  tablet: { title: 'zt-titulo-3', body: 'zt-legenda' },
-};
 
 const TABS = [
   { label: 'tabAi', Panel: AiPanel },
@@ -20,7 +14,7 @@ const TABS = [
 
 const Editorial = ({ band }: { readonly band: SideBand }) => {
   const { t } = useI18n();
-  const body = [TYPE[band].body, 'zt-entra--sobe', styles.body].join(' ');
+  const body = [SIDE_TYPE[band].body, 'zt-entra--sobe', styles.body].join(' ');
   return (
     <div className={styles.editorial}>
       <div className={['zt-entra--sobe', styles.category].join(' ')}>
@@ -31,7 +25,7 @@ const Editorial = ({ band }: { readonly band: SideBand }) => {
         <span className="zt-rotulo">{t('about.side.tag')}</span>
       </div>
       <h1
-        className={[TYPE[band].title, 'zt-entra--sobe', styles.title].join(' ')}
+        className={[SIDE_TYPE[band].title, 'zt-entra--sobe', styles.title].join(' ')}
         id="h-sobre"
         tabIndex={-1}
       >

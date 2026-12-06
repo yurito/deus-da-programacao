@@ -1,0 +1,154 @@
+@use 'sass:map';
+@use '@/styles/mixins';
+
+$bands: (
+  laptop: (
+    stage-left: 264px,
+    stage-right: 48px,
+    top: 96px,
+    top-width: 760px,
+    gallery-top: 268px,
+    gallery-width: 1054px,
+    gallery-height: 384px,
+    gap: 28px,
+    card-width: 520px,
+    card-height: 360px,
+    controls-top: 662px,
+  ),
+  tablet: (
+    stage-left: 128px,
+    stage-right: 36px,
+    top: 84px,
+    top-width: 600px,
+    gallery-top: 244px,
+    gallery-width: 860px,
+    gallery-height: 362px,
+    gap: 24px,
+    card-width: 440px,
+    card-height: 338px,
+    controls-top: 616px,
+  ),
+);
+
+@include mixins.side-stage($bands);
+
+@each $band, $values in $bands {
+  .#{$band} {
+    .top {
+      top: map.get($values, top);
+      width: map.get($values, top-width);
+    }
+
+    .lede {
+      max-width: map.get($values, top-width);
+    }
+
+    .gallery {
+      top: map.get($values, gallery-top);
+      width: map.get($values, gallery-width);
+      height: map.get($values, gallery-height);
+    }
+
+    .track {
+      gap: map.get($values, gap);
+    }
+
+    .card {
+      width: map.get($values, card-width);
+      height: map.get($values, card-height);
+    }
+
+    .controls {
+      top: map.get($values, controls-top);
+    }
+  }
+}
+
+.top {
+  position: absolute;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@include mixins.heading;
+
+.lede {
+  --zt-i: 2;
+
+  margin: 0;
+}
+
+.gallery {
+  --zt-i: 3;
+
+  position: absolute;
+  left: 0;
+  overflow: visible;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.track {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+}
+
+.card:global(.zt-card) {
+  flex: none;
+  gap: 10px;
+  padding: 28px 30px 30px;
+  transition:
+    transform 720ms var(--zt-curva-mola),
+    opacity 420ms;
+
+  p,
+  h2 {
+    margin: 0;
+  }
+
+  @include mixins.still {
+    transition: none;
+  }
+}
+
+.far {
+  opacity: 0.72;
+  transform: scale(0.9);
+
+  @include mixins.still {
+    transform: none;
+  }
+}
+
+.chips {
+  @include mixins.small-chips;
+}
+
+.controls {
+  --zt-i: 4;
+
+  position: absolute;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+
+  :global(.zt-no) {
+    --zt-no-tam: 14px;
+  }
+}

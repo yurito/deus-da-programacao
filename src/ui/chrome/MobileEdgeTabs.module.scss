@@ -70,10 +70,6 @@
   }
 }
 
-:global([data-movimento='calmo']) .ribbon {
-  animation: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .ribbon {
     animation: none !important;

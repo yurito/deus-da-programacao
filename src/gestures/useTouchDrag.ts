@@ -2,6 +2,7 @@ import { useDrag } from '@use-gesture/react';
 import { useCallback, useState } from 'react';
 
 import { touchMove, touchPasses, type TouchMove } from '@/gestures/drag';
+import { useCarouselTouch } from '@/gestures/useCarouselTouch';
 import { samePeek, type PeekState } from '@/gestures/peek';
 import type { ClickGuard } from '@/gestures/useClickGuard';
 import { TOUCH_DRAG } from '@/navigation/constants';
@@ -22,6 +23,7 @@ const peekFor = (from: SectionId, move: TouchMove): PeekState | null =>
 export const useTouchDrag = (offset: StageOffset, guard: ClickGuard) => {
   const { state, go, isBusy } = useNavigation();
   const [peek, setPeek] = useState<PeekState | null>(null);
+  const carousel = useCarouselTouch(guard);
 
   const showPeek = useCallback((next: PeekState | null) => {
     setPeek((current) => (samePeek(current, next) ? current : next));
@@ -37,19 +39,25 @@ export const useTouchDrag = (offset: StageOffset, guard: ClickGuard) => {
     offset.release();
   };
 
+  const finish = (move: TouchMove, tap: boolean, elapsedMs: number) => {
+    if (tap) {
+      offset.release();
+      return;
+    }
+    settle(move, elapsedMs);
+  };
+
   const bind = useDrag(
-    ({ first, last, tap, cancel, movement, elapsedTime }) => {
+    (gesture) => {
+      const { first, last, tap, cancel, movement, elapsedTime } = gesture;
       if (first && isBusy()) {
         cancel();
         return;
       }
+      if (carousel(gesture)) return;
       const move = touchMove(state.section, movement);
-      if (last && tap) {
-        offset.release();
-        return;
-      }
       if (last) {
-        settle(move, elapsedTime);
+        finish(move, tap, elapsedTime);
         return;
       }
       offset.follow(...move.shift);

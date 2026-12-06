@@ -10,6 +10,7 @@ import { localeFromPath } from '@/i18n/locale';
 import { LayoutProvider } from '@/layout/LayoutProvider';
 import { NavigationProvider } from '@/navigation/NavigationProvider';
 import { PreferencesProvider } from '@/preferences/PreferencesProvider';
+import { SelectionProvider } from '@/selection/SelectionProvider';
 
 const root = document.getElementById('root');
 
@@ -21,7 +22,9 @@ if (root) {
           <PreferencesProvider>
             <LayoutProvider>
               <NavigationProvider>
-                <Portfolio />
+                <SelectionProvider>
+                  <Portfolio />
+                </SelectionProvider>
               </NavigationProvider>
             </LayoutProvider>
           </PreferencesProvider>

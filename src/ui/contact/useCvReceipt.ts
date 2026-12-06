@@ -6,7 +6,7 @@ import { CV_PRINT } from '@/ui/contact/constants';
 export type CvState = 'idle' | 'printing' | 'ready';
 
 export const useCvReceipt = () => {
-  const { calm } = useNavigation();
+  const { still } = useNavigation();
   const [state, setState] = useState<CvState>('idle');
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -24,7 +24,7 @@ export const useCvReceipt = () => {
       () => {
         setState('ready');
       },
-      calm ? CV_PRINT.calmMs : CV_PRINT.fullMs,
+      still ? CV_PRINT.stillMs : CV_PRINT.fullMs,
     );
   };
 

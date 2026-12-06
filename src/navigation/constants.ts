@@ -10,8 +10,8 @@ export const GRID = {
 export const TIMING = {
   swapMs: 450,
   endMs: 920,
-  calmSwapMs: 150,
-  calmEndMs: 320,
+  stillSwapMs: 150,
+  stillEndMs: 320,
   focusDelayMs: 60,
   enterMs: 760,
   bounceMs: 520,

@@ -1,0 +1,89 @@
+.journey {
+  position: absolute;
+  inset: 0;
+}
+
+.title {
+  position: absolute;
+  left: 20px;
+  right: 30px;
+  top: 72px;
+  margin: 0;
+  font-size: 26px;
+}
+
+.timeline {
+  position: absolute;
+  left: 20px;
+  right: 16px;
+  top: 138px;
+}
+
+.line:global(.zt-timeline) {
+  gap: 6px;
+  padding-left: 58px;
+}
+
+.item {
+  > :global(.zt-no) {
+    --zt-no-tam: 22px;
+
+    left: -52px;
+    top: 10px;
+  }
+
+  > :global(.zt-no--atual) {
+    --zt-no-tam: 30px;
+
+    left: -56px;
+    top: 8px;
+  }
+}
+
+.head {
+  display: grid;
+  gap: 1px;
+  width: 100%;
+  min-height: 54px;
+  padding: 4px 4px 5px 0;
+  border: 0;
+  background: none;
+  color: var(--zt-texto);
+  text-align: left;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 2px var(--zt-foco-interno),
+      0 0 0 4px var(--zt-foco-externo);
+  }
+}
+
+.period:global(.zt-overline) {
+  color: var(--zt-destaque);
+  font-size: 9.5px;
+}
+
+.company {
+  font: 700 20px/1.15 var(--zt-fonte-display);
+}
+
+.role {
+  color: var(--zt-texto-suave);
+  font-size: 13px;
+}
+
+.item .detail {
+  --zt-i: 0;
+
+  margin: 0 0 6px;
+  padding: 10px 12px;
+  background: var(--zt-superficie);
+  color: var(--zt-superficie-texto);
+  font-size: 13.5px;
+  line-height: 1.5;
+  clip-path: var(--zt-forma-chanfro);
+  animation-duration: var(--zt-dur-lento);
+  animation-timing-function: var(--zt-curva-saida);
+}

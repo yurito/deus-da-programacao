@@ -155,10 +155,6 @@
   display: block;
 }
 
-:global([data-movimento='calmo']) .tab {
-  transition-duration: 150ms;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .tab {
     transition-duration: 150ms;

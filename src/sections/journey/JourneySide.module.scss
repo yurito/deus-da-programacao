@@ -1,0 +1,140 @@
+@use 'sass:map';
+@use '@/styles/mixins';
+
+$bands: (
+  laptop: (
+    stage-left: 264px,
+    stage-right: 48px,
+    top: 96px,
+    timeline-top: 160px,
+    timeline-width: 420px,
+    detail-width: 576px,
+    detail-bottom: 56px,
+  ),
+  tablet: (
+    stage-left: 128px,
+    stage-right: 36px,
+    top: 84px,
+    timeline-top: 140px,
+    timeline-width: 330px,
+    detail-width: 500px,
+    detail-bottom: 40px,
+  ),
+);
+
+@include mixins.side-stage($bands);
+
+@each $band, $values in $bands {
+  .#{$band} {
+    .category,
+    .detail {
+      top: map.get($values, top);
+    }
+
+    .timeline {
+      top: map.get($values, timeline-top);
+      width: map.get($values, timeline-width);
+    }
+
+    .detail {
+      width: map.get($values, detail-width);
+      bottom: map.get($values, detail-bottom);
+    }
+  }
+}
+
+.category {
+  --zt-i: 0;
+
+  position: absolute;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  h1 {
+    flex: none;
+    margin: 0;
+  }
+}
+
+.timeline {
+  position: absolute;
+  left: 0;
+
+  :global(.zt-timeline) {
+    gap: 6px;
+  }
+
+  :global(.zt-timeline__item) > :global(.zt-no) {
+    top: 14px;
+  }
+}
+
+.stop {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  padding: 10px 14px 12px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  clip-path: var(--zt-forma-chanfro);
+  transition: background-color var(--zt-dur-base);
+
+  &:hover {
+    background: rgb(254 250 223 / 8%);
+  }
+
+  &[aria-pressed='true'] {
+    background: var(--zt-superficie);
+  }
+
+  b {
+    font: 800 var(--zt-fs-titulo-4) / 1.15 var(--zt-fonte-display);
+  }
+
+  :global(.zt-rotulo) {
+    color: var(--zt-texto-suave);
+  }
+}
+
+.detail {
+  position: absolute;
+  right: 0;
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  padding: 30px 32px;
+  overflow: hidden;
+  background: var(--zt-superficie);
+  color: var(--zt-superficie-texto);
+  clip-path: var(--zt-forma-chanfro-g);
+  animation-duration: 520ms;
+
+  p,
+  h2 {
+    margin: 0;
+  }
+}
+
+.roles:global(.zt-titulo-4) {
+  font-family: var(--zt-fonte-corpo);
+  font-weight: 600;
+}
+
+.body {
+  user-select: text;
+}
+
+.chips {
+  @include mixins.small-chips;
+}

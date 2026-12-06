@@ -6,11 +6,11 @@ import type { Direction } from '@/navigation/map';
 
 export interface StageCustom {
   readonly direction: Direction;
-  readonly calm: boolean;
+  readonly still: boolean;
 }
 
 const MS = 1000;
-const CALM = { duration: TIMING.calmSwapMs / MS, ease: 'linear' } as const;
+const STILL = { duration: TIMING.stillSwapMs / MS, ease: 'linear' } as const;
 
 const shift = (direction: Direction, amount: string, towards: boolean) => {
   const negative = isForward(direction) !== towards;
@@ -19,17 +19,17 @@ const shift = (direction: Direction, amount: string, towards: boolean) => {
 };
 
 export const stageVariants: Variants = {
-  enter: ({ direction, calm }: StageCustom) =>
-    calm ? { opacity: 0 } : { opacity: 1, ...shift(direction, STAGE_MOTION.enterOffset, true) },
-  center: ({ calm }: StageCustom) => ({
+  enter: ({ direction, still }: StageCustom) =>
+    still ? { opacity: 0 } : { opacity: 1, ...shift(direction, STAGE_MOTION.enterOffset, true) },
+  center: ({ still }: StageCustom) => ({
     x: 0,
     y: 0,
     opacity: 1,
-    transition: calm ? CALM : { duration: TIMING.enterMs / MS, ease: STAGE_MOTION.easeOut },
+    transition: still ? STILL : { duration: TIMING.enterMs / MS, ease: STAGE_MOTION.easeOut },
   }),
-  exit: ({ direction, calm }: StageCustom) =>
-    calm ?
-      { opacity: 0, transition: CALM }
+  exit: ({ direction, still }: StageCustom) =>
+    still ?
+      { opacity: 0, transition: STILL }
     : {
         ...shift(direction, STAGE_MOTION.exitOffset, false),
         opacity: STAGE_MOTION.exitOpacity,

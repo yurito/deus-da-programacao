@@ -2,9 +2,9 @@ import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 
-import { renderPortfolio, settle, setupCalmPortfolio } from '@/test/renderPortfolio';
+import { renderPortfolio, settle, setupStillPortfolio } from '@/test/renderPortfolio';
 
-setupCalmPortfolio();
+setupStillPortfolio();
 
 describe('navigation', () => {
   it('steps with the arrow keys and moves focus to the new section', async () => {
