@@ -22,9 +22,9 @@ test('opens the portfolio in Portuguese and walks down to Contact', async ({ pag
   );
 });
 
-test('serves the English page with its own share image', async ({ page }) => {
+test('keeps the English page even when Portuguese was chosen before', async ({ page }) => {
   await page.addInitScript(() => {
-    localStorage.setItem('yurito:locale', 'en');
+    localStorage.setItem('yurito:locale', 'pt-BR');
   });
   await page.goto('/en/');
 
