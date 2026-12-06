@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { I18nProvider } from '@/i18n/I18nProvider';
+import { ptBR } from '@/i18n/pt-BR';
 import { STORAGE_KEYS } from '@/preferences/constants';
 import { goTo } from '@/preferences/navigation';
 import { PreferencesProvider } from '@/preferences/PreferencesProvider';
@@ -13,7 +14,7 @@ vi.mock('@/preferences/navigation', () => ({ goTo: vi.fn() }));
 
 const renderControls = () =>
   render(
-    <I18nProvider locale="pt-BR">
+    <I18nProvider locale="pt-BR" messages={ptBR}>
       <PreferencesProvider>
         <ThemeToggle />
         <LanguageSwitch />

@@ -1,6 +1,14 @@
 import type { Messages } from '@/i18n/messages';
 
 export const en: Messages = {
+  meta: {
+    title: 'Yuri Farias · Deus da Programação',
+    description:
+      'Senior Full-Stack, Cloud & AI-First Software Engineer. Since 2010, writing the kind of system you only notice when it goes down. And it does not go down.',
+    imageAlt:
+      "Hi! I'm Yuri Farias, a.k.a. Deus da Programação. Senior Full-Stack, Cloud & AI-First Software Engineer.",
+    ogLocale: 'en_US',
+  },
   languages: {
     pt: 'Português',
     en: 'English',
