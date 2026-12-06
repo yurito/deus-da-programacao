@@ -44,12 +44,11 @@
             /bot|crawl|spider|slurp|facebookexternalhit|whatsapp|preview/i.test(navigator.userAgent)
           )
             return;
+          if (location.pathname !== '/') return;
           var language = (navigator.language || '').toLowerCase();
           var wanted =
             store.getItem('yurito:locale') || (language.indexOf('pt') === 0 ? 'pt-BR' : 'en');
-          var onEnglish = location.pathname.indexOf('/en') === 0;
-          if (wanted === 'en' && !onEnglish) location.replace('/en/' + location.hash);
-          if (wanted === 'pt-BR' && onEnglish) location.replace('/' + location.hash);
+          if (wanted === 'en') location.replace('/en/' + location.hash);
         } catch (error) {
           return;
         }
