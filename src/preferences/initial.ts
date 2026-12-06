@@ -8,7 +8,7 @@ const isTheme = (value: string | null): value is Theme => THEMES.some((theme) =>
 const darkQuery = () =>
   typeof window.matchMedia === 'function' ? window.matchMedia(DARK_QUERY) : undefined;
 
-export const systemTheme = (): Theme => (darkQuery()?.matches ? 'noite' : 'claro');
+const systemTheme = (): Theme => (darkQuery()?.matches ? 'noite' : 'claro');
 
 export const savedTheme = () => {
   const stored = readPreference(STORAGE_KEYS.theme);
