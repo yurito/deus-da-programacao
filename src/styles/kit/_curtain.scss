@@ -1,0 +1,95 @@
+.zt-cortina {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  visibility: hidden;
+}
+.zt-cortina::before,
+.zt-cortina::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.zt-cortina::before {
+  background: var(--zt-acao-fundo);
+}
+.zt-cortina::after {
+  background: var(--zt-fundo);
+}
+.zt-cortina--direita::before,
+.zt-cortina--direita::after {
+  left: -30%;
+  right: -30%;
+  clip-path: polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%, 12% 50%);
+}
+.zt-cortina--esquerda::before,
+.zt-cortina--esquerda::after {
+  left: -30%;
+  right: -30%;
+  clip-path: polygon(12% 0, 100% 0, 88% 50%, 100% 100%, 12% 100%, 0 50%);
+}
+.zt-cortina--baixo::before,
+.zt-cortina--baixo::after {
+  top: -30%;
+  bottom: -30%;
+  clip-path: polygon(0 0, 50% 12%, 100% 0, 100% 88%, 50% 100%, 0 88%);
+}
+.zt-cortina--cima::before,
+.zt-cortina--cima::after {
+  top: -30%;
+  bottom: -30%;
+  clip-path: polygon(0 12%, 50% 0, 100% 12%, 100% 100%, 50% 88%, 0 100%);
+}
+.zt-cortina--a,
+.zt-cortina--b {
+  visibility: visible;
+}
+.zt-cortina--a.zt-cortina--direita::before {
+  animation: zt-cortina-dir 900ms var(--zt-curva-cerimonia) both;
+}
+.zt-cortina--a.zt-cortina--direita::after {
+  animation: zt-cortina-dir 900ms var(--zt-curva-cerimonia) 70ms both;
+}
+.zt-cortina--b.zt-cortina--direita::before {
+  animation: zt-cortina-dir-b 900ms var(--zt-curva-cerimonia) both;
+}
+.zt-cortina--b.zt-cortina--direita::after {
+  animation: zt-cortina-dir-b 900ms var(--zt-curva-cerimonia) 70ms both;
+}
+.zt-cortina--a.zt-cortina--esquerda::before {
+  animation: zt-cortina-esq 900ms var(--zt-curva-cerimonia) both;
+}
+.zt-cortina--a.zt-cortina--esquerda::after {
+  animation: zt-cortina-esq 900ms var(--zt-curva-cerimonia) 70ms both;
+}
+.zt-cortina--b.zt-cortina--esquerda::before {
+  animation: zt-cortina-esq-b 900ms var(--zt-curva-cerimonia) both;
+}
+.zt-cortina--b.zt-cortina--esquerda::after {
+  animation: zt-cortina-esq-b 900ms var(--zt-curva-cerimonia) 70ms both;
+}
+.zt-cortina--a.zt-cortina--baixo::before {
+  animation: zt-cortina-baixo 900ms var(--zt-curva-cerimonia) both;
+}
+.zt-cortina--a.zt-cortina--baixo::after {
+  animation: zt-cortina-baixo 900ms var(--zt-curva-cerimonia) 70ms both;
+}
+.zt-cortina--b.zt-cortina--baixo::before {
+  animation: zt-cortina-baixo-b 900ms var(--zt-curva-cerimonia) both;
+}
+.zt-cortina--b.zt-cortina--baixo::after {
+  animation: zt-cortina-baixo-b 900ms var(--zt-curva-cerimonia) 70ms both;
+}
+.zt-cortina--a.zt-cortina--cima::before {
+  animation: zt-cortina-cima 900ms var(--zt-curva-cerimonia) both;
+}
+.zt-cortina--a.zt-cortina--cima::after {
+  animation: zt-cortina-cima 900ms var(--zt-curva-cerimonia) 70ms both;
+}
+.zt-cortina--b.zt-cortina--cima::before {
+  animation: zt-cortina-cima-b 900ms var(--zt-curva-cerimonia) both;
+}
+.zt-cortina--b.zt-cortina--cima::after {
+  animation: zt-cortina-cima-b 900ms var(--zt-curva-cerimonia) 70ms both;
+}

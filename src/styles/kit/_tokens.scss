@@ -1,0 +1,274 @@
+@property --zt-trilha {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 0%;
+}
+:root {
+  --zt-grafite: #2d2c29;
+  --zt-grafite-profundo: #251f21;
+  --zt-dourado: #c18714;
+  --zt-dourado-circuito: #ad911e;
+  --zt-marsala: #aa0000;
+  --zt-marsala-profundo: #820202;
+  --zt-esmeralda: #007452;
+  --zt-royal: #169099;
+  --zt-egeu: #0b5963;
+  --zt-offwhite: #fefadf;
+  --zt-ambar: #ff9e00;
+  --zt-petroleo: #062227;
+  --zt-branco-no: #ffffff;
+  --zt-dourado-50: #fff5e7;
+  --zt-dourado-100: #fbedd9;
+  --zt-dourado-200: #f2dcbd;
+  --zt-dourado-300: #e3c291;
+  --zt-dourado-400: #d2a55d;
+  --zt-dourado-500: #c18714;
+  --zt-dourado-600: #9f6b00;
+  --zt-dourado-700: #825300;
+  --zt-dourado-800: #663b00;
+  --zt-dourado-900: #4b2500;
+  --zt-dourado-950: #311000;
+  --zt-marsala-50: #fff4f2;
+  --zt-marsala-100: #ffe6e2;
+  --zt-marsala-200: #fecdc5;
+  --zt-marsala-300: #f1aea3;
+  --zt-marsala-400: #e18a7d;
+  --zt-marsala-500: #d06557;
+  --zt-marsala-600: #bc3d31;
+  --zt-marsala-700: #aa0000;
+  --zt-marsala-800: #890000;
+  --zt-marsala-900: #690000;
+  --zt-marsala-950: #4a0000;
+  --zt-esmeralda-50: #edfbf4;
+  --zt-esmeralda-100: #e0f2e9;
+  --zt-esmeralda-200: #c8e2d5;
+  --zt-esmeralda-300: #a9cdbc;
+  --zt-esmeralda-400: #85b69f;
+  --zt-esmeralda-500: #619e83;
+  --zt-esmeralda-600: #3a8869;
+  --zt-esmeralda-700: #007452;
+  --zt-esmeralda-800: #005a3c;
+  --zt-esmeralda-900: #004027;
+  --zt-esmeralda-950: #002813;
+  --zt-royal-50: #ebfafb;
+  --zt-royal-100: #d9f0f2;
+  --zt-royal-200: #bbdee1;
+  --zt-royal-300: #90c6ca;
+  --zt-royal-400: #5eabb1;
+  --zt-royal-500: #169099;
+  --zt-royal-600: #00767e;
+  --zt-royal-700: #006067;
+  --zt-royal-800: #004a52;
+  --zt-royal-900: #00363d;
+  --zt-royal-950: #002329;
+  --zt-egeu-50: #eff9fb;
+  --zt-egeu-100: #e3f0f2;
+  --zt-egeu-200: #ccdfe2;
+  --zt-egeu-300: #aac4c9;
+  --zt-egeu-400: #84a8ae;
+  --zt-egeu-500: #5f8c93;
+  --zt-egeu-600: #387179;
+  --zt-egeu-700: #0b5963;
+  --zt-egeu-800: #00444d;
+  --zt-egeu-900: #003038;
+  --zt-egeu-950: #001d24;
+  --zt-offwhite-50: #fefadf;
+  --zt-offwhite-100: #f3f0d5;
+  --zt-offwhite-200: #e1ddc4;
+  --zt-offwhite-300: #c6c3ab;
+  --zt-offwhite-400: #a9a690;
+  --zt-offwhite-500: #8d8a76;
+  --zt-offwhite-600: #726f5d;
+  --zt-offwhite-700: #5b5947;
+  --zt-offwhite-800: #454333;
+  --zt-offwhite-900: #302e20;
+  --zt-offwhite-950: #1d1b0e;
+  --zt-ambar-50: #fff0e1;
+  --zt-ambar-100: #ffe1c3;
+  --zt-ambar-200: #ffc78c;
+  --zt-ambar-300: #ff9e00;
+  --zt-ambar-400: #df8500;
+  --zt-ambar-500: #c06d00;
+  --zt-ambar-600: #a15500;
+  --zt-ambar-700: #874100;
+  --zt-ambar-800: #6e2d00;
+  --zt-ambar-900: #541800;
+  --zt-ambar-950: #3a0300;
+  --zt-grafite-50: #f7f7f6;
+  --zt-grafite-100: #ededec;
+  --zt-grafite-200: #dbdbda;
+  --zt-grafite-300: #c1c1bf;
+  --zt-grafite-400: #a5a4a3;
+  --zt-grafite-500: #898986;
+  --zt-grafite-600: #6f6e6b;
+  --zt-grafite-700: #585754;
+  --zt-grafite-800: #42413e;
+  --zt-grafite-900: #2d2c29;
+  --zt-grafite-950: #1a1917;
+  --zt-fonte-display: 'Ezra', 'Poppins', system-ui, sans-serif;
+  --zt-fonte-rotulo: 'Krona One', 'Poppins', system-ui, sans-serif;
+  --zt-fonte-corpo: 'Poppins', system-ui, sans-serif;
+  --zt-fs-display-xg: 176px;
+  --zt-fs-display: 128px;
+  --zt-fs-display-m: 88px;
+  --zt-fs-titulo-1: 64px;
+  --zt-fs-titulo-2: 44px;
+  --zt-fs-titulo-3: 28px;
+  --zt-fs-titulo-4: 21px;
+  --zt-fs-overline: 13px;
+  --zt-fs-rotulo: 11px;
+  --zt-fs-corpo-g: 21px;
+  --zt-fs-corpo: 17px;
+  --zt-fs-legenda: 14px;
+  --zt-fs-codigo: 12px;
+  --zt-fs-lateral: 200px;
+  --zt-esp-1: 4px;
+  --zt-esp-2: 8px;
+  --zt-esp-3: 12px;
+  --zt-esp-4: 16px;
+  --zt-esp-5: 20px;
+  --zt-esp-6: 24px;
+  --zt-esp-8: 32px;
+  --zt-esp-10: 40px;
+  --zt-esp-12: 48px;
+  --zt-esp-16: 64px;
+  --zt-esp-20: 80px;
+  --zt-esp-24: 96px;
+  --zt-esp-32: 128px;
+  --zt-margem: 96px;
+  --zt-faixa-pad: 128px;
+  --zt-dente-l: 119px;
+  --zt-dente-a: 78px;
+  --zt-chanfro: 14px;
+  --zt-chanfro-g: 32px;
+  --zt-forma-chevron: polygon(
+    0 0,
+    calc(100% - 18px) 0,
+    100% 50%,
+    calc(100% - 18px) 100%,
+    0 100%,
+    12px 50%
+  );
+  --zt-forma-fita: polygon(
+    12px 0,
+    calc(100% - 12px) 0,
+    100% 50%,
+    calc(100% - 12px) 100%,
+    12px 100%,
+    0 50%
+  );
+  --zt-forma-chanfro: polygon(
+    var(--zt-chanfro) 0,
+    100% 0,
+    100% calc(100% - var(--zt-chanfro)),
+    calc(100% - var(--zt-chanfro)) 100%,
+    0 100%,
+    0 var(--zt-chanfro)
+  );
+  --zt-forma-chanfro-g: polygon(
+    var(--zt-chanfro-g) 0,
+    100% 0,
+    100% calc(100% - var(--zt-chanfro-g)),
+    calc(100% - var(--zt-chanfro-g)) 100%,
+    0 100%,
+    0 var(--zt-chanfro-g)
+  );
+  --zt-forma-losango: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  --zt-forma-hex: polygon(
+    14px 0,
+    calc(100% - 14px) 0,
+    100% 50%,
+    calc(100% - 14px) 100%,
+    14px 100%,
+    0 50%
+  );
+  --zt-dur-instante: 100ms;
+  --zt-dur-rapido: 150ms;
+  --zt-dur-base: 240ms;
+  --zt-dur-lento: 420ms;
+  --zt-dur-cerimonia: 900ms;
+  --zt-dur-estouro: 720ms;
+  --zt-dur-pulso: 2.8s;
+  --zt-dur-respira: 6s;
+  --zt-dur-orbita: 64s;
+  --zt-dur-raios: 140s;
+  --zt-dur-kente: 16s;
+  --zt-dur-marquee: 30s;
+  --zt-dur-glitch: 5.2s;
+  --zt-dur-gira: 1.6s;
+  --zt-escalonamento: 80ms;
+  --zt-curva-padrao: cubic-bezier(0.2, 0, 0, 1);
+  --zt-curva-saida: cubic-bezier(0.16, 1, 0.3, 1);
+  --zt-curva-entrada: cubic-bezier(0.7, 0, 0.84, 0);
+  --zt-curva-cerimonia: cubic-bezier(0.65, 0, 0.35, 1);
+  --zt-curva-mola: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --zt-curva-viva: cubic-bezier(0.34, 1.8, 0.64, 1);
+  --zt-curva-orbita: linear;
+  --zt-anel: 2px;
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --zt-curva-mola: linear(
+      0,
+      0.065,
+      0.218,
+      0.406,
+      0.593,
+      0.758,
+      0.888,
+      0.981,
+      1.041,
+      1.073,
+      1.083,
+      1.08,
+      1.068,
+      1.053,
+      1.037,
+      1.023,
+      1.011,
+      1.003,
+      0.997,
+      0.994,
+      0.993,
+      0.993,
+      0.994,
+      0.995,
+      0.997,
+      0.998,
+      0.999,
+      1,
+      1
+    );
+    --zt-curva-viva: linear(
+      0,
+      0.094,
+      0.322,
+      0.603,
+      0.872,
+      1.083,
+      1.217,
+      1.272,
+      1.262,
+      1.209,
+      1.134,
+      1.057,
+      0.993,
+      0.95,
+      0.928,
+      0.925,
+      0.937,
+      0.956,
+      0.978,
+      0.997,
+      1.011,
+      1.019,
+      1.021,
+      1.019,
+      1.014,
+      1.008,
+      1.002,
+      0.998,
+      1
+    );
+  }
+}

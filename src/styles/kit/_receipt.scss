@@ -1,0 +1,45 @@
+.zt-recibo .zt-rec-folha {
+  transform-origin: 50% 0;
+}
+.zt-recibo .zt-rec-linha {
+  transform-origin: 0 50%;
+}
+.zt-recibo .zt-rec-no {
+  color: var(--zt-dourado);
+}
+.zt-recibo[data-estado='ocioso'] .zt-rec-no {
+  opacity: 0;
+  transform: scale(0);
+}
+.zt-recibo[data-estado='imprimindo'] .zt-rec-folha {
+  animation: zt-rec-folha 2.4s steps(8, end) both;
+}
+.zt-recibo[data-estado='imprimindo'] .zt-rec-linha {
+  animation: zt-rec-linha 0.55s steps(6, end) both;
+}
+.zt-recibo[data-estado='imprimindo'] .zt-rec-linha:nth-of-type(2) {
+  animation-delay: 0.7s;
+}
+.zt-recibo[data-estado='imprimindo'] .zt-rec-linha:nth-of-type(3) {
+  animation-delay: 1.35s;
+}
+.zt-recibo[data-estado='imprimindo'] .zt-rec-linha:nth-of-type(4) {
+  animation-delay: 2s;
+}
+.zt-recibo[data-estado='imprimindo'] .zt-rec-no {
+  animation: zt-rec-no 0.6s var(--zt-curva-viva) 2.6s both;
+}
+.zt-recibo[data-estado='pronto'] .zt-rec-no {
+  animation: zt-ic-feito var(--zt-dur-estouro) var(--zt-curva-viva) both;
+}
+.zt-btn[data-estado='imprimindo'] {
+  cursor: progress;
+}
+.zt-btn[data-estado='imprimindo']::after {
+  transform: scaleX(1);
+  transform-origin: 0 50%;
+  animation: zt-rec-trilha 3.2s linear both;
+}
+.zt-btn[data-estado='pronto']::after {
+  transform: scaleX(1);
+}

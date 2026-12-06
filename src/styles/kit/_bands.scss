@@ -1,0 +1,130 @@
+.zt-tecido {
+  position: relative;
+  background: var(--zt-fundo);
+  overflow: hidden;
+}
+.zt-faixa {
+  position: relative;
+  background: var(--zt-fundo);
+  color: var(--zt-texto);
+  padding: var(--zt-faixa-pad) var(--zt-margem);
+}
+.zt-faixa--dente::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: var(--zt-dente-a);
+  background: var(--zt-dente) 0 100% / var(--zt-dente-l) var(--zt-dente-a) repeat-x;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+.zt-faixa--dente-meio::before {
+  background-position-x: calc(var(--zt-dente-l) / 2);
+}
+.zt-faixa--dente-p::before {
+  height: calc(var(--zt-dente-a) / 2);
+  background-size: calc(var(--zt-dente-l) / 2) calc(var(--zt-dente-a) / 2);
+}
+.zt-faixa--desdobra::before {
+  animation: zt-desdobra var(--zt-dur-cerimonia) var(--zt-curva-mola) both;
+}
+.zt-replay .zt-faixa--desdobra::before {
+  animation-name: zt-desdobra-b;
+}
+.zt-franja {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: var(--zt-dente-a);
+  background: var(--zt-dente-divisor) 0 0 / var(--zt-dente-l) var(--zt-dente-a) repeat-x;
+  pointer-events: none;
+  z-index: 2;
+}
+.zt-costura {
+  --zt-costura-a: 48;
+  --zt-costura-img: url('@/assets/kit/costura-kente.svg');
+  --zt-costura-l: 238;
+  position: relative;
+  height: calc(var(--zt-costura-a) * 1px);
+  overflow: hidden;
+}
+.zt-costura::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc(100% + var(--zt-costura-l) * var(--zt-costura-a) / 72 * 1px);
+  background: var(--zt-costura-img) 0 0 / auto 100% repeat-x;
+}
+.zt-costura--no {
+  --zt-costura-img: url('@/assets/kit/costura-kente.svg');
+  --zt-costura-l: 238;
+}
+.zt-costura--chevron {
+  --zt-costura-img: url('@/assets/kit/costura-chevron.svg');
+  --zt-costura-l: 119;
+}
+.zt-costura--trama {
+  --zt-costura-img: url('@/assets/kit/costura-trama.svg');
+  --zt-costura-l: 256;
+}
+.zt-costura--p {
+  --zt-costura-a: 32;
+}
+.zt-costura--g {
+  --zt-costura-a: 72;
+}
+.zt-costura--meio::before {
+  background-position-x: calc(var(--zt-costura-l) * var(--zt-costura-a) / 144 * 1px);
+}
+.zt-costura--desliza::before {
+  animation: zt-kente-desliza var(--zt-dur-kente) linear infinite;
+}
+.zt-costura--reverso::before {
+  animation-direction: reverse;
+}
+.zt-coluna-circuito {
+  --zt-coluna-l: 315px;
+  position: relative;
+  width: var(--zt-coluna-l);
+  background: var(--zt-esmeralda) url('@/assets/kit/circuito-modulo.svg') 0 0 / 100% auto repeat-y;
+  overflow: visible;
+}
+.zt-coluna-circuito::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 100%;
+  width: calc(var(--zt-dente-a) * 0.9);
+  background: url('@/assets/kit/circuito-borda.svg') 100% 0 / 100% calc(var(--zt-dente-l) * 1.6)
+    repeat-y;
+}
+.zt-coluna-circuito::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  height: 100%;
+  left: 47%;
+  width: 4.8%;
+  background: linear-gradient(
+      180deg,
+      rgba(255, 158, 0, 0) 0,
+      rgba(255, 158, 0, 0) 72%,
+      #ff9e00 88%,
+      #fff3c4 96%,
+      rgba(255, 243, 196, 0) 100%
+    )
+    0 0 / 100% 240px no-repeat;
+  animation: zt-pulso-y var(--zt-dur-pulso) linear infinite;
+}
+.zt-coluna-circuito--marsala {
+  background-color: var(--zt-marsala);
+}
+.zt-coluna-circuito--marsala::before {
+  background-image: url('@/assets/kit/circuito-borda-marsala.svg');
+}

@@ -1,0 +1,127 @@
+.zt-glitch {
+  --zt-glitch-x: 4px;
+  position: relative;
+  display: inline-block;
+}
+.zt-glitch::before,
+.zt-glitch::after {
+  content: attr(data-texto);
+  content: attr(data-texto) / '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  clip-path: inset(100% 0 0 0);
+}
+.zt-glitch::before {
+  color: var(--zt-glitch-1);
+  animation: zt-glitch-a var(--zt-dur-glitch) steps(1, end) infinite;
+}
+.zt-glitch::after {
+  color: var(--zt-glitch-2);
+  animation: zt-glitch-b var(--zt-dur-glitch) steps(1, end) infinite;
+}
+.zt-glitch-faixas {
+  position: absolute;
+  inset: 0;
+  background: url('@/assets/kit/glitch-faixas.svg') 50% 50% / 100% 100% no-repeat;
+  pointer-events: none;
+  mix-blend-mode: normal;
+  animation: zt-glitch-faixas var(--zt-dur-glitch) steps(1, end) infinite;
+}
+.zt-glitch-faixas--frio {
+  background-image: url('@/assets/kit/glitch-faixas-frio.svg');
+  animation-delay: -1.3s;
+}
+.zt-marquee {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+}
+.zt-marquee__trilho {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--zt-esp-8);
+  padding-right: var(--zt-esp-8);
+  animation: zt-marquee var(--zt-dur-marquee) linear infinite;
+}
+.zt-marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--zt-esp-8);
+  font: 900 var(--zt-fs-titulo-1)/1 var(--zt-fonte-display);
+  white-space: nowrap;
+}
+.zt-marquee--reverso .zt-marquee__trilho {
+  animation-direction: reverse;
+}
+.zt-marquee--zumbitech {
+  --zt-marquee-a: 96;
+  height: calc(var(--zt-marquee-a) * 1px);
+}
+.zt-marquee--zumbitech::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc(100% + 1158px * var(--zt-marquee-a) / 164);
+  background: url('@/assets/kit/marquee-zumbitech.svg') 0 50% / auto 100% repeat-x;
+  animation: zt-marquee-zt var(--zt-dur-marquee) linear infinite;
+}
+.zt-marquee--zumbitech-luz::before {
+  background-image: url('@/assets/kit/marquee-zumbitech-luz.svg');
+}
+.zt-entra--sobe {
+  animation: zt-entra-sobe var(--zt-dur-cerimonia) var(--zt-curva-saida) both;
+  animation-delay: calc(var(--zt-i, 0) * var(--zt-escalonamento));
+}
+.zt-entra--tece {
+  animation: zt-entra-tece var(--zt-dur-cerimonia) var(--zt-curva-saida) both;
+  animation-delay: calc(var(--zt-i, 0) * var(--zt-escalonamento));
+}
+.zt-entra--tece-d {
+  animation: zt-entra-tece-d var(--zt-dur-cerimonia) var(--zt-curva-saida) both;
+  animation-delay: calc(var(--zt-i, 0) * var(--zt-escalonamento));
+}
+.zt-entra--desdobra {
+  transform-origin: 50% 0;
+  animation: zt-entra-desdobra var(--zt-dur-cerimonia) var(--zt-curva-mola) both;
+  animation-delay: calc(var(--zt-i, 0) * var(--zt-escalonamento));
+}
+.zt-entra--acende {
+  animation: zt-entra-acende var(--zt-dur-cerimonia) linear both;
+  animation-delay: calc(var(--zt-i, 0) * var(--zt-escalonamento));
+}
+.zt-entra--orbita {
+  animation: zt-entra-orbita calc(var(--zt-dur-cerimonia) * 1.4) var(--zt-curva-saida) both;
+  animation-delay: calc(var(--zt-i, 0) * var(--zt-escalonamento));
+}
+.zt-entra--cortina {
+  animation: zt-entra-cortina var(--zt-dur-cerimonia) var(--zt-curva-cerimonia) both;
+  animation-delay: calc(var(--zt-i, 0) * var(--zt-escalonamento));
+}
+.zt-replay .zt-entra--sobe {
+  animation-name: zt-entra-sobe-b;
+}
+.zt-replay .zt-entra--tece {
+  animation-name: zt-entra-tece-b;
+}
+.zt-replay .zt-entra--tece-d {
+  animation-name: zt-entra-tece-d-b;
+}
+.zt-replay .zt-entra--desdobra {
+  animation-name: zt-entra-desdobra-b;
+}
+.zt-replay .zt-entra--acende {
+  animation-name: zt-entra-acende-b;
+}
+.zt-replay .zt-entra--orbita {
+  animation-name: zt-entra-orbita-b;
+}
+.zt-replay .zt-entra--cortina {
+  animation-name: zt-entra-cortina-b;
+}

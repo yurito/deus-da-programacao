@@ -1,0 +1,131 @@
+.zt-menu {
+  --zt-menu-i: 0;
+  --zt-menu-passo: 60px;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  flex-direction: column;
+  padding: 14px 14px 14px 10px;
+  color: var(--zt-superficie-texto);
+}
+.zt-menu::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--zt-superficie);
+  clip-path: polygon(
+    0 18px,
+    18px 0,
+    100% 0,
+    100% calc(100% - 18px),
+    calc(100% - 18px) 100%,
+    0 100%
+  );
+}
+.zt-menu::after {
+  content: '';
+  position: absolute;
+  left: 21px;
+  top: 30px;
+  bottom: 30px;
+  width: 2px;
+  z-index: -1;
+  background: var(--zt-linha);
+  opacity: 0.5;
+}
+.zt-menu__indicador {
+  position: absolute;
+  left: 14px;
+  top: calc(14px + var(--zt-menu-passo) / 2 - 8px);
+  width: 16px;
+  height: 16px;
+  background: var(--zt-no);
+  transform: translateY(calc(var(--zt-menu-i) * var(--zt-menu-passo)))
+    rotate(calc(var(--zt-menu-i) * 90deg));
+  transition: transform 560ms var(--zt-curva-mola);
+}
+.zt-menu__indicador::before {
+  content: '';
+  position: absolute;
+  left: 22.5%;
+  top: 22.5%;
+  width: 55%;
+  height: 55%;
+  background: var(--zt-ambar);
+  transform: rotate(45deg);
+}
+.zt-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: var(--zt-menu-passo);
+  padding: 0 18px 0 34px;
+  color: inherit;
+  text-decoration: none;
+  font: 600 15px/1.2 var(--zt-fonte-corpo);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  outline: none;
+  opacity: 0.78;
+  transition:
+    opacity var(--zt-dur-base),
+    transform var(--zt-dur-lento) var(--zt-curva-mola);
+}
+.zt-menu__item:hover,
+.zt-menu__item.zt-is-hover {
+  opacity: 1;
+  transform: translateX(4px);
+}
+.zt-menu__item[aria-current='page'],
+.zt-menu__item.zt-is-ativo {
+  opacity: 1;
+}
+.zt-menu__item:focus-visible {
+  box-shadow:
+    0 0 0 var(--zt-anel) var(--zt-foco-interno),
+    0 0 0 calc(var(--zt-anel) * 2) var(--zt-foco-externo);
+}
+.zt-menu__item .zt-icone {
+  --zt-icone-tam: 22px;
+}
+.zt-menu--compacto .zt-menu__rotulo {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.zt-menu--compacto .zt-menu__item {
+  padding-right: 10px;
+}
+.zt-menu--h {
+  flex-direction: row;
+  padding: 10px 14px 16px;
+}
+.zt-menu--h::after {
+  left: 30px;
+  right: 30px;
+  top: auto;
+  bottom: 14px;
+  width: auto;
+  height: 2px;
+}
+.zt-menu--h .zt-menu__item {
+  height: 52px;
+  width: var(--zt-menu-passo);
+  justify-content: center;
+  padding: 0;
+}
+.zt-menu--h .zt-menu__indicador {
+  left: calc(14px + var(--zt-menu-passo) / 2 - 6px);
+  top: auto;
+  bottom: 9px;
+  width: 12px;
+  height: 12px;
+  transform: translateX(calc(var(--zt-menu-i) * var(--zt-menu-passo)))
+    rotate(calc(var(--zt-menu-i) * 90deg));
+}

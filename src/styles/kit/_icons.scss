@@ -1,0 +1,165 @@
+.zt-icone {
+  --zt-icone-tam: 24px;
+  display: inline-block;
+  flex: none;
+  width: var(--zt-icone-tam);
+  height: var(--zt-icone-tam);
+  overflow: visible;
+  vertical-align: middle;
+  transition: transform var(--zt-dur-rapido) var(--zt-curva-padrao);
+}
+.zt-icone .zt-ic-a,
+.zt-icone .zt-ic-no,
+.zt-icone .zt-rec-folha,
+.zt-icone .zt-rec-linha {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transition:
+    transform var(--zt-dur-lento) var(--zt-curva-mola),
+    opacity var(--zt-dur-base) var(--zt-curva-padrao);
+}
+.zt-icone .zt-ic-no {
+  color: var(--zt-icone-no, currentColor);
+}
+.zt-icone--p {
+  --zt-icone-tam: 20px;
+}
+.zt-icone--m {
+  --zt-icone-tam: 24px;
+}
+.zt-icone--g {
+  --zt-icone-tam: 32px;
+}
+.zt-icone--xg {
+  --zt-icone-tam: 48px;
+}
+.zt-icone[data-icone^='seta'] {
+  --zt-ic-hover: translateX(4px);
+}
+.zt-icone[data-icone='recibo'] {
+  --zt-ic-hover: translateY(3px);
+}
+.zt-icone[data-icone='github'] {
+  --zt-ic-hover: scaleY(0.25);
+}
+.zt-icone[data-icone='linkedin'] {
+  --zt-ic-hover: rotate(45deg) scale(1.2);
+}
+.zt-icone[data-icone='email'] {
+  --zt-ic-hover: translateY(-4px);
+}
+.zt-icone[data-icone='link-externo'] {
+  --zt-ic-hover: translate(3px, -3px);
+}
+.zt-icone[data-icone='menu'] {
+  --zt-ic-hover: translateX(-6px);
+}
+.zt-icone[data-icone='fechar'] {
+  --zt-ic-hover: rotate(90deg);
+}
+.zt-icone[data-icone='trajetoria'] {
+  --zt-ic-hover: translateX(3px);
+}
+.zt-icone[data-icone='contato'] {
+  --zt-ic-hover: translateY(-3px);
+}
+.zt-icone[data-icone='download'] {
+  --zt-ic-hover: translateY(4px);
+}
+.zt-icone[data-icone='copiar'] {
+  --zt-ic-hover: translate(3px, -3px);
+}
+.zt-icone[data-icone='play'] {
+  --zt-ic-hover: translateX(2px) scale(1.18);
+}
+.zt-icone[data-icone='concluido'] {
+  --zt-ic-hover: scaleX(1.6);
+}
+.zt-icone[data-icone='projeto'] .zt-ic-no,
+.zt-icone[data-icone='case'] .zt-ic-no {
+  --zt-ic-no-hover: rotate(45deg) scale(0.9);
+}
+a:hover .zt-icone .zt-ic-a,
+button:hover .zt-icone .zt-ic-a,
+.zt-icone-gatilho:hover .zt-icone .zt-ic-a,
+.zt-is-hover .zt-icone .zt-ic-a,
+.zt-icone.zt-is-hover .zt-ic-a {
+  transform: var(--zt-ic-hover, none);
+}
+a:hover .zt-icone .zt-ic-no,
+button:hover .zt-icone .zt-ic-no,
+.zt-icone-gatilho:hover .zt-icone .zt-ic-no,
+.zt-is-hover .zt-icone .zt-ic-no,
+.zt-icone.zt-is-hover .zt-ic-no {
+  transform: var(--zt-ic-no-hover, rotate(45deg));
+}
+a:active .zt-icone,
+button:active .zt-icone,
+.zt-is-active .zt-icone,
+.zt-icone.zt-is-active {
+  transform: scale(0.84);
+}
+.zt-is-feito .zt-icone .zt-ic-no,
+.zt-icone.zt-is-feito .zt-ic-no {
+  color: var(--zt-dourado);
+  animation: zt-ic-feito var(--zt-dur-estouro) var(--zt-curva-viva) both;
+}
+.zt-is-feito-b .zt-icone .zt-ic-no,
+.zt-icone.zt-is-feito-b .zt-ic-no {
+  color: var(--zt-dourado);
+  animation: zt-ic-feito-b var(--zt-dur-estouro) var(--zt-curva-viva) both;
+}
+.zt-icone-btn {
+  --_bg: var(--zt-superficie);
+  --_fg: var(--zt-superficie-texto);
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--_fg);
+  cursor: pointer;
+  text-decoration: none;
+  outline: none;
+}
+.zt-icone-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--_bg);
+  clip-path: var(--zt-forma-losango);
+  transition:
+    transform var(--zt-dur-lento) var(--zt-curva-mola),
+    background-color var(--zt-dur-base);
+}
+.zt-icone-btn:hover::before,
+.zt-icone-btn.zt-is-hover::before {
+  transform: rotate(45deg) scale(0.76);
+  background: var(--zt-no);
+}
+.zt-icone-btn:hover,
+.zt-icone-btn.zt-is-hover {
+  color: var(--zt-grafite-profundo);
+}
+.zt-icone-btn:focus-visible,
+.zt-icone-btn.zt-is-foco {
+  outline: none;
+  box-shadow: none;
+  filter: drop-shadow(var(--zt-anel) 0 0 var(--zt-foco-interno))
+    drop-shadow(calc(var(--zt-anel) * -1) 0 0 var(--zt-foco-interno))
+    drop-shadow(0 var(--zt-anel) 0 var(--zt-foco-interno))
+    drop-shadow(0 calc(var(--zt-anel) * -1) 0 var(--zt-foco-interno))
+    drop-shadow(var(--zt-anel) 0 0 var(--zt-foco-externo))
+    drop-shadow(calc(var(--zt-anel) * -1) 0 0 var(--zt-foco-externo))
+    drop-shadow(0 var(--zt-anel) 0 var(--zt-foco-externo))
+    drop-shadow(0 calc(var(--zt-anel) * -1) 0 var(--zt-foco-externo));
+}
+.zt-icone-btn--cheio {
+  --_bg: var(--zt-acao-fundo);
+  --_fg: var(--zt-acao-texto);
+}
