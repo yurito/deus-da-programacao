@@ -40,6 +40,8 @@
           var store = window.localStorage;
           var theme = store.getItem('yurito:theme');
           if (theme === 'noite' || theme === 'claro') root.dataset.tema = theme;
+          else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+            root.dataset.tema = 'noite';
           if (
             /bot|crawl|spider|slurp|facebookexternalhit|whatsapp|preview/i.test(navigator.userAgent)
           )

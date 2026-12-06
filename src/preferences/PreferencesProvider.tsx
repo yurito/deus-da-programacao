@@ -1,9 +1,17 @@
-import { createContext, use, useLayoutEffect, useMemo, useState, type ReactNode } from 'react';
+import {
+  createContext,
+  use,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react';
 
 import { useI18n } from '@/i18n/I18nProvider';
 import { pathForLocale, type Locale } from '@/i18n/locale';
 import { STORAGE_KEYS } from '@/preferences/constants';
-import { initialTheme, type Theme } from '@/preferences/initial';
+import { initialTheme, savedTheme, watchSystemTheme, type Theme } from '@/preferences/initial';
 import { goTo } from '@/preferences/navigation';
 import { writePreference } from '@/preferences/storage';
 
@@ -18,6 +26,14 @@ const PreferencesContext = createContext<Preferences | null>(null);
 export const PreferencesProvider = ({ children }: { readonly children: ReactNode }) => {
   const { locale } = useI18n();
   const [theme, setTheme] = useState(initialTheme);
+
+  useEffect(
+    () =>
+      watchSystemTheme((system) => {
+        if (!savedTheme()) setTheme(system);
+      }),
+    [],
+  );
 
   useLayoutEffect(() => {
     document.documentElement.dataset.tema = theme;

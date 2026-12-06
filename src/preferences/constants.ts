@@ -4,3 +4,5 @@ export const STORAGE_KEYS = {
 } as const;
 
 export const THEMES = ['claro', 'noite'] as const;
+
+export const DARK_QUERY = '(prefers-color-scheme: dark)';
