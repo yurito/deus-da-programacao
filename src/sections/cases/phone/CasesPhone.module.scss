@@ -1,0 +1,291 @@
+@use '@/styles/mixins';
+
+.cases {
+  position: absolute;
+  inset: 0;
+}
+
+.title {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  top: 72px;
+  margin: 0;
+  font-size: 24px;
+}
+
+.picker:global(.zt-nav) {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 130px;
+  gap: 0;
+
+  :global(.zt-tab) {
+    border: 0;
+    background: none;
+    font-family: var(--zt-fonte-corpo);
+    cursor: pointer;
+  }
+}
+
+.heading {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  top: 196px;
+
+  p {
+    margin: 0;
+    font-size: 9.5px;
+  }
+
+  h2 {
+    margin: 4px 0 0;
+    font-size: 20px;
+  }
+}
+
+.dots {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  top: 252px;
+  height: 48px;
+
+  :global(.zt-barramento) {
+    position: absolute;
+    left: 22px;
+    right: 22px;
+    top: 21px;
+  }
+}
+
+.row {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+}
+
+.dot {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+
+  :global(.zt-no) {
+    --zt-no-tam: 18px;
+  }
+
+  &:focus-visible {
+    @include mixins.focus-ring;
+  }
+}
+
+.dot .current {
+  --zt-no-tam: 26px;
+}
+
+.stepName {
+  position: absolute;
+  left: 20px;
+  top: 304px;
+  margin: 0;
+  color: var(--zt-texto);
+}
+
+.panel:global(.zt-card) {
+  --zt-superficie: var(--zt-offwhite);
+  --zt-superficie-texto: var(--zt-grafite-profundo);
+  --zt-superficie-suave: var(--zt-offwhite-700);
+
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  top: 330px;
+  height: 288px;
+  padding: 20px;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  p {
+    margin: 0;
+  }
+}
+
+.stepTitle:global(.zt-overline) {
+  color: #820202;
+}
+
+.lead {
+  font: 700 21px/1.2 var(--zt-fonte-display);
+}
+
+.body:global(.zt-corpo) {
+  color: var(--zt-superficie-suave);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.flow {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 310px;
+}
+
+.flowRow {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+
+  &:last-child .arrow {
+    display: none;
+  }
+}
+
+.flowBox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 286px;
+  height: 34px;
+  padding: 0 12px 0 14px;
+  color: var(--zt-grafite-profundo);
+  white-space: nowrap;
+  font: 600 13px/1.1 var(--zt-fonte-corpo);
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+
+  &::before {
+    content: '';
+    flex: none;
+    width: 8px;
+    height: 8px;
+    background: var(--zt-dourado-circuito);
+    transform: rotate(45deg);
+  }
+
+  small {
+    color: var(--zt-grafite-profundo);
+    font-size: 12px;
+    font-weight: 400;
+  }
+}
+
+.flowRow:nth-child(1) .flowBox {
+  background: #d9f0f2;
+}
+
+.flowRow:nth-child(2) .flowBox {
+  background: #e0f2e9;
+}
+
+.flowRow:nth-child(3) .flowBox {
+  background: #fbedd9;
+}
+
+.flowRow:nth-child(4) .flowBox {
+  background: #ffe1c3;
+}
+
+.flowRow:nth-child(5) .flowBox {
+  background: #ffe6e2;
+}
+
+.arrow {
+  width: 10px;
+  height: 12px;
+  margin-left: 138px;
+  background: #820202;
+  clip-path: polygon(3.75px 0, 6.25px 0, 6.25px 6px, 10px 6px, 5px 12px, 0 6px, 3.75px 6px);
+}
+
+.list {
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.result {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+
+  p {
+    font: 800 22px/1.2 var(--zt-fonte-display);
+  }
+}
+
+.actions {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  top: 632px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.compact {
+  .title {
+    top: 64px;
+    font-size: 20px;
+  }
+
+  .picker:global(.zt-nav) {
+    top: 108px;
+  }
+
+  .heading {
+    top: 164px;
+
+    h2 {
+      font-size: 17px;
+    }
+  }
+
+  .dots {
+    top: 210px;
+  }
+
+  .stepName {
+    top: 256px;
+  }
+
+  .panel:global(.zt-card) {
+    top: 278px;
+    height: 236px;
+    padding: 16px;
+  }
+
+  .lead {
+    font-size: 18px;
+  }
+
+  .flow {
+    transform: scale(0.86);
+    transform-origin: left top;
+  }
+
+  .result p {
+    font-size: 19px;
+  }
+
+  .actions {
+    top: 524px;
+  }
+}

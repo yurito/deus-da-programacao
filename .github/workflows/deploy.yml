@@ -1,0 +1,116 @@
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: deploy-yurito
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: us-east-1
+  BUILD_DIR: dist
+  S3_BUCKET: ${{ secrets.S3_BUCKET }}
+  DISTRIBUTION_ID: ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm verify
+      - run: pnpm build
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+          role-session-name: yurito-github-deploy
+
+      - name: Keep the folder index function on the distribution
+        run: |
+          NAME=yurito-pro-index
+          CONFIG='{"Comment":"index.html for folder URLs","Runtime":"cloudfront-js-2.0"}'
+          if aws cloudfront describe-function --name "$NAME" >/dev/null 2>&1; then
+            aws cloudfront get-function --name "$NAME" --stage LIVE current.js >/dev/null
+            if ! cmp -s current.js infra/cloudfront-index.js; then
+              ETAG=$(aws cloudfront describe-function --name "$NAME" --query ETag --output text)
+              aws cloudfront update-function --name "$NAME" --if-match "$ETAG" \
+                --function-config "$CONFIG" --function-code fileb://infra/cloudfront-index.js >/dev/null
+              ETAG=$(aws cloudfront describe-function --name "$NAME" --query ETag --output text)
+              aws cloudfront publish-function --name "$NAME" --if-match "$ETAG" >/dev/null
+            fi
+          else
+            aws cloudfront create-function --name "$NAME" \
+              --function-config "$CONFIG" --function-code fileb://infra/cloudfront-index.js >/dev/null
+            ETAG=$(aws cloudfront describe-function --name "$NAME" --query ETag --output text)
+            aws cloudfront publish-function --name "$NAME" --if-match "$ETAG" >/dev/null
+          fi
+          ARN=$(aws cloudfront describe-function --name "$NAME" --stage LIVE \
+            --query FunctionSummary.FunctionMetadata.FunctionARN --output text)
+          aws cloudfront get-distribution-config --id "$DISTRIBUTION_ID" --output json > dist-config.json
+          if ! jq -e --arg arn "$ARN" '.DistributionConfig.DefaultCacheBehavior.FunctionAssociations.Items // [] | any(.FunctionARN == $arn)' dist-config.json >/dev/null; then
+            ETAG=$(jq -r '.ETag' dist-config.json)
+            jq --arg arn "$ARN" '.DistributionConfig
+              | .DefaultCacheBehavior.FunctionAssociations = {Quantity: 1, Items: [{FunctionARN: $arn, EventType: "viewer-request"}]}' \
+              dist-config.json > dist-config-new.json
+            aws cloudfront update-distribution --id "$DISTRIBUTION_ID" --if-match "$ETAG" \
+              --distribution-config file://dist-config-new.json >/dev/null
+            echo "function associated again"
+          fi
+
+      - name: Upload hashed assets
+        run: |
+          aws s3 sync "$BUILD_DIR/assets" "s3://$S3_BUCKET/assets" \
+            --cache-control "public,max-age=31536000,immutable" \
+            --no-progress
+
+      - name: Upload icons, share images, CV and the rest
+        run: |
+          aws s3 sync "$BUILD_DIR" "s3://$S3_BUCKET" \
+            --exclude "assets/*" \
+            --exclude "*.html" \
+            --cache-control "public,max-age=3600" \
+            --no-progress
+
+      - name: Upload HTML
+        run: |
+          aws s3 sync "$BUILD_DIR" "s3://$S3_BUCKET" \
+            --exclude "*" \
+            --include "*.html" \
+            --content-type "text/html; charset=utf-8" \
+            --cache-control "public,max-age=0,must-revalidate" \
+            --no-progress
+
+      - name: Remove files that left the build
+        run: |
+          aws s3 sync "$BUILD_DIR" "s3://$S3_BUCKET" \
+            --delete \
+            --exclude "assets/*" \
+            --size-only \
+            --no-progress
+
+      - name: Invalidate CloudFront
+        run: |
+          INVALIDATION_ID=$(aws cloudfront create-invalidation \
+            --distribution-id "$DISTRIBUTION_ID" \
+            --paths "/*" \
+            --query "Invalidation.Id" \
+            --output text)
+          echo "invalidation: $INVALIDATION_ID"
+          aws cloudfront wait invalidation-completed \
+            --distribution-id "$DISTRIBUTION_ID" \
+            --id "$INVALIDATION_ID"

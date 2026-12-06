@@ -3,7 +3,12 @@ export const CONTACT = {
   github: 'https://github.com/yurito',
   linkedin: 'https://linkedin.com/in/yurito',
   whatsapp: 'https://wa.me/5582991720446',
+  phone: '+55 82 99172-0446',
+  githubHandle: 'github.com/yurito',
+  linkedinHandle: 'linkedin.com/in/yurito',
 } as const;
+
+export const COPY_FEEDBACK_MS = 2400;
 
 export const CV_FILES = {
   'pt-BR': '/cv/yuri-farias-cv-pt-BR.pdf',

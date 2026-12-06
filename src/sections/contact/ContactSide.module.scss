@@ -1,0 +1,229 @@
+@use 'sass:map';
+@use '@/styles/mixins';
+
+$bands: (
+  laptop: (
+    stage-left: 264px,
+    stage-right: 48px,
+    top: 96px,
+    text-width: 500px,
+    receipt-top: 86px,
+    receipt-width: 500px,
+    key-width: 84px,
+  ),
+  tablet: (
+    stage-left: 128px,
+    stage-right: 36px,
+    top: 84px,
+    text-width: 380px,
+    receipt-top: 90px,
+    receipt-width: 430px,
+    key-width: 84px,
+  ),
+);
+
+@include mixins.side-stage($bands);
+
+@each $band, $values in $bands {
+  .#{$band} {
+    .text {
+      top: map.get($values, top);
+      width: map.get($values, text-width);
+    }
+
+    .receipt {
+      top: map.get($values, receipt-top);
+      width: map.get($values, receipt-width);
+    }
+
+    .row {
+      grid-template-columns: map.get($values, key-width) minmax(0, 1fr) auto;
+    }
+  }
+}
+
+.text {
+  position: absolute;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  p,
+  h1 {
+    margin: 0;
+  }
+}
+
+.title {
+  --zt-i: 1;
+}
+
+.lede {
+  --zt-i: 2;
+}
+
+.category {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.actions {
+  --zt-i: 3;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.whatsapp:global(.zt-icone-btn) {
+  width: 52px;
+  height: 52px;
+}
+
+.receipt {
+  position: absolute;
+  right: 0;
+  filter: drop-shadow(10px 12px 0 rgb(130 2 2 / 28%));
+}
+
+.paper {
+  position: relative;
+  padding: 30px 30px 46px;
+  background: #fefadf;
+  color: #251f21;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 16px),
+    95% 100%,
+    90% calc(100% - 16px),
+    85% 100%,
+    80% calc(100% - 16px),
+    75% 100%,
+    70% calc(100% - 16px),
+    65% 100%,
+    60% calc(100% - 16px),
+    55% 100%,
+    50% calc(100% - 16px),
+    45% 100%,
+    40% calc(100% - 16px),
+    35% 100%,
+    30% calc(100% - 16px),
+    25% 100%,
+    20% calc(100% - 16px),
+    15% 100%,
+    10% calc(100% - 16px),
+    5% 100%,
+    0 calc(100% - 16px)
+  );
+  animation: sheet 0.9s steps(6, end) both;
+
+  @include mixins.still {
+    animation: none;
+  }
+}
+
+.overline:global(.zt-overline) {
+  margin: 0 0 4px;
+  color: #aa0000;
+}
+
+.name {
+  margin: 0 0 10px;
+  font: 800 22px/1.2 var(--zt-fonte-display);
+}
+
+.row {
+  display: grid;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  border-bottom: 2px dashed rgb(37 31 33 / 22%);
+  animation: type 420ms steps(6, end) both;
+  animation-delay: calc(0.6s + var(--zt-i, 0) * 220ms);
+
+  @include mixins.still {
+    animation: none;
+  }
+}
+
+.key {
+  color: #5b5947;
+  font: 400 10.5px/1.2 var(--zt-fonte-rotulo);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.value {
+  overflow-wrap: anywhere;
+  font: 600 16px/1.3 var(--zt-fonte-corpo);
+  user-select: text;
+}
+
+.action:global(.zt-icone-btn) {
+  --zt-superficie: #f3f0d5;
+  --zt-superficie-texto: #251f21;
+
+  width: 44px;
+  height: 44px;
+}
+
+.node:global(.zt-no) {
+  --zt-no-tam: 18px;
+
+  margin: 0 13px;
+}
+
+.paid {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+
+  :global(.zt-rotulo) {
+    color: #5b5947;
+  }
+}
+
+.paidNode:global(.zt-no) {
+  --zt-no-tam: 18px;
+}
+
+.colophon {
+  position: absolute;
+  left: 0;
+  bottom: 22px;
+  margin: 0;
+  color: var(--zt-texto-suave);
+  font: 400 10px/1.4 var(--zt-fonte-rotulo);
+  letter-spacing: 0.08em;
+}
+
+@keyframes sheet {
+  from {
+    opacity: 0;
+    transform: translateY(-40%);
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes type {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}

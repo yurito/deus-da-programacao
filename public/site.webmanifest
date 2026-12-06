@@ -1,0 +1,12 @@
+{
+  "name": "Yuri Farias · Deus da Programação",
+  "short_name": "Yurito",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fefadf",
+  "theme_color": "#fefadf",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

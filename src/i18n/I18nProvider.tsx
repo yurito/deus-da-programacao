@@ -1,7 +1,8 @@
 import { createContext, use, useMemo, type ReactNode } from 'react';
 
-import { MESSAGES, type Locale } from '@/i18n/locale';
-import type { MessageKey } from '@/i18n/messages';
+import type { Locale } from '@/i18n/locale';
+import type { MessageKey, Messages } from '@/i18n/messages';
+import { ptBR } from '@/i18n/pt-BR';
 import { translateWith, type TranslateOptions } from '@/i18n/translate';
 
 interface I18n {
@@ -11,18 +12,19 @@ interface I18n {
 
 const I18nContext = createContext<I18n>({
   locale: 'pt-BR',
-  t: (key, options) => translateWith(MESSAGES['pt-BR'], key, options),
+  t: (key, options) => translateWith(ptBR, key, options),
 });
 
 interface I18nProviderProps {
   readonly locale: Locale;
+  readonly messages: Messages;
   readonly children: ReactNode;
 }
 
-export const I18nProvider = ({ locale, children }: I18nProviderProps) => {
+export const I18nProvider = ({ locale, messages, children }: I18nProviderProps) => {
   const value = useMemo<I18n>(
-    () => ({ locale, t: (key, options) => translateWith(MESSAGES[locale], key, options) }),
-    [locale],
+    () => ({ locale, t: (key, options) => translateWith(messages, key, options) }),
+    [locale, messages],
   );
   return <I18nContext value={value}>{children}</I18nContext>;
 };

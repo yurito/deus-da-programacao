@@ -1,6 +1,14 @@
 import type { Messages } from '@/i18n/messages';
 
 export const en: Messages = {
+  meta: {
+    title: 'Yuri Farias · Deus da Programação',
+    description:
+      'Senior Full-Stack, Cloud & AI-First Software Engineer. Since 2010, writing the kind of system you only notice when it goes down. And it does not go down.',
+    imageAlt:
+      "Hi! I'm Yuri Farias, a.k.a. Deus da Programação. Senior Full-Stack, Cloud & AI-First Software Engineer.",
+    ogLocale: 'en_US',
+  },
   languages: {
     pt: 'Português',
     en: 'English',
@@ -340,6 +348,280 @@ export const en: Messages = {
           body: 'Retail APIs in C# and .NET, SQL Server and Redis, query tuning and the move to the cloud.',
         },
       },
+    },
+  },
+  cases: {
+    tag: 'Deep dive',
+    choose: 'Pick a case',
+    diagram: 'Architecture diagram',
+    box: '%{title}, %{sub}. Lights up the path to here',
+    details: 'Case details',
+    open: 'open',
+    closed: 'open up',
+    labels: {
+      problem: 'Problem',
+      architecture: 'Architecture',
+      stack: 'Stack',
+      quality: 'Quality and security',
+      result: 'Result',
+    },
+    legend: {
+      data: 'data and infrastructure',
+      ai: 'AI and processing',
+      backend: 'backend',
+      security: 'security and observability',
+      delivery: 'delivery',
+      hint: 'hover or click a box',
+    },
+    phone: {
+      title: 'From problem to result, no step skipped.',
+      choose: 'Pick a case',
+      steps: 'Case steps',
+      step: 'Step: %{name}',
+      stepLabel: 'Step %{name}',
+      back: 'Back',
+      next: 'Next step',
+      nextCase: 'Next case',
+      talk: 'Talk to me',
+    },
+    items: {
+      sre: {
+        client: 'Global technology client · under NDA',
+        title: 'Anomaly detection for SRE',
+        tab: 'Anomaly detection',
+        full: {
+          problem:
+            'A 5xx error is rare, comes without warning and almost never shows up in training data. By the time on-call saw it, the user already had.',
+          quality:
+            'Every technique compared side by side and the study written up as a technical paper. Project under NDA: no client name, no internal system.',
+          result: 'On-call now gets the warning before the outage, not after.',
+          architecture:
+            'HTTP logs become per-second time series (volume, 2xx responses, 4xx errors and the method mix). Balancing techniques compared with CatBoost, LightGBM and XGBoost, tuned with Optuna.',
+        },
+        side: {
+          problem:
+            'The 5xx error arrived before the warning, and on-call found out about the outage together with the user.',
+          architecture:
+            'HTTP logs aggregated into per-second series (volume, 2xx responses, 4xx errors, method mix), balancing for the rare event and gradient boosting tuned with Optuna.',
+          quality:
+            'The SMOTE family, cluster and neighbor undersampling compared side by side with CatBoost, LightGBM and XGBoost. Study written up as a technical paper.',
+          result: 'On-call now gets the warning before the outage, not after.',
+          diagram:
+            'Anomaly detection diagram: HTTP logs become per-second series, go through balancing and gradient boosting tuned with Optuna, and the warning reaches on-call before the 5xx error',
+          note: '5xx errors are rare: the challenge is teaching the model to see what almost never shows up',
+        },
+        phone: {
+          tab: 'Anomalies',
+          title: 'Anomaly detection for SRE',
+          lead: 'Knowing a web server is about to return 5xx errors before the user notices.',
+          body: 'A 5xx error is rare, so the data is heavily imbalanced: the model easily learns to say everything is fine.',
+          diagram:
+            'Diagram: HTTP logs to Per-second series to Balancing to Gradient boosting to Warning',
+          qualityA:
+            'Balancing techniques (the SMOTE family, cluster and neighbor undersampling) compared side by side.',
+          qualityB: 'CatBoost, LightGBM and XGBoost tuned with Optuna.',
+          qualityC: 'Study written up as a technical paper.',
+          result: 'On-call now gets the warning before the outage, not after.',
+        },
+        boxes: {
+          web: { title: 'Web servers', sub: 'HTTP logs' },
+          splunk: { title: 'Splunk', sub: 'collection' },
+          spark: { title: 'PySpark', sub: 'per-second series' },
+          bal: { title: 'Balancing', sub: 'SMOTE and undersampling' },
+          mod: { title: 'Gradient boosting', sub: 'CatBoost, LightGBM, XGBoost' },
+          api: { title: 'FastAPI', sub: '5xx forecast' },
+          plantao: { title: 'On-call', sub: 'warned before the outage' },
+          pg: { title: 'PostgreSQL', sub: 'persistence' },
+          optuna: { title: 'Optuna', sub: 'model tuning' },
+        },
+        sideBoxes: {
+          b0: { title: 'HTTP logs', sub: 'web servers' },
+          b1: { title: 'Per-second series', sub: 'volume, 2xx, 4xx, methods' },
+          b2: { title: 'Balancing', sub: 'SMOTE and undersampling' },
+          b3: { title: 'Gradient boosting', sub: 'CatBoost, LightGBM, XGBoost' },
+          b4: { title: 'Warning', sub: 'before the 5xx error' },
+          b5: { title: 'Optuna', sub: 'fine tuning' },
+          b6: { title: 'On-call', sub: 'warned in advance' },
+        },
+        phoneBoxes: {
+          b0: { title: 'HTTP logs', sub: 'from the web servers' },
+          b1: { title: 'Per-second series', sub: 'Splunk and PySpark' },
+          b2: { title: 'Balancing', sub: 'SMOTE and friends' },
+          b3: { title: 'Gradient boosting', sub: 'tuned with Optuna' },
+          b4: { title: 'Warning', sub: 'FastAPI' },
+        },
+      },
+      vm: {
+        client: 'Global technology client · under NDA',
+        title: 'VM optimization',
+        tab: 'VM optimization',
+        full: {
+          problem:
+            'Getting a VM size right meant crossing real usage in vROPS, the server inventory and ServiceNow, each one in its own corner.',
+          quality:
+            'Nothing changes without a request opened in ServiceNow, and every adjustment is recorded in the request itself.',
+          result:
+            'Recommendation, approval and execution in the same flow, with the change recorded in ServiceNow.',
+          architecture:
+            'A crawler for ingestion, a Python backend with FastAPI and PostgreSQL, an engine that crosses usage, inventory and ServiceNow, and a dashboard with reports, recommendations and admin.',
+        },
+        side: {
+          problem:
+            'The right size for each virtual machine was scattered across usage metrics, inventory and tickets.',
+          architecture:
+            'A crawler for ingestion, a Python backend with FastAPI and PostgreSQL, vROPS metrics crossed with the inventory and a ServiceNow integration.',
+          quality:
+            'Every change becomes a ServiceNow request before it runs, with a dashboard for reports, recommendations and admin.',
+          result:
+            'Recommendation, approval and execution in the same flow, with the change recorded in ServiceNow.',
+          diagram:
+            'VM optimization diagram: vROPS metrics and the inventory come in through the crawler into the FastAPI and PostgreSQL platform, which recommends the right size, opens the ServiceNow request and applies the change',
+          note: 'dashboard with reports, recommendations and admin',
+        },
+        phone: {
+          tab: 'VMs',
+          title: 'VM optimization (rightsizing)',
+          lead: 'Giving every virtual machine the right size and applying the change without manual digging.',
+          body: 'Usage metrics, inventory and the change flow lived in different places.',
+          diagram:
+            'Diagram: vROPS to Inventory to Crawler and FastAPI to Recommendation to ServiceNow',
+          qualityA: 'Every execution starts from a change request opened in ServiceNow.',
+          qualityB: 'Dashboard with reports, recommendations and admin.',
+          qualityC: 'Ingestion by crawler, no spreadsheet along the way.',
+          result:
+            'Recommendation, approval and execution in the same flow, with the change recorded in ServiceNow.',
+        },
+        boxes: {
+          vrops: { title: 'vROPS', sub: 'usage metrics' },
+          inv: { title: 'Inventory', sub: 'servers' },
+          crawler: { title: 'Crawler', sub: 'ingestion' },
+          api: { title: 'FastAPI', sub: 'recommendation' },
+          pg: { title: 'PostgreSQL', sub: 'history and records' },
+          painel: { title: 'Dashboard', sub: 'reports and approval' },
+          snow: { title: 'ServiceNow', sub: 'change request' },
+          vm: { title: 'VM change', sub: 'the right size' },
+        },
+        sideBoxes: {
+          b0: { title: 'vROPS', sub: 'usage metrics' },
+          b1: { title: 'Inventory', sub: 'servers' },
+          b2: { title: 'Crawler', sub: 'ingestion' },
+          b3: { title: 'Platform', sub: 'FastAPI and PostgreSQL' },
+          b4: { title: 'Recommendation', sub: 'the right size' },
+          b5: { title: 'ServiceNow', sub: 'change request' },
+          b6: { title: 'Change', sub: 'applied to the VM' },
+        },
+        phoneBoxes: {
+          b0: { title: 'vROPS', sub: 'usage metrics' },
+          b1: { title: 'Inventory', sub: 'of servers' },
+          b2: { title: 'Crawler and FastAPI', sub: 'ingestion and rules' },
+          b3: { title: 'Recommendation', sub: 'dashboard and reports' },
+          b4: { title: 'ServiceNow', sub: 'change and execution' },
+        },
+      },
+      erp: {
+        client: 'Salesforce · under NDA',
+        title: 'Async orchestrator for ERPs',
+        tab: 'ERP orchestrator',
+        full: {
+          problem: 'Synchronous SOAP calls held up the whole queue every time an ERP was slow.',
+          quality:
+            'Secrets in Vault, PCI-DSS and LGPD standards, Terraform infrastructure with blue/green deploys.',
+          result:
+            'What used to queue now runs in parallel, and version swaps happen without taking anything down.',
+          architecture:
+            'Events on Kafka, middlewares in .NET Core and Node.js, serverless functions on AWS Lambda and Azure Durable Functions, with idempotent retries.',
+        },
+        side: {
+          problem: 'Synchronous SOAP calls held up the whole queue every time an ERP was slow.',
+          architecture:
+            'Events on Kafka, middlewares in .NET Core and Node.js, serverless functions and idempotent retries.',
+          quality:
+            'Secrets in Vault, PCI-DSS and LGPD standards, Terraform infrastructure with blue/green.',
+          result:
+            'What used to queue now runs in parallel, and version swaps happen without taking anything down.',
+          diagram:
+            'Async orchestrator diagram: Salesforce Commerce publishes to Kafka, .NET Core and Node.js middlewares read secrets from Vault and trigger AWS Lambda and Durable Functions, which talk to the ERPs',
+          note: 'the order comes in, the queue holds it and nobody waits on anybody',
+        },
+        phone: {
+          tab: 'ERPs',
+          title: 'Async orchestrator for global ERPs',
+          lead: 'Synchronous SOAP integrations: every slow ERP held up the whole queue.',
+          body: 'SAP, Dynamics 365 and NetSuite had to talk without waiting on each other.',
+          diagram: 'Diagram: Orders and events to Kafka to Middlewares to Serverless to ERPs',
+          qualityA: 'Secrets in Vault.',
+          qualityB: 'Terraform infrastructure with blue/green deploys.',
+          qualityC: 'Idempotent retries on events.',
+          result:
+            'What used to queue now runs in parallel, and version swaps happen without taking anything down.',
+        },
+        boxes: {
+          sf: { title: 'Salesforce', sub: 'orders and events' },
+          kafka: { title: 'Kafka', sub: 'event queue' },
+          mid: { title: 'Middlewares', sub: '.NET Core and Node.js' },
+          vault: { title: 'Vault', sub: 'secrets' },
+          lambda: { title: 'AWS Lambda', sub: 'serverless' },
+          durable: { title: 'Durable Functions', sub: 'Azure' },
+          erp: { title: 'ERPs', sub: 'SAP, Dynamics, NetSuite' },
+          tf: { title: 'Terraform', sub: 'blue/green' },
+        },
+        sideBoxes: {
+          b0: { title: 'Salesforce Commerce', sub: 'orders and events' },
+          b1: { title: 'Kafka', sub: 'event queue' },
+          b2: { title: 'Middlewares', sub: '.NET Core and Node.js' },
+          b3: { title: 'Vault', sub: 'secrets' },
+          b4: { title: 'AWS Lambda', sub: 'serverless' },
+          b5: { title: 'Durable Functions', sub: 'orchestration' },
+          b6: { title: 'ERPs', sub: 'SAP, Dynamics 365, NetSuite' },
+        },
+        phoneBoxes: {
+          b0: { title: 'Orders and events', sub: 'Salesforce' },
+          b1: { title: 'Kafka', sub: 'event queue' },
+          b2: { title: 'Middlewares', sub: '.NET Core and Node.js' },
+          b3: { title: 'Serverless', sub: 'Lambda and Durable Functions' },
+          b4: { title: 'ERPs', sub: 'SAP, Dynamics 365, NetSuite' },
+        },
+      },
+    },
+  },
+  contact: {
+    brand: 'Zumbi Tech',
+    titleFirst: "Let's",
+    titleSecond: 'build?',
+    lede: 'A new project, a team that needs a hand or just a good talk about architecture: the inbox is open, and the reply comes in Portuguese or English.',
+    email: 'Send an e-mail',
+    whatsapp: 'Message on WhatsApp',
+    receipt: 'Contact receipt',
+    role: 'Yuri Farias · Senior Full-Stack, Cloud & AI-First',
+    total: 'Ready for the next deploy',
+    colophon: 'Engineered by Yuri Farias (Zumbi Tech) · React + strict TypeScript + SCSS Modules',
+    copy: 'Copy the e-mail',
+    copied: 'E-mail copied',
+    openGithub: "Open Yuri Farias's GitHub",
+    openLinkedin: "Open Yuri Farias's LinkedIn",
+    rows: {
+      email: 'E-mail',
+      whatsapp: 'WhatsApp',
+      github: 'GitHub',
+      linkedin: 'LinkedIn',
+      base: 'Based in',
+      languages: 'Languages',
+    },
+    values: {
+      base: 'Maceió, Brazil · remote',
+      languages: 'Portuguese and English',
+    },
+    side: {
+      tag: 'Receipt',
+      title: 'Got a system that cannot go down?',
+      highlight: "Let's talk.",
+      lede: 'I reply by e-mail, GitHub or LinkedIn. The CV prints on the spot, just ask.',
+      receipt: 'Zumbi Tech · contact receipt',
+      name: 'Yuri Farias',
+      paid: 'Paid in coffee · no change',
+    },
+    phone: {
+      receipt: 'Zumbi Tech · contact',
     },
   },
 };
