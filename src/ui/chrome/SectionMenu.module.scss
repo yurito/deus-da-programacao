@@ -1,0 +1,25 @@
+.menu {
+  position: absolute;
+}
+
+.full {
+  left: 24px;
+  top: 124px;
+  z-index: 10;
+}
+
+.laptop {
+  left: 20px;
+  top: 112px;
+  z-index: 30;
+
+  :global(.zt-menu__item) {
+    width: 100%;
+  }
+}
+
+.tablet {
+  left: 16px;
+  top: 128px;
+  z-index: 30;
+}

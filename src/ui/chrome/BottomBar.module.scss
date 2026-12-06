@@ -1,0 +1,25 @@
+.frame {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  z-index: 30;
+  padding: 3px;
+  background: var(--zt-grafite-profundo);
+  clip-path: polygon(
+    0 20px,
+    20px 0,
+    100% 0,
+    100% calc(100% - 20px),
+    calc(100% - 20px) 100%,
+    0 100%
+  );
+  transform: translateX(-50%);
+
+  :global(.zt-menu__item) {
+    cursor: pointer;
+  }
+
+  :global(.zt-menu__item[aria-expanded='true']) {
+    opacity: 1;
+  }
+}

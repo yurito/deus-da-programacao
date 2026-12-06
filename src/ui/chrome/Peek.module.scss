@@ -1,0 +1,97 @@
+@use 'sass:list';
+
+$tooth: 22px;
+$step: 29.75px;
+$teeth: 48;
+
+@function point($along, $depth, $vertical) {
+  @if $vertical {
+    @return $depth $along;
+  }
+  @return $along $depth;
+}
+
+@function edge($inner, $outer, $vertical) {
+  $points: ();
+  @for $i from 0 through $teeth {
+    $depth: $outer;
+    @if $i % 2 == 0 {
+      $depth: $inner;
+    }
+    $points: list.append($points, point($i * $step, $depth, $vertical), $separator: comma);
+  }
+  @return $points;
+}
+
+.peek {
+  position: absolute;
+  z-index: 12;
+  display: grid;
+  place-items: center;
+  background: var(--zt-fundo);
+  color: var(--zt-texto);
+  pointer-events: none;
+}
+
+.content {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+
+  p {
+    margin: 0;
+  }
+}
+
+.direita {
+  top: 0;
+  bottom: 0;
+  left: calc(100% - #{$tooth});
+  width: calc(100% + #{$tooth});
+  clip-path: polygon(edge($tooth, 0px, true), 100% 100%, 100% 0);
+
+  .content {
+    justify-self: start;
+    margin-left: 48px;
+  }
+}
+
+.esquerda {
+  top: 0;
+  bottom: 0;
+  right: calc(100% - #{$tooth});
+  width: calc(100% + #{$tooth});
+  clip-path: polygon(0 0, edge(calc(100% - #{$tooth}), 100%, true), 0 100%);
+
+  .content {
+    justify-self: end;
+    margin-right: 48px;
+  }
+}
+
+.baixo {
+  left: 0;
+  right: 0;
+  top: calc(100% - #{$tooth});
+  height: calc(100% + #{$tooth});
+  clip-path: polygon(edge($tooth, 0px, false), 100% 100%, 0 100%);
+
+  .content {
+    align-self: start;
+    margin-top: 56px;
+  }
+}
+
+.cima {
+  left: 0;
+  right: 0;
+  bottom: calc(100% - #{$tooth});
+  height: calc(100% + #{$tooth});
+  clip-path: polygon(0 0, 100% 0, edge(calc(100% - #{$tooth}), 100%, false));
+
+  .content {
+    align-self: end;
+    margin-bottom: 56px;
+  }
+}

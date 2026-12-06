@@ -1,0 +1,23 @@
+.hud {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--zt-superficie-texto);
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+.hint {
+  max-width: 176px;
+  margin: 0;
+  font: 500 12px/1.4 var(--zt-fonte-corpo);
+  opacity: 0.9;
+}
