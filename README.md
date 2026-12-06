@@ -96,7 +96,7 @@ Este é o código do [yurito.pro](https://yurito.pro): um portfólio que se nave
 
 Setas, roda do mouse, arraste ou swipe. Teclado de ponta a ponta, foco que acompanha a troca de tela e leitor de tela avisado a cada passo.
 
-### Ovos de Páscoa (todos de verdade, pode testar)
+### Ester Eggs (todos de verdade, pode testar)
 
 - **Clique no vazio** no desktop: sai um estouro de partículas nas cores da marca. Botão e link não contam, senão perde a graça.
 - **Tente sair do mapa** (seta para cima no Início, por exemplo): o palco bate na borda e volta. O mundo é grande, o site não.
