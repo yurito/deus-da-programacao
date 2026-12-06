@@ -1,0 +1,71 @@
+.certs {
+  --zt-i: 4;
+
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  p {
+    margin: 0;
+  }
+}
+
+.seal {
+  gap: 14px;
+}
+
+.ai {
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.text {
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.pillar {
+  align-self: flex-start;
+  min-height: 46px;
+  font-size: 15px;
+}
+
+.symbol {
+  width: 20px;
+  height: 20px;
+}
+
+.logo {
+  display: block;
+  width: 168px;
+}
+
+.signature {
+  color: var(--zt-texto-suave);
+}
+
+.compact {
+  .stack {
+    gap: 10px;
+  }
+
+  .ai,
+  .text {
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+
+  .certs {
+    font-size: 14px;
+  }
+
+  .logo {
+    width: 120px;
+  }
+}

@@ -1,0 +1,111 @@
+@use '@/styles/mixins';
+
+.home {
+  position: absolute;
+  inset: 0;
+}
+
+.halo {
+  position: absolute;
+  left: 868px;
+  top: -46px;
+  width: 1200px;
+  height: 1200px;
+
+  @include mixins.parallax(-26px, -18px, 600ms);
+
+  :global(.zt-halo__figura) {
+    --zt-i: 4;
+
+    @include mixins.still {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+.glitch {
+  position: absolute;
+  left: 930px;
+  top: 760px;
+  width: 980px;
+  height: 250px;
+  pointer-events: none;
+
+  @include mixins.parallax(40px, 12px, 600ms);
+}
+
+.text {
+  position: absolute;
+  left: 296px;
+  top: 178px;
+  width: 900px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.role {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+
+  :global(.zt-no) {
+    --zt-no-tam: 16px;
+  }
+}
+
+.title {
+  margin: 0;
+  font: 900 100px/0.95 var(--zt-fonte-display);
+  letter-spacing: -0.012em;
+  color: var(--zt-texto);
+
+  :global(.zt-marca-texto) {
+    line-height: 0.98;
+  }
+}
+
+.line {
+  display: block;
+  overflow: hidden;
+  padding: 0 0 0.06em;
+
+  > span {
+    display: inline-block;
+  }
+
+  @for $i from 1 through 4 {
+    &:nth-child(#{$i}) > span {
+      --zt-i: #{$i};
+    }
+  }
+}
+
+.sub {
+  --zt-i: 6;
+
+  margin: 0;
+  max-width: 620px;
+}
+
+.actions {
+  --zt-i: 7;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.signature {
+  position: absolute;
+  left: 296px;
+  bottom: 40px;
+  margin: 0;
+  font: 400 11px/1.4 var(--zt-fonte-rotulo);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--zt-texto-suave);
+}

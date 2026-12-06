@@ -1,0 +1,157 @@
+@use 'sass:map';
+
+$bands: (
+  laptop: (
+    stage-left: 264px,
+    stage-right: 48px,
+    lateral: 150px,
+    editorial-left: 190px,
+    editorial-top: 96px,
+    editorial-width: 400px,
+    context-width: 420px,
+    context-bottom: 56px,
+  ),
+  tablet: (
+    stage-left: 128px,
+    stage-right: 36px,
+    lateral: 104px,
+    editorial-left: 132px,
+    editorial-top: 84px,
+    editorial-width: 350px,
+    context-width: 354px,
+    context-bottom: 40px,
+  ),
+);
+
+.stage {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.lateral {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--zt-offwhite);
+  color: var(--zt-marsala);
+
+  &::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 10px;
+    background: var(--zt-ambar);
+  }
+
+  :global(.zt-lateral) {
+    margin: 0 0 28px;
+    color: var(--zt-marsala);
+  }
+}
+
+.editorial {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.category {
+  --zt-i: 0;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  :global(.zt-categoria) {
+    flex: none;
+  }
+}
+
+.title {
+  --zt-i: 1;
+
+  margin: 0;
+}
+
+.body {
+  margin: 0;
+  user-select: text;
+
+  &:nth-of-type(1) {
+    --zt-i: 2;
+  }
+
+  &:nth-of-type(2) {
+    --zt-i: 3;
+  }
+}
+
+.cv {
+  --zt-i: 4;
+}
+
+.context {
+  --zt-i: 3;
+
+  position: absolute;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  :global(.zt-tab) {
+    border: 0;
+    background: none;
+    cursor: pointer;
+    font-family: var(--zt-fonte-corpo);
+  }
+}
+
+.panel {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 22px 24px;
+  background: var(--zt-superficie);
+  color: var(--zt-superficie-texto);
+  clip-path: var(--zt-forma-chanfro-g);
+}
+
+@each $band, $v in $bands {
+  .#{$band} {
+    left: map.get($v, stage-left);
+    right: map.get($v, stage-right);
+
+    .lateral {
+      width: map.get($v, lateral);
+    }
+
+    .editorial {
+      left: map.get($v, editorial-left);
+      top: map.get($v, editorial-top);
+      width: map.get($v, editorial-width);
+    }
+
+    .context {
+      top: map.get($v, editorial-top);
+      bottom: map.get($v, context-bottom);
+      width: map.get($v, context-width);
+    }
+  }
+}

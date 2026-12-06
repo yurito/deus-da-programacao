@@ -13,8 +13,8 @@ export const Hud = () => {
   return (
     <div className={[styles.hud, `zt-cor--${MAP[shown].color}`].join(' ')}>
       <MiniMap />
-      <CalmToggle />
       <div className={styles.row}>
+        <CalmToggle compact />
         <ThemeToggle />
         <LanguageSwitch />
       </div>

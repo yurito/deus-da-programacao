@@ -1,0 +1,52 @@
+@use 'sass:list';
+
+$wide: (
+  (64px, -40px, 200deg, #a00),
+  (-58px, -52px, 140deg, #ff9e00),
+  (40px, 58px, 90deg, #007452),
+  (-46px, 44px, 260deg, #c18714),
+  (8px, -74px, 45deg, #169099),
+  (78px, 12px, 300deg, #0b5963),
+  (-80px, -4px, 170deg, #ff9e00),
+  (22px, 72px, 220deg, #a00),
+  (-20px, -66px, 120deg, #c18714),
+  (56px, -64px, 30deg, #007452)
+);
+
+$phone: (
+  (70px, -46px, 200deg, #a00, 12px),
+  (-64px, -52px, -160deg, #c18714, 14px),
+  (88px, 20px, 240deg, #007452, 10px),
+  (-84px, 26px, -220deg, #ff9e00, 12px),
+  (18px, -92px, 160deg, #169099, 10px),
+  (-22px, 84px, -180deg, #ad911e, 14px),
+  (54px, 70px, 210deg, #0b5963, 10px),
+  (-58px, -86px, -200deg, #a00, 9px),
+  (104px, -12px, 260deg, #c18714, 9px),
+  (-108px, -4px, -240deg, #007452, 11px)
+);
+
+@mixin particles($list) {
+  @for $i from 1 through list.length($list) {
+    $p: list.nth($list, $i);
+
+    :global(.zt-particula):nth-child(#{$i + 1}) {
+      --dx: #{list.nth($p, 1)};
+      --dy: #{list.nth($p, 2)};
+      --rot: #{list.nth($p, 3)};
+      --cor: #{list.nth($p, 4)};
+
+      @if list.length($p) > 4 {
+        --tam: #{list.nth($p, 5)};
+      }
+    }
+  }
+}
+
+.wide {
+  @include particles($wide);
+}
+
+.phone {
+  @include particles($phone);
+}

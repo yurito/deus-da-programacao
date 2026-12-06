@@ -1,0 +1,47 @@
+@use '@/styles/mixins';
+
+.down {
+  position: absolute;
+  left: 50%;
+  bottom: 96px;
+  z-index: 7;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  background: none;
+  color: var(--zt-texto);
+  font: 400 11px/1 var(--zt-fonte-rotulo);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transform: translateX(-50%);
+
+  :global(.zt-icone) {
+    --zt-icone-tam: 20px;
+
+    animation: bounce 2.4s var(--zt-curva-cerimonia) infinite;
+
+    @include mixins.still {
+      animation: none;
+    }
+  }
+}
+
+@keyframes bounce {
+  0%,
+  60%,
+  100% {
+    transform: none;
+  }
+
+  75% {
+    transform: translateY(5px);
+  }
+
+  88% {
+    transform: translateY(-1px);
+  }
+}

@@ -1,0 +1,83 @@
+@use '@/styles/mixins';
+
+.panel {
+  animation: rise 520ms var(--zt-curva-saida) both;
+
+  @include mixins.still {
+    animation: none;
+  }
+}
+
+.heading {
+  margin: 0 0 8px;
+}
+
+.lead {
+  margin: 0 0 12px;
+}
+
+.points {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+.layer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  min-height: 28px;
+  padding: 0 10px 0 26px;
+  font-size: 12.5px;
+}
+
+.certTitle {
+  margin: 0 0 6px;
+}
+
+.certs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cert {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+
+  :global(.zt-no) {
+    --zt-no-tam: 34px;
+
+    flex: none;
+  }
+}
+
+.provider {
+  display: block;
+  font: 700 15px/1.25 var(--zt-fonte-display);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

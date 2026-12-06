@@ -12,3 +12,23 @@
     transform: rotate(45deg);
   }
 }
+
+@mixin still {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+
+  :global([data-movimento='calmo']) & {
+    @content;
+  }
+}
+
+@mixin parallax($x, $y, $duration) {
+  transform: translate3d(calc(var(--mx, 0) * #{$x}), calc(var(--my, 0) * #{$y}), 0);
+  transition: transform $duration var(--zt-curva-saida);
+
+  @include still {
+    transform: none;
+    transition: none;
+  }
+}

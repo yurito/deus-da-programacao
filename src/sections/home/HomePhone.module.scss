@@ -1,0 +1,240 @@
+@use '@/styles/mixins';
+
+.home {
+  position: absolute;
+  inset: 0;
+}
+
+.strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 58px;
+  background: var(--zt-esmeralda);
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 57px;
+    height: 39px;
+    background: url('@/assets/kit/dente-esmeralda.svg') 0 0 / 59.5px 39px repeat-x;
+    transform: scaleY(-1);
+  }
+}
+
+.terminal {
+  position: absolute;
+  left: 0;
+  height: 3px;
+  background: var(--zt-offwhite);
+  opacity: 0.9;
+
+  &::after {
+    content: '';
+    position: absolute;
+    right: -6px;
+    top: -5px;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--zt-offwhite);
+  }
+
+  &:nth-child(1) {
+    top: 18px;
+    width: 108px;
+  }
+
+  &:nth-child(2) {
+    top: 34px;
+    width: 64px;
+  }
+}
+
+.top {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 58px;
+  padding: 0 20px;
+  background: transparent;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 132px;
+  font: 800 20px/1 var(--zt-fonte-display);
+  color: var(--zt-offwhite);
+
+  img {
+    display: block;
+    height: 34px;
+  }
+}
+
+.halo {
+  position: absolute;
+  left: 50%;
+  top: 54px;
+  width: 360px;
+  height: 360px;
+  margin-left: -180px;
+}
+
+.glitch {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 318px;
+  z-index: 3;
+  height: 96px;
+  pointer-events: none;
+}
+
+.ribbon {
+  --zt-i: 6;
+
+  position: absolute;
+  left: 50%;
+  top: 372px;
+  z-index: 4;
+  width: 288px;
+  margin: 0 0 0 -144px;
+  padding: 7px 22px 8px;
+  background: var(--zt-marsala);
+  color: var(--zt-offwhite);
+  clip-path: var(--zt-forma-fita);
+  font: 400 9.5px/1.45 var(--zt-fonte-rotulo);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  transform: rotate(-3deg);
+}
+
+.home .ribbon {
+  @include mixins.still {
+    transform: rotate(-3deg);
+  }
+}
+
+.text {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  top: 424px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--zt-fonte-display);
+  color: var(--zt-texto);
+
+  > span {
+    display: block;
+  }
+
+  @for $i from 1 through 4 {
+    > span:nth-child(#{$i}) {
+      --zt-i: #{$i + 1};
+    }
+  }
+}
+
+.small {
+  font-size: 22px;
+  line-height: 1.1;
+  font-weight: 800;
+}
+
+.name {
+  font-size: 44px;
+  line-height: 1.02;
+  font-weight: 900;
+  color: var(--zt-marsala);
+}
+
+.nickname {
+  margin-top: 2px;
+  font-size: 26px;
+  line-height: 1.25;
+  font-weight: 900;
+}
+
+.sub {
+  --zt-i: 6;
+
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--zt-texto-suave);
+}
+
+.actions {
+  --zt-i: 8;
+
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.social {
+  width: 48px;
+  height: 48px;
+}
+
+.compact {
+  .halo {
+    top: 56px;
+    width: 250px;
+    height: 250px;
+    margin-left: -125px;
+  }
+
+  .glitch {
+    top: 239px;
+    height: 66px;
+  }
+
+  .ribbon {
+    top: 280px;
+  }
+
+  .edge {
+    top: 150px;
+  }
+
+  .text {
+    top: 326px;
+  }
+
+  .small {
+    font-size: 18px;
+  }
+
+  .name {
+    font-size: 36px;
+  }
+
+  .nickname {
+    font-size: 21px;
+  }
+
+  .sub {
+    font-size: 14px;
+  }
+}

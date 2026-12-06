@@ -1,0 +1,156 @@
+@use 'sass:map';
+@use '@/styles/mixins';
+
+$bands: (
+  laptop: (
+    stage-left: 264px,
+    stage-right: 48px,
+    halo-left: 690px,
+    halo-top: 40px,
+    glitch-left: 600px,
+    glitch-top: 520px,
+    glitch-width: 760px,
+    glitch-height: 170px,
+    hero-top: 118px,
+    hero-width: 600px,
+    sub-width: 560px,
+  ),
+  tablet: (
+    stage-left: 128px,
+    stage-right: 36px,
+    halo-left: 500px,
+    halo-top: 120px,
+    glitch-left: 430px,
+    glitch-top: 560px,
+    glitch-width: 600px,
+    glitch-height: 140px,
+    hero-top: 112px,
+    hero-width: 470px,
+    sub-width: 430px,
+  ),
+);
+
+.home {
+  position: absolute;
+  inset: 0;
+}
+
+.halo {
+  position: absolute;
+
+  @include mixins.parallax(-26px, -18px, 900ms);
+}
+
+.figure {
+  width: 60%;
+  bottom: 12%;
+}
+
+.glitch {
+  position: absolute;
+
+  @include mixins.parallax(18px, 0px, 900ms);
+}
+
+.stage {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.hero {
+  position: absolute;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.category {
+  --zt-i: 0;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  :global(.zt-categoria) {
+    flex: none;
+  }
+}
+
+.role {
+  --zt-i: 1;
+
+  margin: 0;
+}
+
+.title {
+  --zt-i: 2;
+
+  margin: 0;
+}
+
+.sub {
+  --zt-i: 3;
+
+  margin: 0;
+}
+
+.actions {
+  --zt-i: 4;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.signature {
+  --zt-i: 6;
+
+  margin: 6px 0 0;
+  font: 400 11px/1.4 var(--zt-fonte-rotulo);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--zt-texto-suave);
+}
+
+@each $band, $v in $bands {
+  .#{$band} {
+    .halo {
+      left: map.get($v, halo-left);
+      top: map.get($v, halo-top);
+    }
+
+    .glitch {
+      left: map.get($v, glitch-left);
+      top: map.get($v, glitch-top);
+      width: map.get($v, glitch-width);
+      height: map.get($v, glitch-height);
+    }
+
+    .stage {
+      left: map.get($v, stage-left);
+      right: map.get($v, stage-right);
+    }
+
+    .hero {
+      top: map.get($v, hero-top);
+      width: map.get($v, hero-width);
+    }
+
+    .sub {
+      max-width: map.get($v, sub-width);
+    }
+  }
+}
+
+.laptop .title {
+  width: 419px;
+}
+
+.tablet .title {
+  width: 430px;
+  height: 104px;
+  font-size: 26px;
+}
