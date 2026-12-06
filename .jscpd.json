@@ -3,5 +3,10 @@
   "threshold": 0,
   "gitignore": true,
   "reporters": ["console"],
-  "ignore": ["**/node_modules/**", "**/dist/**", "**/coverage/**"]
+  "ignore": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/coverage/**",
+    "**/styles/kit/**"
+  ]
 }

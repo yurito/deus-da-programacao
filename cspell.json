@@ -1,7 +1,34 @@
 {
   "$schema": "https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json",
   "version": "0.2",
-  "language": "en",
-  "words": ["commitlint", "jscpd", "knip", "sonarjs", "yurito", "zumbitech"],
-  "ignorePaths": ["src/i18n/pt-BR.ts"]
+  "language": "en,pt-BR",
+  "words": [
+    "acao",
+    "acordeao",
+    "ambar",
+    "cabeca",
+    "codigo",
+    "commitlint",
+    "concluido",
+    "ezra",
+    "github",
+    "icone",
+    "jscpd",
+    "knip",
+    "linkedin",
+    "padrao",
+    "particula",
+    "petroleo",
+    "rapido",
+    "saida",
+    "secundario",
+    "sonarjs",
+    "superficie",
+    "trajetoria",
+    "unico",
+    "whatsapp",
+    "yurito",
+    "zumbitech"
+  ],
+  "import": ["@cspell/dict-pt-br/cspell-ext.json"]
 }
