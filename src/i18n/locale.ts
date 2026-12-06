@@ -1,12 +1,6 @@
-import { en } from '@/i18n/en';
-import type { Messages } from '@/i18n/messages';
-import { ptBR } from '@/i18n/pt-BR';
+export const LOCALES = ['pt-BR', 'en'] as const;
 
-export const MESSAGES = { 'pt-BR': ptBR, en } as const satisfies Record<string, Messages>;
-
-export type Locale = keyof typeof MESSAGES;
-
-export const LOCALES = Object.keys(MESSAGES) as readonly Locale[];
+export type Locale = (typeof LOCALES)[number];
 
 const EN_PREFIX = '/en/';
 

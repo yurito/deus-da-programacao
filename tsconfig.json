@@ -30,6 +30,9 @@
     "src",
     "lint-rules",
     "vite.config.ts",
+    "pages.config.ts",
+    "playwright.config.ts",
+    "e2e",
     "eslint.config.mjs",
     "commitlint.config.mjs"
   ]
