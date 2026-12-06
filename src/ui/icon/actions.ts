@@ -40,6 +40,13 @@ export const ACTIONS_GLYPHS = {
       { paths: [{ d: 'M15.5 21V34' }, { d: 'M22 34V21M22 26L26 22H30L33 25V34' }] },
     ],
   },
+  instagram: {
+    layers: [
+      { paths: [{ d: 'M15 6H33L42 15V33L33 42H15L6 33V15Z' }] },
+      { paths: [{ d: 'M16 16H32V32H16Z' }] },
+      { group: 'zt-ic-a', paths: [{ d: 'M28 12.5L30.5 15L28 17.5L25.5 15Z', fill: true }] },
+    ],
+  },
   recibo: {
     layers: [
       { paths: [{ d: 'M5 9H43', className: 'zt-rec-fenda' }] },

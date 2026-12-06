@@ -6,6 +6,7 @@ const SCHEMA = 'https://schema.org/';
 
 const GITHUB = CONTACT.github;
 const LINKEDIN = CONTACT.linkedin;
+const INSTAGRAM = CONTACT.instagram;
 const EMAIL = CONTACT.email;
 
 const PERSON = {
@@ -13,7 +14,7 @@ const PERSON = {
   name: 'Yuri Farias',
   alternateName: 'Deus da Programação',
   url: 'https://yurito.pro/',
-  sameAs: [GITHUB, LINKEDIN],
+  sameAs: [GITHUB, LINKEDIN, INSTAGRAM],
   email: `mailto:${EMAIL}`,
 } as const;
 
