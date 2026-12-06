@@ -1,4 +1,4 @@
-name: Deploy static site
+name: deploy
 
 on:
   push:
@@ -11,21 +11,27 @@ permissions:
 
 concurrency:
   group: deploy-yurito
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 env:
   AWS_REGION: us-east-1
+  BUILD_DIR: dist
   S3_BUCKET: ${{ secrets.S3_BUCKET }}
   DISTRIBUTION_ID: ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }}
-  BUILD_DIR: ${{ vars.BUILD_DIR || 'dist' || 'public' }}
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm verify
+      - run: pnpm build
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
@@ -34,39 +40,45 @@ jobs:
           aws-region: ${{ env.AWS_REGION }}
           role-session-name: yurito-github-deploy
 
-      # Add a build step before sync when your site is generated.
-      # Example:
-      # - name: Build
-      #   run: npm ci && npm run build
+      - name: Upload hashed assets
+        run: |
+          aws s3 sync "$BUILD_DIR/assets" "s3://$S3_BUCKET/assets" \
+            --cache-control "public,max-age=31536000,immutable" \
+            --no-progress
 
-      - name: Sync HTML files
+      - name: Upload icons, share images, CV and the rest
         run: |
           aws s3 sync "$BUILD_DIR" "s3://$S3_BUCKET" \
-            --delete \
+            --exclude "assets/*" \
+            --exclude "*.html" \
+            --cache-control "public,max-age=3600" \
+            --no-progress
+
+      - name: Upload HTML
+        run: |
+          aws s3 sync "$BUILD_DIR" "s3://$S3_BUCKET" \
             --exclude "*" \
             --include "*.html" \
             --content-type "text/html; charset=utf-8" \
             --cache-control "public,max-age=0,must-revalidate" \
             --no-progress
 
-      - name: Sync asset files
+      - name: Remove files that left the build
         run: |
           aws s3 sync "$BUILD_DIR" "s3://$S3_BUCKET" \
             --delete \
-            --exclude "*.html" \
-            --cache-control "public,max-age=31536000,immutable" \
+            --exclude "assets/*" \
+            --size-only \
             --no-progress
 
       - name: Invalidate CloudFront
         run: |
           INVALIDATION_ID=$(aws cloudfront create-invalidation \
             --distribution-id "$DISTRIBUTION_ID" \
-            --invalidation-batch "{\"Paths\":{\"Quantity\":1,\"Items\":[\"/*\"]},\"CallerReference\":\"github-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}\"}" \
+            --paths "/*" \
             --query "Invalidation.Id" \
             --output text)
-
           echo "invalidation: $INVALIDATION_ID"
-
           aws cloudfront wait invalidation-completed \
             --distribution-id "$DISTRIBUTION_ID" \
             --id "$INVALIDATION_ID"
