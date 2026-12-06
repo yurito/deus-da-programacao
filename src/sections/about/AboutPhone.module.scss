@@ -1,0 +1,132 @@
+.about {
+  position: absolute;
+  inset: 0;
+}
+
+.strip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 60px;
+  background: var(--zt-offwhite);
+}
+
+.back {
+  position: absolute;
+  left: 0;
+  top: 76px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 60px;
+  height: 132px;
+  border: 0;
+  background: none;
+  color: var(--zt-marsala);
+  font: 400 10px/1 var(--zt-fonte-rotulo);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+
+  span {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+}
+
+.lateral {
+  position: absolute;
+  left: -2px;
+  bottom: 116px;
+  color: var(--zt-marsala);
+  font-size: 78px;
+}
+
+.about .top {
+  left: 60px;
+  padding-left: 20px;
+}
+
+.content {
+  position: absolute;
+  left: 80px;
+  right: 18px;
+  top: 78px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.heading {
+  position: relative;
+  padding-left: 20px;
+}
+
+.bar {
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  width: 6px;
+  background: var(--zt-ambar);
+}
+
+.title {
+  --zt-i: 1;
+
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.08;
+}
+
+.body {
+  --zt-i: 2;
+
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.tabs {
+  --zt-i: 3;
+
+  gap: 0;
+
+  :global(.zt-tab) {
+    padding: 10px 10px 4px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    font-family: var(--zt-fonte-corpo);
+    font-size: 13px;
+  }
+}
+
+.compact {
+  .lateral {
+    bottom: 96px;
+    font-size: 64px;
+  }
+
+  .content {
+    top: 66px;
+    gap: 10px;
+  }
+
+  .title {
+    font-size: 21px;
+  }
+
+  .body {
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+
+  .tabs :global(.zt-tab) {
+    padding-top: 6px;
+  }
+}
