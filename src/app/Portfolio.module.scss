@@ -1,7 +1,49 @@
-.foundation {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  min-height: 100dvh;
-  padding: 24px;
+.root {
+  position: relative;
+  height: 100dvh;
+  overflow: hidden;
+  outline: none;
+  touch-action: none;
+  user-select: none;
+
+  img,
+  a {
+    -webkit-user-drag: none;
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow:
+      inset 0 0 0 3px var(--zt-foco-interno),
+      inset 0 0 0 6px var(--zt-foco-externo);
+  }
+}
+
+.frame {
+  position: absolute;
+  overflow: hidden;
+}
+
+.scaled {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(var(--stage-scale));
+}
+
+.fluid {
+  inset: 0;
+  cursor: grab;
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
