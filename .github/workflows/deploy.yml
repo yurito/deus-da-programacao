@@ -40,6 +40,38 @@ jobs:
           aws-region: ${{ env.AWS_REGION }}
           role-session-name: yurito-github-deploy
 
+      - name: Keep the folder index function on the distribution
+        run: |
+          NAME=yurito-pro-index
+          CONFIG='{"Comment":"index.html for folder URLs","Runtime":"cloudfront-js-2.0"}'
+          if aws cloudfront describe-function --name "$NAME" >/dev/null 2>&1; then
+            aws cloudfront get-function --name "$NAME" --stage LIVE current.js >/dev/null
+            if ! cmp -s current.js infra/cloudfront-index.js; then
+              ETAG=$(aws cloudfront describe-function --name "$NAME" --query ETag --output text)
+              aws cloudfront update-function --name "$NAME" --if-match "$ETAG" \
+                --function-config "$CONFIG" --function-code fileb://infra/cloudfront-index.js >/dev/null
+              ETAG=$(aws cloudfront describe-function --name "$NAME" --query ETag --output text)
+              aws cloudfront publish-function --name "$NAME" --if-match "$ETAG" >/dev/null
+            fi
+          else
+            aws cloudfront create-function --name "$NAME" \
+              --function-config "$CONFIG" --function-code fileb://infra/cloudfront-index.js >/dev/null
+            ETAG=$(aws cloudfront describe-function --name "$NAME" --query ETag --output text)
+            aws cloudfront publish-function --name "$NAME" --if-match "$ETAG" >/dev/null
+          fi
+          ARN=$(aws cloudfront describe-function --name "$NAME" --stage LIVE \
+            --query FunctionSummary.FunctionMetadata.FunctionARN --output text)
+          aws cloudfront get-distribution-config --id "$DISTRIBUTION_ID" --output json > dist-config.json
+          if ! jq -e --arg arn "$ARN" '.DistributionConfig.DefaultCacheBehavior.FunctionAssociations.Items // [] | any(.FunctionARN == $arn)' dist-config.json >/dev/null; then
+            ETAG=$(jq -r '.ETag' dist-config.json)
+            jq --arg arn "$ARN" '.DistributionConfig
+              | .DefaultCacheBehavior.FunctionAssociations = {Quantity: 1, Items: [{FunctionARN: $arn, EventType: "viewer-request"}]}' \
+              dist-config.json > dist-config-new.json
+            aws cloudfront update-distribution --id "$DISTRIBUTION_ID" --if-match "$ETAG" \
+              --distribution-config file://dist-config-new.json >/dev/null
+            echo "function associated again"
+          fi
+
       - name: Upload hashed assets
         run: |
           aws s3 sync "$BUILD_DIR/assets" "s3://$S3_BUCKET/assets" \
