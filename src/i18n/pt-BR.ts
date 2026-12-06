@@ -80,6 +80,7 @@ export const ptBR = {
   links: {
     github: 'GitHub de Yuri Farias',
     linkedin: 'LinkedIn de Yuri Farias',
+    instagram: 'Instagram de Yuri Farias',
     email: 'Mandar e-mail para %{email}',
   },
   about: {
@@ -598,11 +599,13 @@ export const ptBR = {
     copied: 'E-mail copiado',
     openGithub: 'Abrir o GitHub de Yuri Farias',
     openLinkedin: 'Abrir o LinkedIn de Yuri Farias',
+    openInstagram: 'Abrir o Instagram de Yuri Farias',
     rows: {
       email: 'E-mail',
       whatsapp: 'WhatsApp',
       github: 'GitHub',
       linkedin: 'LinkedIn',
+      instagram: 'Instagram',
       base: 'Base',
       languages: 'Idiomas',
     },

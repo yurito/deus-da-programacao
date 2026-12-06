@@ -82,6 +82,7 @@ export const en: Messages = {
   links: {
     github: 'Yuri Farias on GitHub',
     linkedin: 'Yuri Farias on LinkedIn',
+    instagram: 'Yuri Farias on Instagram',
     email: 'Send an e-mail to %{email}',
   },
   about: {
@@ -599,11 +600,13 @@ export const en: Messages = {
     copied: 'E-mail copied',
     openGithub: "Open Yuri Farias's GitHub",
     openLinkedin: "Open Yuri Farias's LinkedIn",
+    openInstagram: "Open Yuri Farias's Instagram",
     rows: {
       email: 'E-mail',
       whatsapp: 'WhatsApp',
       github: 'GitHub',
       linkedin: 'LinkedIn',
+      instagram: 'Instagram',
       base: 'Based in',
       languages: 'Languages',
     },

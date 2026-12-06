@@ -7,6 +7,7 @@ export const SocialLinks = ({ className }: { readonly className?: string }) => {
   const links = [
     { icon: 'github', href: CONTACT.github, label: t('links.github') },
     { icon: 'linkedin', href: CONTACT.linkedin, label: t('links.linkedin') },
+    { icon: 'instagram', href: CONTACT.instagram, label: t('links.instagram') },
     {
       icon: 'email',
       href: `mailto:${CONTACT.email}`,
