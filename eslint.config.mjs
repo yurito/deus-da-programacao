@@ -76,5 +76,6 @@ export default defineConfig(
   { files: CONFIG_FILES, rules: { 'import-x/no-default-export': 'off' } },
   { files: CONSTANT_FILES, rules: { '@typescript-eslint/no-magic-numbers': 'off' } },
   { files: ['src/i18n/**'], rules: { 'max-lines': 'off' } },
+  { files: ['src/seo/**'], rules: { 'no-restricted-imports': 'off' } },
   { files: TEST_FILES, rules: { 'max-lines-per-function': 'off' } },
 );

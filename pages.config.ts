@@ -3,6 +3,8 @@ import { dirname, join } from 'node:path';
 
 import type { Plugin } from 'vite';
 
+import { jsonLdScript } from './src/seo/jsonLd.ts';
+
 import { en } from './src/i18n/en.ts';
 import { ptBR } from './src/i18n/pt-BR.ts';
 
@@ -25,6 +27,7 @@ const ENTITIES: Readonly<Record<string, string>> = {
 const escape = (text: string) => text.replace(/[&"<>]/g, (char) => ENTITIES[char] ?? char);
 
 const fill = (html: string, page: Page) => {
+  const url = `${SITE}${page.path}`;
   const tokens: Readonly<Record<string, string>> = {
     lang: page.lang,
     title: page.meta.title,
@@ -32,13 +35,14 @@ const fill = (html: string, page: Page) => {
     imageAlt: page.meta.imageAlt,
     ogLocale: page.meta.ogLocale,
     ogLocaleAlt: page.alt.ogLocale,
-    url: `${SITE}${page.path}`,
+    url,
     image: `${SITE}${page.image}`,
   };
-  return html.replace(/\[\[(\w+)\]\]/g, (match, name: string) => {
+  const escaped = html.replace(/\[\[(\w+)\]\]/g, (match, name: string) => {
     const value = tokens[name];
     return value === undefined ? match : escape(value);
   });
+  return escaped.replace('[[jsonLd]]', jsonLdScript(page.meta, url));
 };
 
 const write = async (file: string, html: string) => {
