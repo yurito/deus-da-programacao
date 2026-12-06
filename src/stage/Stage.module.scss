@@ -1,0 +1,12 @@
+.world {
+  position: absolute;
+  inset: 0;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--zt-fundo);
+  color: var(--zt-texto);
+}
