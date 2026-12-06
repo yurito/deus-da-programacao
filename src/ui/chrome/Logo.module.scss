@@ -1,0 +1,30 @@
+.link {
+  position: absolute;
+  display: block;
+
+  img {
+    display: block;
+    height: 100%;
+  }
+}
+
+.full {
+  left: 36px;
+  top: 34px;
+  z-index: 10;
+  height: 56px;
+}
+
+.laptop {
+  left: 32px;
+  top: 22px;
+  z-index: 31;
+  height: 38px;
+}
+
+.tablet {
+  left: 24px;
+  top: 22px;
+  z-index: 31;
+  height: 34px;
+}

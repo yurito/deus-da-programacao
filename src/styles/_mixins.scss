@@ -1,0 +1,14 @@
+@mixin current-node {
+  background: var(--zt-no);
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 22.5%;
+    top: 22.5%;
+    width: 55%;
+    height: 55%;
+    background: var(--zt-ambar);
+    transform: rotate(45deg);
+  }
+}

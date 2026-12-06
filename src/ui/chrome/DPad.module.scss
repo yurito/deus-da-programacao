@@ -1,0 +1,61 @@
+.pad {
+  position: absolute;
+  z-index: 30;
+  display: grid;
+
+  :global(.zt-icone-btn[aria-disabled='true']) {
+    opacity: 0.28;
+    cursor: default;
+    pointer-events: none;
+  }
+}
+
+.laptop {
+  left: 46px;
+  top: 548px;
+  grid-template-columns: repeat(3, 52px);
+  grid-template-rows: repeat(3, 52px);
+
+  :global(.zt-icone-btn) {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+.tablet {
+  left: 874px;
+  top: 618px;
+  grid-template-columns: repeat(3, 44px);
+  grid-template-rows: repeat(3, 44px);
+
+  :global(.zt-icone-btn) {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+.cima {
+  grid-area: 1 / 2;
+}
+
+.esquerda {
+  grid-area: 2 / 1;
+}
+
+.direita {
+  grid-area: 2 / 3;
+}
+
+.baixo {
+  grid-area: 3 / 2;
+}
+
+.center {
+  display: grid;
+  grid-area: 2 / 2;
+  place-items: center;
+
+  :global(.zt-no) {
+    --zt-no-tam: 20px;
+  }
+}

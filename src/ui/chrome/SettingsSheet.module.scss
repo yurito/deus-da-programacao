@@ -1,0 +1,83 @@
+.sheet {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 102px;
+  z-index: 29;
+  padding: 14px 16px 10px;
+  background: var(--zt-superficie);
+  color: var(--zt-superficie-texto);
+  clip-path: polygon(
+    0 18px,
+    18px 0,
+    100% 0,
+    100% calc(100% - 18px),
+    calc(100% - 18px) 100%,
+    0 100%
+  );
+  transition:
+    transform 420ms var(--zt-curva-mola),
+    opacity 240ms var(--zt-curva-padrao);
+
+  :global(.zt-idioma)::before,
+  :global(.zt-segmento)::before {
+    background: var(--zt-fundo);
+  }
+}
+
+.closed {
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+}
+
+.title {
+  margin: 0 0 4px;
+  font: 400 10px/1 var(--zt-fonte-rotulo);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--zt-superficie-suave);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px dashed var(--zt-linha);
+  background: none;
+  color: inherit;
+  font: 600 15px/1.2 var(--zt-fonte-corpo);
+  text-align: left;
+  cursor: pointer;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 2px var(--zt-foco-interno),
+      0 0 0 4px var(--zt-foco-externo);
+  }
+}
+
+.group {
+  cursor: default;
+}
+
+:global([data-movimento='calmo']) .sheet {
+  transition-duration: 150ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet {
+    transition-duration: 150ms;
+  }
+}

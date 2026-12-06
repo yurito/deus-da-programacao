@@ -1,0 +1,43 @@
+.hint {
+  position: absolute;
+  z-index: 30;
+  margin: 0;
+  font: 400 10px/1.3 var(--zt-fonte-rotulo);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--zt-texto-suave);
+}
+
+.preferences {
+  position: absolute;
+  z-index: 32;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.laptop {
+  .hint {
+    left: 24px;
+    top: 716px;
+    width: 210px;
+  }
+
+  .preferences {
+    right: 48px;
+    top: 19px;
+  }
+}
+
+.tablet {
+  .hint {
+    left: 760px;
+    top: 730px;
+    width: 110px;
+  }
+
+  .preferences {
+    right: 36px;
+    top: 17px;
+  }
+}
