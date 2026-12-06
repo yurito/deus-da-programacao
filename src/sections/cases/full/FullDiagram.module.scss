@@ -1,0 +1,224 @@
+@use '@/styles/mixins';
+
+.diagram {
+  position: relative;
+  width: 820px;
+  height: 330px;
+  margin-top: 4px;
+}
+
+.defs {
+  position: absolute;
+
+  path {
+    fill: #aa0000;
+  }
+}
+
+.track {
+  position: absolute;
+  transition: opacity 240ms;
+
+  svg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    overflow: visible;
+    fill: none;
+    stroke: #aa0000;
+    stroke-width: 2.5;
+    stroke-linecap: square;
+  }
+}
+
+.dashed svg {
+  stroke-dasharray: 6 6;
+}
+
+.off {
+  opacity: 0.22;
+}
+
+.track.on svg {
+  stroke-width: 4;
+}
+
+.pulse {
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  background: #c18714;
+  opacity: 0;
+  animation: run-x 2.6s linear infinite;
+  animation-delay: var(--d, 0s);
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 3px;
+    top: 3px;
+    width: 6px;
+    height: 6px;
+    background: #fff;
+    transform: rotate(45deg);
+  }
+
+  @include mixins.still {
+    display: none;
+  }
+}
+
+.vertical {
+  left: 4px;
+  top: 0;
+  animation-name: run-y;
+}
+
+.reverse {
+  animation-direction: reverse;
+}
+
+.track.on .pulse {
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  animation-duration: 1.3s;
+
+  &::before {
+    left: 4px;
+    top: 4px;
+    width: 8px;
+    height: 8px;
+    background: #ff9e00;
+  }
+}
+
+.box {
+  position: absolute;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 10px;
+  border: 0;
+  background: none;
+  color: var(--zt-texto);
+  text-align: center;
+  font-family: var(--zt-fonte-corpo);
+  cursor: pointer;
+  transition:
+    opacity 240ms,
+    transform 420ms var(--zt-curva-mola);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--zt-fundo);
+    clip-path: var(--zt-forma-chanfro);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    z-index: -2;
+    background: #c18714;
+    clip-path: polygon(
+      18px 0,
+      100% 0,
+      100% calc(100% - 18px),
+      calc(100% - 18px) 100%,
+      0 100%,
+      0 18px
+    );
+    opacity: 0;
+    transform: scale(0.96);
+    transition:
+      opacity 240ms,
+      transform 420ms var(--zt-curva-mola);
+  }
+
+  b {
+    font: 700 15px/1.15 var(--zt-fonte-corpo);
+  }
+
+  small {
+    color: var(--zt-texto-suave);
+    font: 500 12px/1.25 var(--zt-fonte-corpo);
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  &:focus-visible::after {
+    opacity: 1;
+    transform: none;
+    background: #251f21;
+  }
+
+  &[aria-pressed='true'] b::after {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-left: 8px;
+    background: #ff9e00;
+    transform: rotate(45deg) translateY(-2px);
+  }
+}
+
+.box.on::after {
+  opacity: 1;
+  transform: none;
+}
+
+.box.target {
+  transform: translateY(-4px);
+
+  &::after {
+    background: #ff9e00;
+  }
+}
+
+@keyframes run-x {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+
+  12%,
+  88% {
+    opacity: 0.95;
+  }
+
+  100% {
+    transform: translateX(var(--len));
+    opacity: 0;
+  }
+}
+
+@keyframes run-y {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+
+  12%,
+  88% {
+    opacity: 0.95;
+  }
+
+  100% {
+    transform: translateY(var(--len));
+    opacity: 0;
+  }
+}

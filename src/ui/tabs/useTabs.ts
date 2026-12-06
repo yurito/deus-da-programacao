@@ -1,10 +1,13 @@
 import { useId, useRef, useState, type KeyboardEvent } from 'react';
 
+type TabState = readonly [number, (index: number) => void];
+
 import { TAB_KEYS } from '@/ui/tabs/constants';
 
-export const useTabs = (count: number) => {
+export const useTabs = (count: number, state?: TabState) => {
   const prefix = useId();
-  const [index, setIndex] = useState(0);
+  const own = useState(0);
+  const [index, setIndex] = state ?? own;
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
 
   const onKeyDown = (event: KeyboardEvent) => {

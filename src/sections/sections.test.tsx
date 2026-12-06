@@ -62,4 +62,30 @@ describe('sections', () => {
     expect(stop.getAttribute('aria-pressed')).toBe('true');
     expect(screen.getByRole('heading', { level: 2, name: /Welight/ })).toBeDefined();
   });
+
+  it('switches the case and shows its details', async () => {
+    const user = userEvent.setup();
+    window.history.replaceState(null, '', '/#/cases');
+    renderPortfolio();
+    const vm = screen.getByRole('button', { name: /Otimização de VMs/ });
+
+    await user.click(vm);
+
+    expect(vm.getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole('heading', { level: 2, name: 'Otimização de VMs' })).toBeDefined();
+    expect(screen.getAllByRole('region')[0]?.textContent).toContain('máquina virtual');
+  });
+
+  it('copies the e-mail from the contact receipt', async () => {
+    const user = userEvent.setup();
+    window.history.replaceState(null, '', '/#/contato');
+    renderPortfolio();
+
+    await user.click(screen.getByRole('button', { name: 'Copiar o e-mail' }));
+
+    expect(await navigator.clipboard.readText()).toBe('yuri@zumbitech.com.br');
+    expect(screen.getByRole('button', { name: 'E-mail copiado' })).toBeDefined();
+    const whatsapp = screen.getAllByRole('link', { name: 'Chamar no WhatsApp' });
+    expect(whatsapp[0]?.getAttribute('href')).toBe('https://wa.me/5582991720446');
+  });
 });

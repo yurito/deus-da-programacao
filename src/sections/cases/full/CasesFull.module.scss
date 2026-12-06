@@ -1,0 +1,207 @@
+@use '@/styles/mixins';
+
+.head {
+  position: absolute;
+  left: 296px;
+  top: 116px;
+  width: 1500px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+}
+
+.titles {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.title {
+  --zt-i: 1;
+
+  margin: 0;
+}
+
+.tabs {
+  --zt-i: 2;
+
+  display: flex;
+  gap: 10px;
+}
+
+.tab {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 0 34px 0 22px;
+  border: 0;
+  background: none;
+  color: #251f21;
+  text-align: left;
+  font: 700 17px/1.15 var(--zt-fonte-display);
+  cursor: pointer;
+  transition: transform 420ms var(--zt-curva-mola);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: #e3c291;
+    clip-path: var(--zt-forma-chevron);
+    transition: background-color 240ms;
+  }
+
+  &:hover {
+    transform: translateY(-3px);
+  }
+
+  &[aria-selected='true']::before {
+    background: #fefadf;
+  }
+
+  &[aria-selected='true'] :global(.zt-icone) {
+    color: #aa0000;
+  }
+
+  &:focus-visible {
+    outline: none;
+    filter: drop-shadow(2px 0 0 #251f21) drop-shadow(-2px 0 0 #251f21) drop-shadow(0 2px 0 #251f21)
+      drop-shadow(0 -2px 0 #251f21) drop-shadow(2px 0 0 #fefadf) drop-shadow(-2px 0 0 #fefadf)
+      drop-shadow(0 2px 0 #fefadf) drop-shadow(0 -2px 0 #fefadf);
+  }
+
+  @include mixins.still {
+    transition-duration: 150ms;
+  }
+}
+
+.plate {
+  --zt-i: 2;
+  --zt-texto: #251f21;
+  --zt-texto-suave: #5b5947;
+
+  position: absolute;
+  left: 296px;
+  top: 330px;
+  isolation: isolate;
+  width: 1500px;
+  height: 690px;
+  color: #251f21;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: #fefadf;
+    clip-path: var(--zt-forma-chanfro-g);
+  }
+
+  p:not(.label) {
+    margin: 0;
+  }
+}
+
+.story {
+  position: absolute;
+  left: 48px;
+  top: 44px;
+  width: 470px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.architecture {
+  position: absolute;
+  left: 574px;
+  top: 44px;
+  width: 880px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.label {
+  margin: 0 0 6px;
+  color: #aa0000;
+  font: 400 11px/1.4 var(--zt-fonte-rotulo);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.heading {
+  font-size: 40px;
+}
+
+.first {
+  --zt-i: 1;
+}
+
+.second {
+  --zt-i: 2;
+}
+
+.stack {
+  --zt-i: 5;
+}
+
+.result {
+  --zt-i: 3;
+
+  position: relative;
+  isolation: isolate;
+  padding: 22px 26px 24px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: #ff9e00;
+    clip-path: var(--zt-forma-chanfro);
+  }
+
+  .label {
+    color: #251f21;
+  }
+}
+
+.summary {
+  font-size: 16px;
+}
+
+.legend {
+  --zt-i: 4;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  color: #5b5947;
+  font: 500 12px/1.3 var(--zt-fonte-corpo);
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  i {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    background: var(--zt-fundo);
+    clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px);
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

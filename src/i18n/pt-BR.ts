@@ -340,4 +340,279 @@ export const ptBR = {
       },
     },
   },
+  cases: {
+    tag: 'Aprofundamento',
+    choose: 'Escolha o case',
+    diagram: 'Diagrama de arquitetura',
+    box: '%{title}, %{sub}. Acende o caminho até aqui',
+    details: 'Detalhes do case',
+    open: 'aberto',
+    closed: 'abrir',
+    labels: {
+      problem: 'Problema',
+      architecture: 'Arquitetura',
+      stack: 'Stack',
+      quality: 'Qualidade e segurança',
+      result: 'Resultado',
+    },
+    legend: {
+      data: 'dados e infraestrutura',
+      ai: 'IA e processamento',
+      backend: 'backend',
+      security: 'segurança e observabilidade',
+      delivery: 'entrega',
+      hint: 'passe o mouse ou clique numa caixa',
+    },
+    phone: {
+      title: 'Do problema ao resultado, sem pular etapa.',
+      choose: 'Escolher case',
+      steps: 'Etapas do case',
+      step: 'Etapa: %{name}',
+      stepLabel: 'Etapa %{name}',
+      back: 'Voltar',
+      next: 'Próxima etapa',
+      nextCase: 'Próximo case',
+      talk: 'Falar comigo',
+    },
+    items: {
+      sre: {
+        client: 'Cliente global de tecnologia · sob NDA',
+        title: 'Detecção de anomalias para SRE',
+        tab: 'Detecção de anomalias',
+        full: {
+          problem:
+            'Erro 5xx é raro, chega sem aviso e quase nunca aparece nos dados de treino. Quando o plantão via, o usuário já tinha visto.',
+          quality:
+            'Cada técnica comparada lado a lado e o estudo documentado em artigo técnico. Projeto sob NDA: nada de nome do cliente, nada de sistema interno.',
+          result: 'O plantão passa a receber o aviso antes da queda, e não depois.',
+          architecture:
+            'Logs HTTP viram séries temporais por segundo (volume, respostas 2xx, erros 4xx e o mix de métodos). Técnicas de balanceamento comparadas com CatBoost, LightGBM e XGBoost, ajustados com Optuna.',
+        },
+        side: {
+          problem:
+            'O erro 5xx chegava antes do aviso, e o plantão descobria a queda junto com o usuário.',
+          architecture:
+            'Logs HTTP agregados em séries por segundo (volume, respostas 2xx, erros 4xx, mix de métodos), balanceamento para o evento raro e gradient boosting ajustado no Optuna.',
+          quality:
+            'Família SMOTE, undersampling por clusters e por vizinhos comparados lado a lado com CatBoost, LightGBM e XGBoost. Estudo documentado em artigo técnico.',
+          result: 'O plantão passa a receber aviso antes da queda, e não depois.',
+          diagram:
+            'Diagrama da detecção de anomalias: logs HTTP viram séries por segundo, passam por balanceamento e por gradient boosting ajustado no Optuna, e o aviso chega ao plantão antes do erro 5xx',
+          note: 'erro 5xx é raro: o desafio é ensinar o modelo a ver o que quase nunca aparece',
+        },
+        phone: {
+          tab: 'Anomalias',
+          title: 'Detecção de anomalias para SRE',
+          lead: 'Saber que um servidor web vai começar a devolver erro 5xx antes de o usuário perceber.',
+          body: 'Erro 5xx é raro, então os dados são muito desbalanceados: o modelo aprende fácil a dizer que está tudo bem.',
+          diagram:
+            'Diagrama: Logs HTTP para Séries por segundo para Balanceamento para Gradient boosting para Aviso',
+          qualityA:
+            'Técnicas de balanceamento (família SMOTE, undersampling por clusters e por vizinhos) comparadas lado a lado.',
+          qualityB: 'CatBoost, LightGBM e XGBoost ajustados com Optuna.',
+          qualityC: 'Estudo documentado em artigo técnico.',
+          result: 'O plantão passa a receber aviso antes da queda, e não depois.',
+        },
+        boxes: {
+          web: { title: 'Servidores web', sub: 'logs HTTP' },
+          splunk: { title: 'Splunk', sub: 'coleta' },
+          spark: { title: 'PySpark', sub: 'séries por segundo' },
+          bal: { title: 'Balanceamento', sub: 'SMOTE e undersampling' },
+          mod: { title: 'Gradient boosting', sub: 'CatBoost, LightGBM, XGBoost' },
+          api: { title: 'FastAPI', sub: 'previsão de 5xx' },
+          plantao: { title: 'Plantão', sub: 'aviso antes da queda' },
+          pg: { title: 'PostgreSQL', sub: 'persistência' },
+          optuna: { title: 'Optuna', sub: 'ajuste dos modelos' },
+        },
+        sideBoxes: {
+          b0: { title: 'Logs HTTP', sub: 'servidores web' },
+          b1: { title: 'Séries por segundo', sub: 'volume, 2xx, 4xx, métodos' },
+          b2: { title: 'Balanceamento', sub: 'SMOTE e undersampling' },
+          b3: { title: 'Gradient boosting', sub: 'CatBoost, LightGBM, XGBoost' },
+          b4: { title: 'Aviso', sub: 'antes do erro 5xx' },
+          b5: { title: 'Optuna', sub: 'ajuste fino' },
+          b6: { title: 'Plantão', sub: 'avisado antes' },
+        },
+        phoneBoxes: {
+          b0: { title: 'Logs HTTP', sub: 'dos servidores web' },
+          b1: { title: 'Séries por segundo', sub: 'Splunk e PySpark' },
+          b2: { title: 'Balanceamento', sub: 'SMOTE e afins' },
+          b3: { title: 'Gradient boosting', sub: 'Optuna no ajuste' },
+          b4: { title: 'Aviso', sub: 'FastAPI' },
+        },
+      },
+      vm: {
+        client: 'Cliente global de tecnologia · sob NDA',
+        title: 'Otimização de VMs',
+        tab: 'Otimização de VMs',
+        full: {
+          problem:
+            'Acertar o tamanho de uma VM pedia cruzar o uso real no vROPS, o inventário de servidores e o ServiceNow, cada um no seu canto.',
+          quality:
+            'Nada muda sem requisição aberta no ServiceNow, e cada ajuste fica registrado na própria requisição.',
+          result:
+            'Recomendação, aprovação e execução no mesmo fluxo, com a mudança registrada no ServiceNow.',
+          architecture:
+            'Crawler para a ingestão, backend Python com FastAPI e PostgreSQL, motor que cruza uso, inventário e ServiceNow, e painel com relatórios, recomendações e administração.',
+        },
+        side: {
+          problem:
+            'O tamanho certo de cada máquina virtual estava espalhado entre métricas de uso, inventário e chamados.',
+          architecture:
+            'Crawler para ingestão, backend em Python com FastAPI e PostgreSQL, métricas do vROPS cruzadas com o inventário e integração com o ServiceNow.',
+          quality:
+            'Toda mudança vira requisição no ServiceNow antes de ser executada, com painel de relatórios, recomendações e administração.',
+          result:
+            'Recomendação, aprovação e execução no mesmo fluxo, com a mudança registrada no ServiceNow.',
+          diagram:
+            'Diagrama da otimização de VMs: métricas do vROPS e inventário entram pelo crawler na plataforma em FastAPI e PostgreSQL, que recomenda o tamanho certo, abre a requisição no ServiceNow e executa o ajuste',
+          note: 'painel com relatórios, recomendações e administração',
+        },
+        phone: {
+          tab: 'VMs',
+          title: 'Otimização de VMs (rightsizing)',
+          lead: 'Dar a cada máquina virtual o tamanho certo e aplicar o ajuste sem depender de garimpo manual.',
+          body: 'Métricas de uso, inventário e fluxo de mudança moravam em lugares diferentes.',
+          diagram:
+            'Diagrama: vROPS para Inventário para Crawler e FastAPI para Recomendação para ServiceNow',
+          qualityA: 'Toda execução nasce de uma requisição de mudança aberta no ServiceNow.',
+          qualityB: 'Painel com relatórios, recomendações e administração.',
+          qualityC: 'Ingestão por crawler, sem planilha no meio do caminho.',
+          result:
+            'Recomendação, aprovação e execução no mesmo fluxo, com a mudança registrada no ServiceNow.',
+        },
+        boxes: {
+          vrops: { title: 'vROPS', sub: 'métricas de uso' },
+          inv: { title: 'Inventário', sub: 'servidores' },
+          crawler: { title: 'Crawler', sub: 'ingestão' },
+          api: { title: 'FastAPI', sub: 'recomendação' },
+          pg: { title: 'PostgreSQL', sub: 'histórico e cadastro' },
+          painel: { title: 'Painel', sub: 'relatórios e aprovação' },
+          snow: { title: 'ServiceNow', sub: 'requisição de mudança' },
+          vm: { title: 'Ajuste da VM', sub: 'tamanho certo' },
+        },
+        sideBoxes: {
+          b0: { title: 'vROPS', sub: 'métricas de uso' },
+          b1: { title: 'Inventário', sub: 'servidores' },
+          b2: { title: 'Crawler', sub: 'ingestão' },
+          b3: { title: 'Plataforma', sub: 'FastAPI e PostgreSQL' },
+          b4: { title: 'Recomendação', sub: 'o tamanho certo' },
+          b5: { title: 'ServiceNow', sub: 'requisição de mudança' },
+          b6: { title: 'Ajuste', sub: 'executado na VM' },
+        },
+        phoneBoxes: {
+          b0: { title: 'vROPS', sub: 'métricas de uso' },
+          b1: { title: 'Inventário', sub: 'de servidores' },
+          b2: { title: 'Crawler e FastAPI', sub: 'ingestão e regras' },
+          b3: { title: 'Recomendação', sub: 'painel e relatórios' },
+          b4: { title: 'ServiceNow', sub: 'mudança e execução' },
+        },
+      },
+      erp: {
+        client: 'Salesforce · sob NDA',
+        title: 'Orquestrador assíncrono para ERPs',
+        tab: 'Orquestrador para ERPs',
+        full: {
+          problem: 'Chamadas SOAP síncronas seguravam a fila inteira a cada ERP lento.',
+          quality:
+            'Segredos no Vault, padrões PCI-DSS e LGPD, infraestrutura em Terraform com deploy blue/green.',
+          result:
+            'O que fazia fila passou a correr em paralelo, e a troca de versão acontece sem tirar nada do ar.',
+          architecture:
+            'Eventos em Kafka, middlewares em .NET Core e Node.js, funções serverless em AWS Lambda e Azure Durable Functions, com retentativas idempotentes.',
+        },
+        side: {
+          problem: 'Chamadas SOAP síncronas seguravam a fila inteira a cada ERP lento.',
+          architecture:
+            'Eventos em Kafka, middlewares em .NET Core e Node.js, funções serverless e retentativas idempotentes.',
+          quality:
+            'Segredos no Vault, padrões PCI-DSS e LGPD, infraestrutura em Terraform com blue/green.',
+          result:
+            'O que fazia fila passou a correr em paralelo, e a troca de versão acontece sem tirar nada do ar.',
+          diagram:
+            'Diagrama do orquestrador assíncrono: Salesforce Commerce publica no Kafka, middlewares em .NET Core e Node.js leem segredos no Vault e acionam AWS Lambda e Durable Functions, que conversam com os ERPs',
+          note: 'o pedido entra, a fila segura e ninguém espera ninguém',
+        },
+        phone: {
+          tab: 'ERPs',
+          title: 'Orquestrador assíncrono para ERPs globais',
+          lead: 'Integrações SOAP síncronas: cada ERP lento segurava a fila inteira.',
+          body: 'SAP, Dynamics 365 e NetSuite precisavam conversar sem um esperar o outro.',
+          diagram:
+            'Diagrama: Pedidos e eventos para Kafka para Middlewares para Serverless para ERPs',
+          qualityA: 'Segredos no Vault.',
+          qualityB: 'Infraestrutura em Terraform com deploy blue/green.',
+          qualityC: 'Retentativas idempotentes nos eventos.',
+          result:
+            'O que fazia fila passou a correr em paralelo, e a troca de versão acontece sem tirar nada do ar.',
+        },
+        boxes: {
+          sf: { title: 'Salesforce', sub: 'pedidos e eventos' },
+          kafka: { title: 'Kafka', sub: 'fila de eventos' },
+          mid: { title: 'Middlewares', sub: '.NET Core e Node.js' },
+          vault: { title: 'Vault', sub: 'segredos' },
+          lambda: { title: 'AWS Lambda', sub: 'serverless' },
+          durable: { title: 'Durable Functions', sub: 'Azure' },
+          erp: { title: 'ERPs', sub: 'SAP, Dynamics, NetSuite' },
+          tf: { title: 'Terraform', sub: 'blue/green' },
+        },
+        sideBoxes: {
+          b0: { title: 'Salesforce Commerce', sub: 'pedidos e eventos' },
+          b1: { title: 'Kafka', sub: 'fila de eventos' },
+          b2: { title: 'Middlewares', sub: '.NET Core e Node.js' },
+          b3: { title: 'Vault', sub: 'segredos' },
+          b4: { title: 'AWS Lambda', sub: 'serverless' },
+          b5: { title: 'Durable Functions', sub: 'orquestração' },
+          b6: { title: 'ERPs', sub: 'SAP, Dynamics 365, NetSuite' },
+        },
+        phoneBoxes: {
+          b0: { title: 'Pedidos e eventos', sub: 'Salesforce' },
+          b1: { title: 'Kafka', sub: 'fila de eventos' },
+          b2: { title: 'Middlewares', sub: '.NET Core e Node.js' },
+          b3: { title: 'Serverless', sub: 'Lambda e Durable Functions' },
+          b4: { title: 'ERPs', sub: 'SAP, Dynamics 365, NetSuite' },
+        },
+      },
+    },
+  },
+  contact: {
+    brand: 'Zumbi Tech',
+    titleFirst: 'Bora',
+    titleSecond: 'construir?',
+    lede: 'Projeto novo, time precisando de reforço ou só uma boa conversa sobre arquitetura: a caixa de entrada está aberta, e a resposta vem em português ou em inglês.',
+    email: 'Mandar um e-mail',
+    whatsapp: 'Chamar no WhatsApp',
+    receipt: 'Recibo de contato',
+    role: 'Yuri Farias · Senior Full-Stack, Cloud & AI-First',
+    total: 'Pronto para o próximo deploy',
+    colophon: 'Engineered by Yuri Farias (Zumbi Tech) · React + TypeScript estrito + SCSS Modules',
+    copy: 'Copiar o e-mail',
+    copied: 'E-mail copiado',
+    openGithub: 'Abrir o GitHub de Yuri Farias',
+    openLinkedin: 'Abrir o LinkedIn de Yuri Farias',
+    rows: {
+      email: 'E-mail',
+      whatsapp: 'WhatsApp',
+      github: 'GitHub',
+      linkedin: 'LinkedIn',
+      base: 'Base',
+      languages: 'Idiomas',
+    },
+    values: {
+      base: 'Maceió, AL · remoto',
+      languages: 'Português e inglês',
+    },
+    side: {
+      tag: 'Recibo',
+      title: 'Tem um sistema que não pode cair?',
+      highlight: 'Bora conversar.',
+      lede: 'Respondo por e-mail, GitHub ou LinkedIn. O CV sai impresso na hora, é só pedir.',
+      receipt: 'Zumbi Tech · recibo de contato',
+      name: 'Yuri Farias',
+      paid: 'Pago com café · sem troco',
+    },
+    phone: {
+      receipt: 'Zumbi Tech · contato',
+    },
+  },
 } as const;

@@ -1,3 +1,5 @@
+@use '@/styles/mixins';
+
 .sheet {
   position: absolute;
   left: 14px;
@@ -61,10 +63,7 @@
   }
 
   &:focus-visible {
-    outline: none;
-    box-shadow:
-      0 0 0 2px var(--zt-foco-interno),
-      0 0 0 4px var(--zt-foco-externo);
+    @include mixins.focus-ring;
   }
 }
 

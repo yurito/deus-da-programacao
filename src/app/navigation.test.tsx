@@ -40,6 +40,10 @@ describe('navigation', () => {
     await user.click(screen.getByRole('link', { name: 'Contato' }));
 
     expect(window.location.hash).toBe('#/contato');
-    expect(await screen.findByRole('heading', { name: 'Contato' })).toBeDefined();
+    expect(
+      await screen.findByRole('heading', {
+        name: 'Tem um sistema que não pode cair? Bora conversar.',
+      }),
+    ).toBeDefined();
   });
 });
