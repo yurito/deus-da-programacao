@@ -21,7 +21,7 @@ const transitionState = (
   };
 };
 
-export const useNavigator = (calm: boolean) => {
+export const useNavigator = (still: boolean) => {
   const [state, setState] = useState(() => initialState(sectionFromHash(window.location.hash)));
   const busy = useRef(false);
   const later = useTimers();
@@ -32,14 +32,14 @@ export const useNavigator = (calm: boolean) => {
       busy.current = true;
       setState(transitionState(state, target, options));
       if (options.push ?? true) window.history.pushState(null, '', hashFor(target));
-      later(calm ? TIMING.calmSwapMs : TIMING.swapMs, () => {
+      later(still ? TIMING.stillSwapMs : TIMING.swapMs, () => {
         setState((current) => ({ ...current, shown: target }));
       });
-      later(calm ? TIMING.calmEndMs : TIMING.endMs, () => {
+      later(still ? TIMING.stillEndMs : TIMING.endMs, () => {
         busy.current = false;
       });
     },
-    [state, calm, later],
+    [state, still, later],
   );
 
   const step = useCallback(

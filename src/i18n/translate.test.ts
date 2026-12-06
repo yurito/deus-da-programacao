@@ -8,18 +8,18 @@ import { translateWith } from '@/i18n/translate';
 
 const sample = {
   ...ptBR,
-  preferences: { ...ptBR.preferences, calm: 'Um item |||| %{count} itens' },
+  preferences: { ...ptBR.preferences, settings: 'Um item |||| %{count} itens' },
 } satisfies Messages;
 
 describe('translation', () => {
   it('reads dotted keys from each locale', () => {
-    expect(translateWith(ptBR, 'preferences.calm')).toBe('Modo calmo');
-    expect(translateWith(en, 'preferences.calm')).toBe('Calm mode');
+    expect(translateWith(ptBR, 'preferences.settings')).toBe('Ajustes');
+    expect(translateWith(en, 'preferences.settings')).toBe('Settings');
   });
 
   it('picks the plural form and fills variables', () => {
-    expect(translateWith(sample, 'preferences.calm', { count: 1 })).toBe('Um item');
-    expect(translateWith(sample, 'preferences.calm', { count: 3 })).toBe('3 itens');
+    expect(translateWith(sample, 'preferences.settings', { count: 1 })).toBe('Um item');
+    expect(translateWith(sample, 'preferences.settings', { count: 3 })).toBe('3 itens');
   });
 
   it('maps paths to locales and back', () => {

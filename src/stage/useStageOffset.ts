@@ -16,12 +16,12 @@ export interface StageOffset {
 const MS = 1000;
 const SETTLE = { duration: 0.42, ease: STAGE_MOTION.spring } as const;
 
-export const useStageOffset = (bounce: Bounce | null, calm: boolean): StageOffset => {
+export const useStageOffset = (bounce: Bounce | null, still: boolean): StageOffset => {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
   useEffect(() => {
-    if (!bounce || calm) return;
+    if (!bounce || still) return;
     const axis = isHorizontal(bounce.direction) ? x : y;
     const peak = (isForward(bounce.direction) ? -1 : 1) * STAGE_MOTION.bounceDistance;
     const controls = animate(axis, [0, peak, 0], {
@@ -32,7 +32,7 @@ export const useStageOffset = (bounce: Bounce | null, calm: boolean): StageOffse
     return () => {
       controls.stop();
     };
-  }, [bounce, calm, x, y]);
+  }, [bounce, still, x, y]);
 
   const follow = useCallback(
     (dx: number, dy: number) => {

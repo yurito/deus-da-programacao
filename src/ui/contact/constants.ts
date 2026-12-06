@@ -12,5 +12,5 @@ export const CV_FILES = {
 
 export const CV_PRINT = {
   fullMs: 3200,
-  calmMs: 300,
+  stillMs: 300,
 } as const;

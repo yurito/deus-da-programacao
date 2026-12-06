@@ -32,8 +32,8 @@ const Screen = ({ id }: { readonly id: SectionId }) => {
 };
 
 export const Stage = ({ offset }: { readonly offset: StageOffset }) => {
-  const { state, calm } = useNavigation();
-  const custom: StageCustom = { direction: state.direction, calm };
+  const { state, still } = useNavigation();
+  const custom: StageCustom = { direction: state.direction, still };
   return (
     <StageOffsetContext value={offset}>
       <m.div className={styles.world} style={{ x: offset.x, y: offset.y }}>

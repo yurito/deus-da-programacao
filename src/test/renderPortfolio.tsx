@@ -7,8 +7,8 @@ import { I18nProvider } from '@/i18n/I18nProvider';
 import { LayoutProvider } from '@/layout/LayoutProvider';
 import { TIMING } from '@/navigation/constants';
 import { NavigationProvider } from '@/navigation/NavigationProvider';
-import { CALM_ON, STORAGE_KEYS } from '@/preferences/constants';
 import { PreferencesProvider } from '@/preferences/PreferencesProvider';
+import { SelectionProvider } from '@/selection/SelectionProvider';
 
 export const renderPortfolio = () =>
   render(
@@ -17,7 +17,9 @@ export const renderPortfolio = () =>
         <PreferencesProvider>
           <LayoutProvider>
             <NavigationProvider>
-              <Portfolio />
+              <SelectionProvider>
+                <Portfolio />
+              </SelectionProvider>
             </NavigationProvider>
           </LayoutProvider>
         </PreferencesProvider>
@@ -33,11 +35,22 @@ export const wait = (ms: number) =>
       }),
   );
 
-export const settle = () => wait(TIMING.calmEndMs);
+export const settle = () => wait(TIMING.stillEndMs);
 
-export const setupCalmPortfolio = () => {
+const stillMedia = (query: string): MediaQueryList => {
+  const list = new EventTarget();
+  return Object.assign(list, {
+    matches: query.includes('reduced-motion'),
+    media: query,
+    onchange: null,
+    addListener: () => undefined,
+    removeListener: () => undefined,
+  });
+};
+
+export const setupStillPortfolio = () => {
   beforeEach(() => {
-    localStorage.setItem(STORAGE_KEYS.calm, CALM_ON);
+    window.matchMedia = stillMedia;
   });
 
   afterEach(() => {

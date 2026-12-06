@@ -42,7 +42,6 @@ export const en: Messages = {
     peekRelease: 'Release to enter',
   },
   preferences: {
-    calm: 'Calm mode',
     light: 'Light theme',
     night: 'Night theme',
     theme: 'Theme',
@@ -128,6 +127,219 @@ export const en: Messages = {
       seal: 'Zumbi Tech is my seal: solid engineering, human purpose and Black leadership in the digital future.',
       sealLogo: 'Zumbi Tech',
       back: 'Back to %{name}, %{direction}',
+    },
+  },
+  projects: {
+    intro:
+      'Three fronts for a global technology client, under NDA, plus the Salesforce orchestrator and my own ecosystem.',
+    carousel: 'carousel',
+    slide: 'slide',
+    previous: 'Previous project',
+    next: 'Next project',
+    dot: 'Project %{index}: %{name}',
+    slideLabel: '%{index} of %{total}: %{name}',
+    readCase: 'Read the case',
+    items: {
+      sre: {
+        client: 'Global technology client · under NDA',
+        title: 'Anomaly detection for SRE',
+        body: 'Predict when a web server is about to start returning 5xx errors before users notice. HTTP logs become per-second series, and the rare error, which throws everything off balance, was handled with the SMOTE family, undersampling and gradient boosting tuned with Optuna.',
+      },
+      vms: {
+        client: 'Global technology client · under NDA',
+        title: 'VM optimization',
+        body: 'Crosses real usage from VMware Aria Operations with the server inventory and ServiceNow to recommend the right size for each virtual machine, open the change request and apply the adjustment.',
+      },
+      nextgen: {
+        client: 'Global technology client · under NDA',
+        title: 'NextGen corporate platform',
+        body: 'An application rebuilt from scratch, in layers: Angular and TypeScript on the front, FastAPI on the back, PostgreSQL with SQLAlchemy and Alembic, tests with pytest and Playwright, and a guide for the team taking over.',
+      },
+      orchestrator: {
+        client: 'Salesforce · under NDA',
+        title: 'Async orchestrator for global ERPs',
+        body: 'SOAP integrations that jammed the queue replaced by parallel events, talking to SAP, Dynamics 365 and NetSuite.',
+      },
+      ecosystem: {
+        client: 'Personal',
+        title: 'Zumbitech and AmorA ecosystem',
+        body: 'AI-First in production: CLAUDE.md and AGENTS.md in every repository, MCP servers, a customized Mattermost and Docker microservices behind Nginx, with automated E2E.',
+      },
+    },
+    notes: {
+      nextgen: 'No open case for this one',
+      ecosystem: 'This portfolio runs on it',
+    },
+    side: {
+      tag: 'Gallery',
+      intro:
+        'Three fronts for a global technology client, under NDA (the name stays with me), plus one from Salesforce and one of my own.',
+      gallery: 'Project gallery',
+      dot: 'Show project %{index}',
+      slideLabel: 'Project %{index} of %{total}',
+      items: {
+        sre: {
+          client: 'Global technology client · under NDA',
+          title: 'Anomaly detection for SRE',
+          body: 'Predict when a web server is about to start returning 5xx errors before users notice. HTTP logs become per-second series and, since the error is rare, the study compared balancing techniques with gradient boosting models tuned in Optuna. It became a technical paper.',
+        },
+        vms: {
+          client: 'Global technology client · under NDA',
+          title: 'VM optimization',
+          body: 'Crosses VMware Aria Operations (vROPS) metrics with the server inventory and ServiceNow to recommend the right size for each virtual machine, open the change request and apply the adjustment.',
+        },
+        nextgen: {
+          client: 'Global technology client · under NDA',
+          title: 'NextGen corporate platform',
+          body: 'Rebuilt from scratch: Angular and TypeScript up front, FastAPI behind, PostgreSQL with SQLAlchemy and Alembic migrations. Layered architecture, tests with pytest and Playwright and a guide for the team taking over.',
+        },
+        orchestrator: {
+          client: 'Salesforce · under NDA',
+          title: 'Async orchestrator for global ERPs',
+          body: 'SOAP integrations that jammed the queue became parallel events talking to SAP, Dynamics 365 and NetSuite. Version swaps happen without taking anything down.',
+        },
+        ecosystem: {
+          client: 'Personal · AI-First in production',
+          title: 'Zumbitech and AmorA ecosystem',
+          body: 'AI-First in real production: CLAUDE.md and AGENTS.md in every repository, MCP servers, a customized Mattermost and Docker microservices behind Nginx, with automated E2E.',
+        },
+      },
+    },
+    phone: {
+      title: 'What is out there running.',
+      intro:
+        'Global technology client, Salesforce and a project of my own. Swipe the cards sideways.',
+      count: '%{index} of %{total}',
+      note: 'Closed code, open conversation.',
+      github: 'See on GitHub',
+      items: {
+        sre: {
+          client: 'Global client · under NDA',
+          title: 'Anomaly detection for SRE',
+          body: 'Predict when a web server is about to start returning 5xx errors before users notice. HTTP logs become per-second time series and, since the error is rare, I compared balancing techniques with gradient boosting tuned in Optuna. It became a technical paper.',
+        },
+        vms: {
+          client: 'Global client · under NDA',
+          title: 'VM optimization',
+          body: 'Virtual machine rightsizing: crosses VMware Aria Operations metrics with the server inventory and ServiceNow, recommends the right size, opens the change request and applies the adjustment.',
+        },
+        nextgen: {
+          client: 'Global client · under NDA',
+          title: 'NextGen corporate platform',
+          body: 'Rebuilt from scratch: Angular and TypeScript on the front, FastAPI on the back, PostgreSQL with SQLAlchemy and Alembic, layered architecture, pytest and Playwright, and a development guide for the team taking over.',
+        },
+        orchestrator: {
+          client: 'Salesforce · under NDA',
+          title: 'Async orchestrator for ERPs',
+          body: 'SOAP integrations that jammed the queue replaced by parallel events talking to SAP, Dynamics 365 and NetSuite. Infrastructure in Terraform and secrets kept in Vault.',
+        },
+        ecosystem: {
+          client: 'Personal · AI-First in production',
+          title: 'Zumbitech and AmorA ecosystem',
+          body: 'CLAUDE.md and AGENTS.md in every repository, MCP servers, a customized Mattermost and Docker microservices behind Nginx, on Oracle Cloud, with automated E2E on GitHub Actions.',
+        },
+      },
+    },
+  },
+  journey: {
+    intro:
+      'In production since 2010: retail, multiplatform, global engineering and, now, AI applied to operations. Pick a stop to see the details.',
+    tag: 'Timeline',
+    toProjects: 'See in Projects',
+    periods: {
+      edge: 'May 2024 to Oct 2026',
+      welight: 'Dec 2023 to May 2024',
+      salesforce: 'Sep 2021 to Oct 2023',
+      clip: 'May 2018 to Sep 2021',
+      linx: 'May 2015 to Apr 2018',
+    },
+    jobs: {
+      edge: {
+        company: 'EDGE',
+        roles:
+          'Principal Software Engineer · Tech Lead · Solutions Architect and Designer · Senior Developer',
+        body: 'Work for a global technology client, under NDA, on three fronts: SRE with anomaly detection, VM optimization and the modernization of a corporate platform. Each one has its own card in Projects.',
+      },
+      welight: {
+        company: 'Welight',
+        roles: 'Senior Full Stack Developer',
+        body: 'Next.js, TypeScript and Node.js with REST and GraphQL over PostgreSQL and MongoDB Atlas. TDD taken seriously with Jest, Playwright and Cypress, and mentoring the team along the way.',
+      },
+      salesforce: {
+        company: 'Salesforce, via Atonit',
+        roles: 'MTS · Full Stack Cloud Architect',
+        body: 'I joined Atonit as Tech Lead and Cloud Architect and moved on to Salesforce global engineering after the acquisition. Event-driven integrations with SAP, Dynamics 365 and NetSuite, Terraform with blue/green deploys and secrets in Vault.',
+      },
+      clip: {
+        company: 'Clip',
+        roles: 'Senior Full Stack and Multiplatform Engineer',
+        body: 'Web, mobile, desktop and Android TV, from zero to production. React, Next.js, React Native, Electron, ASP.NET Core and Laravel, with automated releases on Fastlane, Bitrise and GitHub Actions. Multiplatform in the literal sense.',
+      },
+      linx: {
+        company: 'Linx S.A.',
+        roles: '.NET Developer, Backend and Cloud',
+        body: 'Retail APIs in C# and .NET, SQL Server and Redis, query tuning and the move to the cloud. That is where I learned to read an execution plan like a music score.',
+      },
+    },
+    side: {
+      jobs: {
+        edge: {
+          company: 'EDGE',
+          roles:
+            'Principal Software Engineer · Tech Lead · Solutions Architect and Designer · Senior Developer',
+          body: 'Work for a global technology client, under NDA, on three fronts: SRE with anomaly detection, VM optimization and the modernization of a corporate platform. The details are in Projects.',
+        },
+        welight: {
+          company: 'Welight',
+          roles: 'Senior Full Stack Developer',
+          body: 'Next.js, TypeScript and Node.js with REST and GraphQL, PostgreSQL and MongoDB Atlas. TDD taken seriously with Jest, Playwright and Cypress, and mentoring so the team levels up together.',
+        },
+        salesforce: {
+          company: 'Salesforce · via Atonit',
+          roles: 'MTS · Full Stack Cloud Architect',
+          body: 'I joined Atonit as Tech Lead and Cloud Architect and moved on to Salesforce global engineering after the acquisition. Event-driven integrations with SAP, Dynamics 365 and NetSuite, and blue/green deploys with Terraform: nobody noticed the swap, which was exactly the point.',
+        },
+        clip: {
+          company: 'Clip',
+          roles: 'Senior Full Stack and Multiplatform Engineer',
+          body: 'Web, mobile, desktop and Android TV from zero to production, with React, Next.js, React Native, Electron, ASP.NET Core and Laravel. Automated releases with Fastlane, Bitrise and GitHub Actions. Multiplatform in the literal sense.',
+        },
+        linx: {
+          company: 'Linx S.A.',
+          roles: '.NET Developer · Backend and Cloud',
+          body: 'Retail APIs in C# and .NET, SQL Server and Redis, query tuning and the move to the cloud. That is where I learned to read an execution plan like a music score.',
+        },
+      },
+    },
+    phone: {
+      title: 'From Linx to EDGE, without taking production down.',
+      jobs: {
+        edge: {
+          company: 'EDGE',
+          roles: 'Principal Software Engineer and Tech Lead',
+          body: 'Principal Software Engineer, Tech Lead, solutions architect and senior dev for a global technology client, under NDA. Three fronts: SRE with anomaly detection, VM optimization and the modernization of a corporate platform.',
+        },
+        welight: {
+          company: 'Welight',
+          roles: 'Senior Full Stack Developer',
+          body: 'Next.js, TypeScript and Node.js, REST and GraphQL, PostgreSQL and MongoDB Atlas. TDD with Jest, Playwright and Cypress, and team mentoring.',
+        },
+        salesforce: {
+          company: 'Salesforce via Atonit',
+          roles: 'MTS · Full Stack Cloud Architect',
+          body: 'I joined Atonit as Tech Lead and Cloud Architect and moved on to Salesforce global engineering after the acquisition. Event-driven integrations with SAP, Dynamics 365 and NetSuite, Terraform and blue/green deploys.',
+        },
+        clip: {
+          company: 'Clip',
+          roles: 'Senior Full Stack and Multiplatform',
+          body: 'Web, mobile, desktop and Android TV from zero to production: React, Next.js, React Native, Electron, ASP.NET Core and Laravel, with automated releases on Fastlane, Bitrise and GitHub Actions.',
+        },
+        linx: {
+          company: 'Linx S.A.',
+          roles: '.NET Developer · Backend and Cloud',
+          body: 'Retail APIs in C# and .NET, SQL Server and Redis, query tuning and the move to the cloud.',
+        },
+      },
     },
   },
 };
