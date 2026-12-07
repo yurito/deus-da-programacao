@@ -8,7 +8,7 @@ import { ContactCategory } from '@/sections/contact/ContactCategory';
 import styles from '@/sections/contact/ContactFull.module.scss';
 import { RowButton } from '@/sections/contact/RowButton';
 import { useReceiptRows } from '@/sections/contact/rows';
-import { CONTACT } from '@/ui/contact/constants';
+import { CONTACT, whatsappHref } from '@/ui/contact/constants';
 import { CvButton } from '@/ui/contact/CvButton';
 import { Icon } from '@/ui/icon/Icon';
 
@@ -36,7 +36,7 @@ const Pitch = () => {
         </a>
         <a
           className="zt-btn zt-btn--secundario"
-          href={CONTACT.whatsapp}
+          href={whatsappHref(t('contact.whatsappMessage'))}
           target="_blank"
           rel="noopener noreferrer"
         >

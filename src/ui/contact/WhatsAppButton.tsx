@@ -1,5 +1,5 @@
 import { useI18n } from '@/i18n/I18nProvider';
-import { CONTACT } from '@/ui/contact/constants';
+import { whatsappHref } from '@/ui/contact/constants';
 import { Icon } from '@/ui/icon/Icon';
 
 export const WhatsAppButton = ({ className }: { readonly className?: string }) => {
@@ -7,7 +7,7 @@ export const WhatsAppButton = ({ className }: { readonly className?: string }) =
   return (
     <a
       className={['zt-icone-btn', className].filter(Boolean).join(' ')}
-      href={CONTACT.whatsapp}
+      href={whatsappHref(t('contact.whatsappMessage'))}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={t('contact.whatsapp')}

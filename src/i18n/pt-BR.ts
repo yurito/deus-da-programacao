@@ -591,6 +591,8 @@ export const ptBR = {
     lede: 'Projeto novo, time precisando de reforço ou só uma boa conversa sobre arquitetura: a caixa de entrada está aberta, e a resposta vem em português ou em inglês.',
     email: 'Mandar um e-mail',
     whatsapp: 'Chamar no WhatsApp',
+    whatsappMessage:
+      'Olá, Yuri lindo!!!!  (o/)\n\nAqui é da [Nome da Empresa ]. Temos uma ótima notícia: você foi selecionado(a) para a vaga de [Nome da Vaga] no projeto [Nome do Projeto]!\n\n[=] Resumo:\n\nRegime: [CLT/PJ]\n\nModalidade: [Remoto/Híbrido/Presencial]\n\nRemuneração: R$ [Valor] [por hora/mensal]\n\nBenefícios: [Benefício 1], [Benefício 2], [Benefício 3]\n\n[x] Início previsto: [DD/MM/AAAA]\n\nPodemos confirmar seu interesse? Estou disponível para marcamos um contato. Qualquer dúvida, estamos à disposição! (Y)\n\nAtt.,\n[Seu Nome] — Time de RH\n[Contato]',
     receipt: 'Recibo de contato',
     role: 'Yuri Farias · Senior Full-Stack, Cloud & AI-First',
     total: 'Pronto para o próximo deploy',

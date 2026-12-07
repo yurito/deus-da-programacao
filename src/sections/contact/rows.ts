@@ -1,6 +1,6 @@
 import type { MessageKey } from '@/i18n/messages';
 import { useI18n } from '@/i18n/I18nProvider';
-import { CONTACT } from '@/ui/contact/constants';
+import { CONTACT, whatsappHref } from '@/ui/contact/constants';
 
 type RowAction = 'copy' | 'whatsapp' | 'external' | 'none';
 type Translate = (key: MessageKey, options?: Record<string, string>) => string;
@@ -26,7 +26,7 @@ const buildRows = (t: Translate): ReceiptRow[] => [
     id: 'whatsapp',
     label: t('contact.rows.whatsapp'),
     value: CONTACT.phone,
-    href: CONTACT.whatsapp,
+    href: whatsappHref(t('contact.whatsappMessage')),
     hint: t('contact.whatsapp'),
     action: 'whatsapp',
   },

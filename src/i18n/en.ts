@@ -592,6 +592,8 @@ export const en: Messages = {
     lede: 'A new project, a team that needs a hand or just a good talk about architecture: the inbox is open, and the reply comes in Portuguese or English.',
     email: 'Send an e-mail',
     whatsapp: 'Message on WhatsApp',
+    whatsappMessage:
+      "Hi, Yuri!  (o/)\n\nThis is from [Company Name]. We have great news: you were selected for the [Job Title] role on the [Project Name] project!\n\n[=] Summary:\n\nEmployment type: [CLT/PJ]\n\nModality: [Remote/Hybrid/On-site]\n\nCompensation: R$ [Amount] [per hour/monthly]\n\nBenefits: [Benefit 1], [Benefit 2], [Benefit 3]\n\n[x] Expected start: [MM/DD/YYYY]\n\nCan we confirm your interest? I'm available to schedule a call. Any questions, we're at your disposal! (Y)\n\nBest,\n[Your Name] — HR Team\n[Contact]",
     receipt: 'Contact receipt',
     role: 'Yuri Farias · Senior Full-Stack, Cloud & AI-First',
     total: 'Ready for the next deploy',
