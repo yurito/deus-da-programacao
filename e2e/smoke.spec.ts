@@ -10,7 +10,7 @@ test('opens the portfolio in Portuguese and walks down to Contact', async ({ pag
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
     'content',
-    'https://yurito.pro/og/og-pt-BR.jpg',
+    /^https:\/\/yurito\.pro\/og\/og-pt-BR\.[a-f0-9]{8}\.jpg$/,
   );
   await expect(page.locator('#h-inicio')).toBeVisible();
 
@@ -31,7 +31,7 @@ test('keeps the English page even when Portuguese was chosen before', async ({ p
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
     'content',
-    'https://yurito.pro/og/og-en.jpg',
+    /^https:\/\/yurito\.pro\/og\/og-en\.[a-f0-9]{8}\.jpg$/,
   );
   await expect(page.locator('#h-inicio')).toBeVisible();
 });
