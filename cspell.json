@@ -58,5 +58,10 @@
     "yurito",
     "zumbitech"
   ],
-  "import": ["@cspell/dict-pt-br/cspell-ext.json"]
+  "import": ["@cspell/dict-pt-br/cspell-ext.json"],
+  "ignorePaths": [
+    "src/ui/contact/constants.ts",
+    "src/sections/sections.test.tsx",
+    "e2e/smoke.spec.ts"
+  ]
 }
