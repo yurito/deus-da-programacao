@@ -2,11 +2,11 @@ import type { Messages } from '@/i18n/messages';
 
 export const en: Messages = {
   meta: {
-    title: 'Yuri Farias · Deus da Programação',
+    title: 'Yuri Farias · The God of Programming',
     description:
-      'Senior Full-Stack, Cloud & AI-First Software Engineer. Since 2010, writing the kind of system you only notice when it goes down. And it does not go down.',
+      'The God of Programming, in person. Full-Stack, Cloud and AI since 2010: the kind of system you only notice when it goes down. And it does not.',
     imageAlt:
-      "Hi! I'm Yuri Farias, a.k.a. Deus da Programação. Senior Full-Stack, Cloud & AI-First Software Engineer.",
+      "Hi! I'm Yuri Farias, a.k.a. The God of Programming. Senior Full-Stack, Cloud & AI-First Software Engineer.",
     ogLocale: 'en_US',
   },
   languages: {

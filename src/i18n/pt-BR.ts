@@ -2,7 +2,7 @@ export const ptBR = {
   meta: {
     title: 'Yuri Farias · Deus da Programação',
     description:
-      'Senior Full-Stack, Cloud & AI-First Software Engineer. Desde 2010 escrevendo o tipo de sistema que você só nota quando ele cai. E ele não cai.',
+      'Deus da Programação, em pessoa. Full-Stack, Cloud e IA desde 2010: o tipo de sistema que você só nota quando ele cai. E ele não cai.',
     imageAlt:
       'Olá! Eu sou Yuri Farias, vulgo Deus da Programação. Senior Full-Stack, Cloud & AI-First Software Engineer.',
     ogLocale: 'pt_BR',
